@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Command design pattern | LeetCodePattern</title><meta content="Command design pattern in Java 17. A remote with undo. Why capture the previous state at execution time?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/command/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Command design pattern | LeetCodePattern" property="og:title"/><meta content="Command design pattern in Java 17. A remote with undo. Why capture the previous state at execution time?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/command/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>Command design pattern</h1><article><h2 id="section-1">Intent</h2><p>Represent an action as an object</p><h2 id="section-2">Example use</h2><p>Queue work or support undo</p><h2 id="section-3">Trade-off</h2><p>Retries need idempotency</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>interface Command {
+  void execute();
+}
+
+record Print(String text) implements Command {
+  public void execute() {
+    System.out.println(text);
+  }
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>A queued operation must capture its inputs at submission time. Undoing a rename requires the previous name and a version check so undo cannot erase a later edit.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">A remote with undo</h2>
+<h3>How can a button control devices it has never heard of?</h3><p>A remote that directly calls a lamp must learn a new method for every device. A command binds an operation to its receiver. The remote only needs to execute the supplied operation and remember how to reverse the last successful change.</p>
+<ol aria-label="Execution flow" class="trace"><li>Button press</li><li>Remote</li><li>Power command</li><li>Lamp</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">import java.util.*;
+
+public class PatternDemo {
+
+  static class Lamp {
+
+    private boolean on;
+  }
+
+  interface Command {
+    Runnable execute();
+  }
+
+  record Power(Lamp lamp, boolean requested) implements Command {
+    public Runnable execute() {
+      boolean old = lamp.on;
+      lamp.on = requested;
+      return () -&gt; lamp.on = old;
+    }
+  }
+
+  static class Remote {
+
+    private final Deque&lt;Runnable&gt; history = new ArrayDeque&lt;&gt;();
+
+    void press(Command c) {
+      history.push(c.execute());
+    }
+
+    void undo() {
+      if (!history.isEmpty()) history.pop().run();
+    }
+  }
+
+  public static void main(String[] args) {
+    var lamp = new Lamp();
+    var remote = new Remote();
+    var on = new Power(lamp, true);
+    remote.press(on);
+    remote.press(on);
+    remote.undo();
+    System.out.print("After one undo = " + lamp.on);
+    remote.undo();
+    System.out.println(" / After two = " + lamp.on);
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">After one undo = true / After two = false</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">Why capture the previous state at execution time?</h2><p>The lamp can change between configuring the button and pressing it. The command reads its state immediately before changing it and returns an undo action holding that snapshot. Pressing ON twice and undoing once should leave the lamp on.</p>
+<h3>Design trade-offs</h3><p class="worked">Saving the opposite action would fail for repeated ON requests. Bound the history in a long-lived application. An externally visible operation such as sending a message may need a compensating operation or may have no meaningful undo.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/7.Command.md">Anurag1615 / Java-Interviews · 7.Command.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/command" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

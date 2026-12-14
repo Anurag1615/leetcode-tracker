@@ -360,3 +360,5 @@ code {
   .evo-arr { transform: rotate(90deg); }
   .pn-nav { flex-direction: column; }
 }
+@media (max-width:640px){table.dp-table{display:block;max-width:100%;overflow-x:auto}main{min-width:0}}
+button.prob-check{background:none;padding:0}

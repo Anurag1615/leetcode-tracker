@@ -1,35 +1,32 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Dynamic Programming Patterns | LeetCode Pattern Tracker</title>
-<meta name="description" content="Master Dynamic Programming for FAANG interviews. 16 DP patterns, 135 problems with LeetCode & GFG links. Covers 0/1 Knapsack, LCS, LIS, MCM, Stocks, Bitmask, Digit DP, Game Theory & more.">
-<meta name="keywords" content="dynamic programming leetcode, dp patterns, dsa patterns, coding patterns, coding interview patterns, algorithm patterns, aditya verma dp playlist, 0/1 knapsack, LCS, LIS, matrix chain multiplication, dp on trees, dp on grid, dp patterns interview, dp cheat sheet">
-<meta name="author" content="LeetCode Pattern Tracker">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://leetcodepattern.com/dp.html">
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+<meta content="Master Dynamic Programming for FAANG interviews. 16 DP patterns, 135 problems with LeetCode &amp; GFG links. Covers 0/1 Knapsack, LCS, LIS, MCM, Stocks, Bitmask, Digit DP, Game Theory &amp; more." name="description"/>
+<meta content="dynamic programming leetcode, dp patterns, dsa patterns, coding patterns, coding interview patterns, algorithm patterns, aditya verma dp playlist, 0/1 knapsack, LCS, LIS, matrix chain multiplication, dp on trees, dp on grid, dp patterns interview, dp cheat sheet" name="keywords"/>
+<meta content="LeetCode Pattern Tracker" name="author"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<link href="https://leetcodepattern.com/dp.html" rel="canonical"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <!-- OG -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Dynamic Programming Patterns — Aditya Verma Style">
-<meta property="og:description" content="16 DP patterns, 135 problems. Covers 0/1 Knapsack, Unbounded Knapsack, LCS, LIS, MCM, Kadane's, DP on Trees & Grid, Stocks, Bitmask, Digit DP, Game Theory.">
-<meta property="og:url" content="https://leetcodepattern.com/dp.html">
-<meta property="og:site_name" content="LeetCode Pattern Tracker">
-<meta property="og:locale" content="en_US">
-
+<meta content="website" property="og:type"/>
+<meta content="Dynamic Programming Patterns — Aditya Verma Style" property="og:title"/>
+<meta content="16 DP patterns, 135 problems. Covers 0/1 Knapsack, Unbounded Knapsack, LCS, LIS, MCM, Kadane's, DP on Trees &amp; Grid, Stocks, Bitmask, Digit DP, Game Theory." property="og:description"/>
+<meta content="https://leetcodepattern.com/dp.html" property="og:url"/>
+<meta content="LeetCode Pattern Tracker" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
 <!-- Twitter -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Dynamic Programming Patterns — Aditya Verma Style">
-<meta name="twitter:description" content="16 DP patterns, 135 problems. 0/1 Knapsack, LCS, LIS, MCM, Stocks, Bitmask, Digit DP & more.">
-<meta name="twitter:site" content="@lcpatterntrack">
-
+<meta content="summary" name="twitter:card"/>
+<meta content="Dynamic Programming Patterns — Aditya Verma Style" name="twitter:title"/>
+<meta content="16 DP patterns, 135 problems. 0/1 Knapsack, LCS, LIS, MCM, Stocks, Bitmask, Digit DP &amp; more." name="twitter:description"/>
+<meta content="@lcpatterntrack" name="twitter:site"/>
 <!-- Schema -->
 <script type="application/ld+json">
 {
@@ -54,11 +51,9 @@
   ]
 }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ── TOKENS ── */
 :root {
@@ -194,64 +189,46 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
   .hero-title{font-size:24px;}
 }
 </style>
-</head>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-
 <!-- ── NAV ── -->
-<nav class="gnav" role="navigation" aria-label="Main navigation">
-  <a href="/" class="gnav-logo">LC<span>Pattern</span></a>
-  <div class="gnav-links">
-    <a href="/" class="gnav-link">Tracker</a>
-    <a href="/two-pointers.html" class="gnav-link">Two Pointers</a>
-    <a href="/sliding-window.html" class="gnav-link">Sliding Window</a>
-    <a href="/dp.html" class="gnav-link active">Dynamic Programming</a>
-  </div>
-</nav>
-
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <!-- ── HERO ── -->
 <header class="hero">
-  <div class="hero-eyebrow">🧮 Pattern Guide</div>
-  <h1 class="hero-title">Dynamic Programming</h1>
-  <p class="hero-sub">Aditya Verma order + Complete FAANG coverage — 16 patterns, 135 problems. LeetCode + GFG dono links.</p>
-  <div class="hero-badges">
-    <span class="badge badge-accent">16 Patterns</span>
-    <span class="badge badge-green">135 Problems</span>
-    <span class="badge badge-yellow">LC + GFG Links</span>
-  </div>
-  <div class="global-prog" id="global-prog">
-    <div class="prog-row">
-      <span class="prog-label">Progress</span>
-      <div class="prog-bar"><div class="prog-fill" id="global-fill"></div></div>
-      <span class="prog-num" id="global-num">0 / 0</span>
-    </div>
-  </div>
+<div class="hero-eyebrow">🧮 Pattern Guide</div>
+<h1 class="hero-title">Dynamic Programming</h1>
+<p class="hero-sub">Aditya Verma order + Complete FAANG coverage — 16 patterns, 135 problems. LeetCode + GFG dono links.</p>
+<div class="hero-badges">
+<span class="badge badge-accent">16 Patterns</span>
+<span class="badge badge-green">135 Problems</span>
+<span class="badge badge-yellow">LC + GFG Links</span>
+</div>
+<div class="global-prog" id="global-prog">
+<div class="prog-row">
+<span class="prog-label">Progress</span>
+<div class="prog-bar"><div class="prog-fill" id="global-fill"></div></div>
+<span class="prog-num" id="global-num">0 / 0</span>
+</div>
+</div>
 </header>
-
 <main class="page-wrap">
-
-  <!-- Aditya Verma reference note -->
-  <div class="av-note">
-    <strong>📺 Based on Aditya Verma's DP Playlist</strong> — Yeh page uske YouTube playlist ke exact order mein hai:
+<!-- Aditya Verma reference note -->
+<div class="av-note">
+<strong>📺 Based on Aditya Verma's DP Playlist</strong> — Yeh page uske YouTube playlist ke exact order mein hai:
     0/1 Knapsack → Unbounded Knapsack → Fibonacci DP → LCS → LIS → Kadane's → MCM → DP on Trees → DP on Grid → DP on Strings.
     GFG-only problems ke saath <span style="color:var(--green);font-weight:600;">GFG only</span> badge show hoga. Patterns 11–16 (Stocks, Counting, Digit DP, Bitmask, Probability, Game Theory) are extra beyond AV playlist — full FAANG coverage.
   </div>
-
-  <!-- TOC -->
-  <nav class="toc" aria-label="Pattern navigation">
-    <div class="toc-title">Jump to Pattern</div>
-    <div class="toc-grid" id="toc-grid"></div>
-  </nav>
-
-  <!-- Problems container -->
-  <div id="problems-container"></div>
-
+<!-- TOC -->
+<nav aria-label="Pattern navigation" class="toc">
+<div class="toc-title">Jump to Pattern</div>
+<div class="toc-grid" id="toc-grid"></div>
+</nav>
+<!-- Problems container -->
+<div id="problems-container"></div>
 </main>
-
 <div id="footer"></div>
-
 <script src="data.js"></script>
-<script src="shared.js" defer></script>
-<script src="firebase.js" defer></script>
+<script defer="" src="shared.js"></script>
 
 <script>
 const PAGE_PATTERN = 'dp';
@@ -473,6 +450,5 @@ window.refreshPageUI = function() {
   updateGlobal();
 };
 </script>
-
-</body>
+<script src="/firebase.js" type="module"></script></body>
 </html>

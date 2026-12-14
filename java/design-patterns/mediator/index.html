@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Mediator design pattern | LeetCodePattern</title><meta content="Mediator design pattern in Java 17. Routing messages in a chat room. What changes when someone leaves?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/mediator/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Mediator design pattern | LeetCodePattern" property="og:title"/><meta content="Mediator design pattern in Java 17. Routing messages in a chat room. What changes when someone leaves?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/mediator/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>Mediator design pattern</h1><article><h2 id="section-1">Intent</h2><p>Coordinate interactions centrally</p><h2 id="section-2">Example use</h2><p>Chat room routing</p><h2 id="section-3">Trade-off</h2><p>Mediator can grow too complex</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>class Room {
+
+  void send(java.util.function.Consumer&lt;String&gt; receiver, String msg) {
+    receiver.accept(msg);
+  }
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>Route room traffic through one membership registry. Remove a participant and verify later broadcasts skip that recipient. Split moderation from delivery if the mediator starts owning unrelated rules.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">Routing messages in a chat room</h2>
+<h3>How do participants communicate without managing every other participant?</h3><p>A chat client that knows every peer must update its contact references whenever membership changes. Let each participant send through a room. The room owns membership, checks the sender and chooses recipients. The example omits an echo to the sender.</p>
+<ol aria-label="Execution flow" class="trace"><li>Asha</li><li>Room membership</li><li>Filter sender</li><li>Bo and Cy</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">import java.util.*;
+
+public class PatternDemo {
+
+  record Member(String name, Room room) {
+    void send(String message) {
+      room.broadcast(this, message);
+    }
+
+    void receive(String text) {
+      room.log.add(name + " heard " + text);
+    }
+  }
+
+  static class Room {
+
+    final Set&lt;Member&gt; members = new LinkedHashSet&lt;&gt;();
+    final List&lt;String&gt; log = new ArrayList&lt;&gt;();
+
+    Member join(String name) {
+      var m = new Member(name, this);
+      members.add(m);
+      return m;
+    }
+
+    void leave(Member member) {
+      members.remove(member);
+    }
+
+    void broadcast(Member from, String message) {
+      if (!members.contains(from)) throw new IllegalStateException("Sender left");
+      for (Member target : members)
+        if (!target.equals(from)) target.receive(message);
+    }
+  }
+
+  public static void main(String[] args) {
+    var room = new Room();
+    var asha = room.join("Asha");
+    room.join("Bo");
+    var cy = room.join("Cy");
+    asha.send("hello");
+    room.leave(cy);
+    asha.send("bye");
+    System.out.println(String.join(" / ", room.log));
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">Bo heard hello / Cy heard hello / Bo heard bye</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">What changes when someone leaves?</h2><p>The room removes the departing user once. Asha continues to send through the same interface. Routing is centralized and the next broadcast reaches only the remaining recipient. The LinkedHashSet preserves join order while preventing duplicate membership.</p>
+<h3>Design trade-offs</h3><p class="worked">A broadcast still costs O(n) for n members. Centralization reduces peer dependencies, not delivery work. Keep moderation and storage behind separate interfaces if the room becomes too complex. For only two stable peers, a direct call may be sufficient.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/Mediator.md">Anurag1615 / Java-Interviews · Mediator.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/mediator" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

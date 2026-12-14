@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-story]').forEach(e=>{const k='lc-star:'+e.dataset.story;try{e.value=window.InterviewStorage.getItem(k)||'';e.addEventListener('input',()=>{try{window.InterviewStorage.setItem(k,e.value)}catch{e.setCustomValidity('Storage unavailable')}})}catch{e.disabled=true}});

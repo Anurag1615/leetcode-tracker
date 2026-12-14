@@ -1,0 +1,12 @@
+abstract-factory Windows button + Windows checkbox / Mac button + Mac checkbox
+builder Mira [Java] / Mira [Java, SQL]
+chain-of-responsibility User desk / Unassigned
+command After one undo = true / After two = false
+decorator Coffee + Milk + Sugar + Chocolate = 85
+factory-method Triangle with side 4
+iterator Intro / Outro / Intro
+mediator Bo heard hello / Cy heard hello / Bo heard bye
+observer Ana: Java / Ben: Java / Ben: SQL
+prototype Template [Math] / Ravi [Math, Music]
+singleton Same manager = true
+state PLAYING / PAUSED / PAUSED / STOPPED

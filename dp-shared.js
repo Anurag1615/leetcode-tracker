@@ -153,34 +153,29 @@ const PAGE_PATTERN = 'dp';
 function getKey(p) {
   return p.lc || p.gfg || (p.title||'').toLowerCase().replace(/\s+/g,'-');
 }
-function isDone(p) {
-  if (window.isDone) return window.isDone(PAGE_PATTERN, getKey(p));
-  try {
-    const st = JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}');
-    return !!(st[PAGE_PATTERN]?.[getKey(p)]);
-  } catch { return false; }
-}
 function dpToggle(key, el) {
   let done;
   if (window.toggleDone) {
     done = window.toggleDone(PAGE_PATTERN, key);
   } else {
     try {
-      const st = JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}');
+      const st = window.state || JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}');
       if (!st[PAGE_PATTERN]) st[PAGE_PATTERN] = {};
       st[PAGE_PATTERN][key] = !st[PAGE_PATTERN][key];
       done = st[PAGE_PATTERN][key];
-      localStorage.setItem('lc_tracker_v2', JSON.stringify(st));
+      if(done){st._profileDates??={};const d=new Date();st._profileDates[PAGE_PATTERN+":"+key]??=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+      window.state=st; if(window.persistState) window.persistState(); else localStorage.setItem('lc_tracker_v2', JSON.stringify(st));
     } catch { done = false; }
   }
   if (el) {
-    el.classList.toggle('done', done);
+    el.classList.toggle('done', done);el.setAttribute('aria-pressed',String(done));
     el.innerHTML = done
       ? '<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>'
       : '';
     const row = el.closest('tr');
     if (row) row.classList.toggle('done-row', done);
   }
+  window.updateTrackerProgress?.();
   return done;
 }
 
@@ -195,8 +190,8 @@ window.refreshPageUI = function() {
   document.querySelectorAll('[data-prob-key]').forEach(function(chk) {
     const key  = chk.dataset.probKey;
     const done = window.isDone ? window.isDone(PAGE_PATTERN, key)
-      : !!(JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}')[PAGE_PATTERN]?.[key]);
-    chk.classList.toggle('done', done);
+      : !!(window.state || JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}'))[PAGE_PATTERN]?.[key];
+    chk.classList.toggle('done', done);chk.setAttribute('aria-pressed',String(done));
     chk.innerHTML = done
       ? '<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>'
       : '';

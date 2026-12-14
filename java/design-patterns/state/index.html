@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>State design pattern | LeetCodePattern</title><meta content="State design pattern in Java 17. A media player with three modes. What should happen when pause is pressed twice?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/state/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="State design pattern | LeetCodePattern" property="og:title"/><meta content="State design pattern in Java 17. A media player with three modes. What should happen when pause is pressed twice?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/state/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>State design pattern</h1><article><h2 id="section-1">Intent</h2><p>Delegate behavior to current state</p><h2 id="section-2">Example use</h2><p>Order lifecycle</p><h2 id="section-3">Trade-off</h2><p>Validate transitions explicitly</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>enum State {
+  NEW,
+  PAID;
+
+  State pay() {
+    if (this != NEW) throw new IllegalStateException();
+    return PAID;
+  }
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>Attempt to pay twice and verify the second call fails with the order still paid. Move behavior into separate state objects when each state acquires several distinct operations.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">A media player with three modes</h2>
+<h3>How should the same button behave in different modes?</h3><p>A player can be stopped, playing or paused. Duplicating state checks in every button handler scatters the transition rules. Here the player holds a mode and delegates each action to it. Enum constants supply the behavior for a small, closed set of modes.</p>
+<ol aria-label="Execution flow" class="trace"><li>Stopped</li><li>Play</li><li>Playing</li><li>Pause</li><li>Paused</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">public class PatternDemo {
+
+  enum Mode {
+    STOPPED {
+      Mode play() {
+        return PLAYING;
+      }
+    },
+    PLAYING {
+      Mode pause() {
+        return PAUSED;
+      }
+    },
+    PAUSED {
+      Mode play() {
+        return PLAYING;
+      }
+    };
+
+    Mode play() {
+      return this;
+    }
+
+    Mode pause() {
+      return this;
+    }
+
+    Mode stop() {
+      return STOPPED;
+    }
+  }
+
+  static class Player {
+
+    private Mode mode = Mode.STOPPED;
+
+    Mode play() {
+      return (mode = mode.play());
+    }
+
+    Mode pause() {
+      return (mode = mode.pause());
+    }
+
+    Mode stop() {
+      return (mode = mode.stop());
+    }
+  }
+
+  public static void main(String[] args) {
+    var player = new Player();
+    System.out.println(
+      player.play() +
+        " / " +
+        player.pause() +
+        " / " +
+        player.pause() +
+        " / " +
+        player.stop()
+    );
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">PLAYING / PAUSED / PAUSED / STOPPED</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">What should happen when pause is pressed twice?</h2><p>The first pause moves a playing track to paused. The second pause leaves it paused. A default transition returns the current mode for unsupported actions, and stop always resets the state. The example makes this policy explicit so it can be tested.</p>
+<h3>Design trade-offs</h3><p class="worked">For a player with three modes and three actions, exercise all nine combinations. State-specific implementations work well as behavior grows. A transition table is easier to audit for a large set of mostly mechanical transitions. Strategy usually selects an algorithm externally, whereas a state can choose its own successor.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/State.md">Anurag1615 / Java-Interviews · State.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/state" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

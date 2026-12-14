@@ -1,32 +1,29 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <title>📚 DP Guide — DP Guide | LeetCode Pattern Tracker</title>
-<meta name="description" content="Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning."/>
-<meta name="keywords" content="dp guide, dynamic programming guide, dsa patterns, coding patterns, leetcode roadmap, dp roadmap, dynamic programming patterns"/>
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
-<link rel="canonical" href="https://leetcodepattern.com/dp-index.html"/>
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="DP Guide — LeetCode Pattern Tracker">
-<meta property="og:description" content="Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning.">
-<meta property="og:url" content="https://leetcodepattern.com/dp-index.html">
-<meta property="og:site_name" content="LeetCode Pattern Tracker">
-<meta property="og:locale" content="en_US">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="DP Guide — LeetCode Pattern Tracker">
-<meta name="twitter:description" content="Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning.">
-<meta name="twitter:site" content="@lcpatterntrack">
-
+<meta content="Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning." name="description"/>
+<meta content="dp guide, dynamic programming guide, dsa patterns, coding patterns, leetcode roadmap, dp roadmap, dynamic programming patterns" name="keywords"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<link href="https://leetcodepattern.com/dp-index.html" rel="canonical"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="DP Guide — LeetCode Pattern Tracker" property="og:title"/>
+<meta content="Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning." property="og:description"/>
+<meta content="https://leetcodepattern.com/dp-index.html" property="og:url"/>
+<meta content="LeetCode Pattern Tracker" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="DP Guide — LeetCode Pattern Tracker" name="twitter:title"/>
+<meta content="Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning." name="twitter:description"/>
+<meta content="@lcpatterntrack" name="twitter:site"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,89 +34,82 @@
   "isPartOf": { "@type": "WebSite", "name": "LeetCode Pattern Tracker", "url": "https://leetcodepattern.com/" }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="dp-shared.css"/>
-
-</head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="dp-shared.css" rel="stylesheet"/>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-<nav id="gnav" class="gnav"></nav>
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <div class="dp-layout">
-  <aside id="dp-sidebar" class="dp-sidebar"></aside>
-  <main class="dp-content">
-    <div class="page-header">
-      <div class="page-eyebrow">🧮 Complete Guide</div>
-      <h1 class="page-title">📚 DP Guide</h1>
-      <p class="page-desc">Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning.</p>
-    </div>
-    
-<div class="mod-progress">
-  <span style="font-size:12px;color:var(--t2)">Overall Progress</span>
-  <div class="mp-bar"><div class="mp-fill" id="idx-fill" style="width:0%"></div></div>
-  <span class="mp-label" id="idx-label">0 / 102</span>
+<aside class="dp-sidebar" id="dp-sidebar"></aside>
+<main class="dp-content">
+<div class="page-header">
+<div class="page-eyebrow">🧮 Complete Guide</div>
+<h1 class="page-title">📚 DP Guide</h1>
+<p class="page-desc">Dynamic Programming from beginner to FAANG — 13 modules, 102 problems, visual learning.</p>
 </div>
-
+<div class="mod-progress">
+<span style="font-size:12px;color:var(--t2)">Overall Progress</span>
+<div class="mp-bar"><div class="mp-fill" id="idx-fill" style="width:0%"></div></div>
+<span class="mp-label" id="idx-label">0 / 102</span>
+</div>
 <div class="callout co-orange" style="margin-bottom:24px">
-  <div class="callout-title">📚 How to use this guide</div>
-  <p>Start from <strong>DP Foundations</strong> if you're a beginner. Each module builds on the previous one.
+<div class="callout-title">📚 How to use this guide</div>
+<p>Start from <strong>DP Foundations</strong> if you're a beginner. Each module builds on the previous one.
   Pattern pages teach one pattern deeply — code, visuals, interview signals. Problem Tracker lets you mark solved problems across all patterns.</p>
 </div>
-
 <div class="sh">Foundations (Start Here)</div>
 <div class="grid-auto" style="margin-bottom:24px">
-  <a href="dp-foundations.html" class="pattern-card">
-    <div class="pc-icon">🧱</div><div class="pc-name">DP Foundations</div>
-    <div class="pc-hint">Why DP? The two conditions. DP vs Greedy vs D&C.</div>
-    <div class="pc-meta"><span class="pc-tag">Beginner</span></div>
-  </a>
-  <a href="dp-recursion.html" class="pattern-card">
-    <div class="pc-icon">🌿</div><div class="pc-name">Recursive Thinking</div>
-    <div class="pc-hint">IBH Method. Think top-down before writing any DP.</div>
-    <div class="pc-meta"><span class="pc-tag">Beginner</span></div>
-  </a>
-  <a href="dp-memoization.html" class="pattern-card">
-    <div class="pc-icon">💾</div><div class="pc-name">Memoization</div>
-    <div class="pc-hint">Add caching to recursion. The 3-line memo pattern.</div>
-    <div class="pc-meta"><span class="pc-tag">Beginner</span></div>
-  </a>
-  <a href="dp-tabulation.html" class="pattern-card">
-    <div class="pc-icon">📊</div><div class="pc-name">Tabulation</div>
-    <div class="pc-hint">Bottom-up table filling. Space optimisation tricks.</div>
-    <div class="pc-meta"><span class="pc-tag">Intermediate</span></div>
-  </a>
-  <a href="dp-state-design.html" class="pattern-card">
-    <div class="pc-icon">🎛️</div><div class="pc-name">DP State Design</div>
-    <div class="pc-hint">What goes in dp[]? How to find dimensions.</div>
-    <div class="pc-meta"><span class="pc-tag">Intermediate</span></div>
-  </a>
-  <a href="dp-patterns.html" class="pattern-card">
-    <div class="pc-icon">🗺️</div><div class="pc-name">Pattern Recognition</div>
-    <div class="pc-hint">Evolution maps. Keywords. How to identify which DP.</div>
-    <div class="pc-meta"><span class="pc-tag">Intermediate</span></div>
-  </a>
+<a class="pattern-card" href="dp-foundations.html">
+<div class="pc-icon">🧱</div><div class="pc-name">DP Foundations</div>
+<div class="pc-hint">Why DP? The two conditions. DP vs Greedy vs D&amp;C.</div>
+<div class="pc-meta"><span class="pc-tag">Beginner</span></div>
+</a>
+<a class="pattern-card" href="dp-recursion.html">
+<div class="pc-icon">🌿</div><div class="pc-name">Recursive Thinking</div>
+<div class="pc-hint">IBH Method. Think top-down before writing any DP.</div>
+<div class="pc-meta"><span class="pc-tag">Beginner</span></div>
+</a>
+<a class="pattern-card" href="dp-memoization.html">
+<div class="pc-icon">💾</div><div class="pc-name">Memoization</div>
+<div class="pc-hint">Add caching to recursion. The 3-line memo pattern.</div>
+<div class="pc-meta"><span class="pc-tag">Beginner</span></div>
+</a>
+<a class="pattern-card" href="dp-tabulation.html">
+<div class="pc-icon">📊</div><div class="pc-name">Tabulation</div>
+<div class="pc-hint">Bottom-up table filling. Space optimisation tricks.</div>
+<div class="pc-meta"><span class="pc-tag">Intermediate</span></div>
+</a>
+<a class="pattern-card" href="dp-state-design.html">
+<div class="pc-icon">🎛️</div><div class="pc-name">DP State Design</div>
+<div class="pc-hint">What goes in dp[]? How to find dimensions.</div>
+<div class="pc-meta"><span class="pc-tag">Intermediate</span></div>
+</a>
+<a class="pattern-card" href="dp-patterns.html">
+<div class="pc-icon">🗺️</div><div class="pc-name">Pattern Recognition</div>
+<div class="pc-hint">Evolution maps. Keywords. How to identify which DP.</div>
+<div class="pc-meta"><span class="pc-tag">Intermediate</span></div>
+</a>
 </div>
-
 <div class="sh">Pattern Deep Dives</div>
-<div class="grid-auto" style="margin-bottom:24px" id="pattern-cards"></div>
-
-<div class="sh">Interview & Practice</div>
+<div class="grid-auto" id="pattern-cards" style="margin-bottom:24px"></div>
+<div class="sh">Interview &amp; Practice</div>
 <div class="grid-auto">
-  <a href="dp-mistakes.html" class="pattern-card">
-    <div class="pc-icon">⚠️</div><div class="pc-name">Common Mistakes</div>
-    <div class="pc-hint">8 mistakes that cause 80% of DP bugs.</div>
-    <div class="pc-meta"><span class="pc-tag">All levels</span></div>
-  </a>
-  <a href="dp-faang.html" class="pattern-card">
-    <div class="pc-icon">🎯</div><div class="pc-name">FAANG Prep</div>
-    <div class="pc-hint">Company signals. How to present DP. Hard problem list.</div>
-    <div class="pc-meta"><span class="pill pill-faang">Advanced</span></div>
-  </a>
-  <a href="dp-tracker.html" class="pattern-card">
-    <div class="pc-icon">✅</div><div class="pc-name">Problem Tracker</div>
-    <div class="pc-hint">All 102 problems. Beginner → FAANG tracks.</div>
-    <div class="pc-meta"><span class="pc-count">102 problems</span></div>
-  </a>
+<a class="pattern-card" href="dp-mistakes.html">
+<div class="pc-icon">⚠️</div><div class="pc-name">Common Mistakes</div>
+<div class="pc-hint">8 mistakes that cause 80% of DP bugs.</div>
+<div class="pc-meta"><span class="pc-tag">All levels</span></div>
+</a>
+<a class="pattern-card" href="dp-faang.html">
+<div class="pc-icon">🎯</div><div class="pc-name">FAANG Prep</div>
+<div class="pc-hint">Company signals. How to present DP. Hard problem list.</div>
+<div class="pc-meta"><span class="pill pill-faang">Advanced</span></div>
+</a>
+<a class="pattern-card" href="dp-tracker.html">
+<div class="pc-icon">✅</div><div class="pc-name">Problem Tracker</div>
+<div class="pc-hint">All 102 problems. Beginner → FAANG tracks.</div>
+<div class="pc-meta"><span class="pc-count">102 problems</span></div>
+</a>
 </div>
-
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var patternMods = ['knapsack','unbounded','fibonacci','lcs','lis','kadane','mcm','grid','trees','stocks'];
@@ -160,17 +150,16 @@ document.addEventListener('DOMContentLoaded', function() {
   if(lbl)  lbl.textContent  = done+' / '+total;
 });
 </script>
-
-    <nav class="pn-nav" id="pn-nav"></nav>
-  </main>
+<nav class="pn-nav" id="pn-nav"></nav>
+</main>
 </div>
 <script src="dp-shared.js"></script>
 <script src="dp-data.js"></script>
-<script src="shared.js" defer onerror="console.warn('shared.js not loaded')"></script>
+<script defer="" onerror="console.warn('shared.js not loaded')" src="shared.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initDPPage('index');
 });
 </script>
-</body>
+<script src="/firebase.js" type="module"></script></body>
 </html>

@@ -1,32 +1,29 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <title>🎛️ DP State Design — DP Guide | LeetCode Pattern Tracker</title>
-<meta name="description" content="The most important DP skill: what to put in dp[]. Derive state from first principles."/>
-<meta name="keywords" content="dp state design, dynamic programming state, dp patterns, dsa patterns, coding interview patterns"/>
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
-<link rel="canonical" href="https://leetcodepattern.com/dp-state-design.html"/>
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="DP State Design — DP Guide | LeetCode Pattern Tracker">
-<meta property="og:description" content="The most important DP skill: what to put in dp[]. Derive state from first principles.">
-<meta property="og:url" content="https://leetcodepattern.com/dp-state-design.html">
-<meta property="og:site_name" content="LeetCode Pattern Tracker">
-<meta property="og:locale" content="en_US">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="DP State Design — DP Guide">
-<meta name="twitter:description" content="The most important DP skill: what to put in dp[]. Derive state from first principles.">
-<meta name="twitter:site" content="@lcpatterntrack">
-
+<meta content="The most important DP skill: what to put in dp[]. Derive state from first principles." name="description"/>
+<meta content="dp state design, dynamic programming state, dp patterns, dsa patterns, coding interview patterns" name="keywords"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<link href="https://leetcodepattern.com/dp-state-design.html" rel="canonical"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="DP State Design — DP Guide | LeetCode Pattern Tracker" property="og:title"/>
+<meta content="The most important DP skill: what to put in dp[]. Derive state from first principles." property="og:description"/>
+<meta content="https://leetcodepattern.com/dp-state-design.html" property="og:url"/>
+<meta content="LeetCode Pattern Tracker" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="DP State Design — DP Guide" name="twitter:title"/>
+<meta content="The most important DP skill: what to put in dp[]. Derive state from first principles." name="twitter:description"/>
+<meta content="@lcpatterntrack" name="twitter:site"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,84 +34,78 @@
   "isPartOf": { "@type": "WebSite", "name": "LeetCode Pattern Tracker", "url": "https://leetcodepattern.com/" }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="dp-shared.css"/>
-
-</head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="dp-shared.css" rel="stylesheet"/>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-<nav id="gnav" class="gnav"></nav>
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <div class="dp-layout">
-  <aside id="dp-sidebar" class="dp-sidebar"></aside>
-  <main class="dp-content">
-    <div class="page-header">
-      <div class="page-eyebrow">🧮 Module 5</div>
-      <h1 class="page-title">🎛️ DP State Design</h1>
-      <p class="page-desc">The most important DP skill: what to put in dp[]. Derive state from first principles.</p>
-    </div>
-    
+<aside class="dp-sidebar" id="dp-sidebar"></aside>
+<main class="dp-content">
+<div class="page-header">
+<div class="page-eyebrow">🧮 Module 5</div>
+<h1 class="page-title">🎛️ DP State Design</h1>
+<p class="page-desc">The most important DP skill: what to put in dp[]. Derive state from first principles.</p>
+</div>
 <div class="callout co-orange" style="margin-bottom:20px">
-  <div class="callout-title">🎛️ The Most Important DP Skill</div>
-  <p>Beginners struggle with DP not because the math is hard, but because they don't know <strong>what to put in dp[]</strong>.
+<div class="callout-title">🎛️ The Most Important DP Skill</div>
+<p>Beginners struggle with DP not because the math is hard, but because they don't know <strong>what to put in dp[]</strong>.
   This module teaches you to derive the state definition from first principles — every time.</p>
 </div>
-
 <div class="sh">The 3 Questions to Find Your State</div>
 <div class="step-list" style="margin-bottom:24px">
-  <div class="step-item">
-    <div class="step-title">What changes between recursive calls?</div>
-    <div class="step-body">The parameters that change = your state dimensions.
-    <br>House Robber: only <code>i</code> (current index) changes → 1D state <code>dp[i]</code>
-    <br>LCS: both <code>i</code> and <code>j</code> (positions in two strings) change → 2D state <code>dp[i][j]</code>
-    <br>Stocks with k transactions: <code>day</code>, <code>k</code>, <code>holding</code> → 3D state <code>dp[day][k][holding]</code></div>
-  </div>
-  <div class="step-item">
-    <div class="step-title">What affects future decisions?</div>
-    <div class="step-body">Only include in state what is <em>necessary</em> to make the optimal decision going forward.
-    <br>Knapsack: need <code>remaining_capacity</code> because it limits future choices.
-    <br>House Robber: do NOT need "how I got here" — only current index matters.
-    <br>Stock cooldown: need <code>holding</code> flag because you can't buy if you already hold.</div>
-  </div>
-  <div class="step-item">
-    <div class="step-title">What does dp[state] represent?</div>
-    <div class="step-body">Write it in English. This IS your recurrence.
-    <br><code>dp[i]</code> = max money robbing from house i to end
-    <br><code>dp[i][w]</code> = max value using first i items with capacity w
-    <br><code>dp[i][j]</code> = LCS length of s1[0..i] and s2[0..j]</div>
-  </div>
+<div class="step-item">
+<div class="step-title">What changes between recursive calls?</div>
+<div class="step-body">The parameters that change = your state dimensions.
+    <br/>House Robber: only <code>i</code> (current index) changes → 1D state <code>dp[i]</code>
+<br/>LCS: both <code>i</code> and <code>j</code> (positions in two strings) change → 2D state <code>dp[i][j]</code>
+<br/>Stocks with k transactions: <code>day</code>, <code>k</code>, <code>holding</code> → 3D state <code>dp[day][k][holding]</code></div>
 </div>
-
+<div class="step-item">
+<div class="step-title">What affects future decisions?</div>
+<div class="step-body">Only include in state what is <em>necessary</em> to make the optimal decision going forward.
+    <br/>Knapsack: need <code>remaining_capacity</code> because it limits future choices.
+    <br/>House Robber: do NOT need "how I got here" — only current index matters.
+    <br/>Stock cooldown: need <code>holding</code> flag because you can't buy if you already hold.</div>
+</div>
+<div class="step-item">
+<div class="step-title">What does dp[state] represent?</div>
+<div class="step-body">Write it in English. This IS your recurrence.
+    <br/><code>dp[i]</code> = max money robbing from house i to end
+    <br/><code>dp[i][w]</code> = max value using first i items with capacity w
+    <br/><code>dp[i][j]</code> = LCS length of s1[0..i] and s2[0..j]</div>
+</div>
+</div>
 <div class="sh">State Dimension Reference</div>
 <table class="dp-table" style="margin-bottom:24px">
-  <thead><tr><th>State</th><th>When to use</th><th>Examples</th><th>Space</th></tr></thead>
-  <tbody>
-    <tr><td><code>dp[i]</code></td><td>Single sequence, one changing param</td><td>Fibonacci, House Robber, LIS</td><td>O(n)</td></tr>
-    <tr><td><code>dp[i][j]</code></td><td>Two sequences OR index + constraint</td><td>LCS, Edit Distance, Knapsack</td><td>O(n²)</td></tr>
-    <tr><td><code>dp[i][j][k]</code></td><td>Three constraints (often reducible)</td><td>Stocks with k txns, 3D Grid</td><td>O(n³)</td></tr>
-    <tr><td><code>dp[row][col]</code></td><td>2D grid movement</td><td>Unique Paths, Min Path Sum</td><td>O(m·n)</td></tr>
-    <tr><td><code>dp[day][hold]</code></td><td>State machine at each step</td><td>Stock Buy/Sell with cooldown</td><td>O(n)</td></tr>
-    <tr><td><code>dp[mask]</code></td><td>Subset of items visited (n≤20)</td><td>TSP, Bitmask DP</td><td>O(2ⁿ)</td></tr>
-    <tr><td><code>dp[i][j]</code> interval</td><td>Subarray/substring of length j-i</td><td>MCM, Burst Balloons</td><td>O(n²)</td></tr>
-    <tr><td><code>dp[node]</code></td><td>Tree — depends on subtree results</td><td>House Robber III, Diameter</td><td>O(n)</td></tr>
-  </tbody>
+<thead><tr><th>State</th><th>When to use</th><th>Examples</th><th>Space</th></tr></thead>
+<tbody>
+<tr><td><code>dp[i]</code></td><td>Single sequence, one changing param</td><td>Fibonacci, House Robber, LIS</td><td>O(n)</td></tr>
+<tr><td><code>dp[i][j]</code></td><td>Two sequences OR index + constraint</td><td>LCS, Edit Distance, Knapsack</td><td>O(n²)</td></tr>
+<tr><td><code>dp[i][j][k]</code></td><td>Three constraints (often reducible)</td><td>Stocks with k txns, 3D Grid</td><td>O(n³)</td></tr>
+<tr><td><code>dp[row][col]</code></td><td>2D grid movement</td><td>Unique Paths, Min Path Sum</td><td>O(m·n)</td></tr>
+<tr><td><code>dp[day][hold]</code></td><td>State machine at each step</td><td>Stock Buy/Sell with cooldown</td><td>O(n)</td></tr>
+<tr><td><code>dp[mask]</code></td><td>Subset of items visited (n≤20)</td><td>TSP, Bitmask DP</td><td>O(2ⁿ)</td></tr>
+<tr><td><code>dp[i][j]</code> interval</td><td>Subarray/substring of length j-i</td><td>MCM, Burst Balloons</td><td>O(n²)</td></tr>
+<tr><td><code>dp[node]</code></td><td>Tree — depends on subtree results</td><td>House Robber III, Diameter</td><td>O(n)</td></tr>
+</tbody>
 </table>
-
 <div class="sh">Worked Examples — Deriving State from Scratch</div>
-
 <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px">
-  <div style="background:var(--bg4);padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap">
-    <button class="ctab on" onclick="sw(this,'sd-e1')">Coin Change</button>
-    <button class="ctab" onclick="sw(this,'sd-e2')">Stock + Cooldown</button>
-    <button class="ctab" onclick="sw(this,'sd-e3')">LCS</button>
-    <button class="ctab" onclick="sw(this,'sd-e4')">Knapsack</button>
-  </div>
-  <div id="sd-e1" class="cpanel on" style="padding:20px">
-    <div class="sh-sm">Coin Change — LC 322</div>
-    <div class="callout co-blue" style="margin-bottom:12px">
-      <div class="callout-title">Problem: min coins to make amount</div>
-      <p>Q1: What changes? → <strong>remaining amount</strong> (after picking a coin)<br>
-      Q2: What affects future? → only <code>rem</code> matters — once I choose a coin, the remaining amount fully determines future options<br>
+<div style="background:var(--bg4);padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="ctab on" onclick="sw(this,'sd-e1')">Coin Change</button>
+<button class="ctab" onclick="sw(this,'sd-e2')">Stock + Cooldown</button>
+<button class="ctab" onclick="sw(this,'sd-e3')">LCS</button>
+<button class="ctab" onclick="sw(this,'sd-e4')">Knapsack</button>
+</div>
+<div class="cpanel on" id="sd-e1" style="padding:20px">
+<div class="sh-sm">Coin Change — LC 322</div>
+<div class="callout co-blue" style="margin-bottom:12px">
+<div class="callout-title">Problem: min coins to make amount</div>
+<p>Q1: What changes? → <strong>remaining amount</strong> (after picking a coin)<br/>
+      Q2: What affects future? → only <code>rem</code> matters — once I choose a coin, the remaining amount fully determines future options<br/>
       Q3: dp[rem] = <strong>min coins to make exactly rem</strong></p>
-    </div>
+</div>
 <div class="code-wrap"><pre>// State: dp[rem] = min coins to make amount rem
 int[] dp = new int[amount+1];
 Arrays.fill(dp, amount+1);  // "infinity"
@@ -126,15 +117,15 @@ for (int rem = 1; rem &lt;= amount; rem++)
             dp[rem] = Math.min(dp[rem], dp[rem-coin] + 1);
 // Recurrence: dp[rem] = min over all coins of (dp[rem-coin] + 1)
 // "Use 1 coin + solve smaller subproblem"</pre></div>
-  </div>
-  <div id="sd-e2" class="cpanel" style="display:none;padding:20px">
-    <div class="sh-sm">Stock with Cooldown — LC 309</div>
-    <div class="callout co-blue" style="margin-bottom:12px">
-      <div class="callout-title">Problem: max profit with 1-day cooldown after sell</div>
-      <p>Q1: What changes? → <strong>day</strong> and <strong>current state</strong><br>
-      Q2: What affects future? → whether I'm <strong>holding</strong> a stock, just <strong>sold</strong>, or in <strong>rest</strong><br>
+</div>
+<div class="cpanel" id="sd-e2" style="display:none;padding:20px">
+<div class="sh-sm">Stock with Cooldown — LC 309</div>
+<div class="callout co-blue" style="margin-bottom:12px">
+<div class="callout-title">Problem: max profit with 1-day cooldown after sell</div>
+<p>Q1: What changes? → <strong>day</strong> and <strong>current state</strong><br/>
+      Q2: What affects future? → whether I'm <strong>holding</strong> a stock, just <strong>sold</strong>, or in <strong>rest</strong><br/>
       Q3: Need 3 states: hold (max profit if holding), sold (just sold today), rest (in cooldown or idle)</p>
-    </div>
+</div>
 <div class="code-wrap"><pre>// States: hold, sold, rest
 // Transitions:
 //   hold = max(hold, rest - price)   // keep holding OR buy (only from rest)
@@ -149,15 +140,15 @@ for (int price : prices) {
     rest = Math.max(rest, prevSold);  // cooldown or stay idle
 }
 return Math.max(sold, rest);</pre></div>
-  </div>
-  <div id="sd-e3" class="cpanel" style="display:none;padding:20px">
-    <div class="sh-sm">LCS — LC 1143</div>
-    <div class="callout co-blue" style="margin-bottom:12px">
-      <div class="callout-title">Problem: longest common subsequence of two strings</div>
-      <p>Q1: What changes? → position <code>i</code> in s1 AND position <code>j</code> in s2<br>
-      Q2: What affects future? → both indices — current position in each string determines what's available<br>
+</div>
+<div class="cpanel" id="sd-e3" style="display:none;padding:20px">
+<div class="sh-sm">LCS — LC 1143</div>
+<div class="callout co-blue" style="margin-bottom:12px">
+<div class="callout-title">Problem: longest common subsequence of two strings</div>
+<p>Q1: What changes? → position <code>i</code> in s1 AND position <code>j</code> in s2<br/>
+      Q2: What affects future? → both indices — current position in each string determines what's available<br/>
       Q3: dp[i][j] = <strong>LCS length of s1[0..i-1] and s2[0..j-1]</strong></p>
-    </div>
+</div>
 <div class="code-wrap"><pre>// State: dp[i][j] = LCS of s1[0..i-1] and s2[0..j-1]
 int[][] dp = new int[m+1][n+1];
 
@@ -167,15 +158,15 @@ for (int i=1; i&lt;=m; i++)
             dp[i][j] = dp[i-1][j-1] + 1;  // characters match → extend
         else
             dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]); // skip from either</pre></div>
-  </div>
-  <div id="sd-e4" class="cpanel" style="display:none;padding:20px">
-    <div class="sh-sm">0/1 Knapsack</div>
-    <div class="callout co-blue" style="margin-bottom:12px">
-      <div class="callout-title">Problem: max value with weight capacity W</div>
-      <p>Q1: What changes? → <strong>item index i</strong> (which items considered) AND <strong>remaining capacity w</strong><br>
-      Q2: What affects future? → both — we need to know which items remain AND how much capacity left<br>
+</div>
+<div class="cpanel" id="sd-e4" style="display:none;padding:20px">
+<div class="sh-sm">0/1 Knapsack</div>
+<div class="callout co-blue" style="margin-bottom:12px">
+<div class="callout-title">Problem: max value with weight capacity W</div>
+<p>Q1: What changes? → <strong>item index i</strong> (which items considered) AND <strong>remaining capacity w</strong><br/>
+      Q2: What affects future? → both — we need to know which items remain AND how much capacity left<br/>
       Q3: dp[i][w] = <strong>max value using first i items with capacity w</strong></p>
-    </div>
+</div>
 <div class="code-wrap"><pre>// State: dp[i][w] = max value, first i items, capacity w
 // Recurrence:
 //   skip item i: dp[i-1][w]
@@ -187,34 +178,32 @@ int[] dp = new int[W+1];
 for (int i=0; i&lt;n; i++)
     for (int w=W; w&gt;=wt[i]; w--)   // REVERSE = 0/1 (each item once)
         dp[w] = Math.max(dp[w], dp[w-wt[i]] + val[i]);</pre></div>
-  </div>
 </div>
-
+</div>
 <div class="sh">State Reduction — From 3D to 1D</div>
 <div class="callout co-green" style="margin-bottom:12px">
-  <div class="callout-title">💡 Always try to reduce dimensions</div>
-  <p>If dp[i] only depends on dp[i-1] → use two variables. If dp[i][j] only depends on row i-1 → use 1D rolling array. This is what separates good solutions from great ones.</p>
+<div class="callout-title">💡 Always try to reduce dimensions</div>
+<p>If dp[i] only depends on dp[i-1] → use two variables. If dp[i][j] only depends on row i-1 → use 1D rolling array. This is what separates good solutions from great ones.</p>
 </div>
 <table class="dp-table">
-  <thead><tr><th>Original</th><th>Reduced</th><th>Trick</th></tr></thead>
-  <tbody>
-    <tr><td><code>dp[n]</code> Fibonacci</td><td><code>a, b</code> — O(1)</td><td>Only need prev 2 values</td></tr>
-    <tr><td><code>dp[n][W]</code> Knapsack</td><td><code>dp[W]</code> — O(W)</td><td>Iterate weights in reverse</td></tr>
-    <tr><td><code>dp[m][n]</code> LCS</td><td><code>dp[n]</code> with prev var — O(n)</td><td>Row i only needs row i-1; save diagonal in <code>prev</code></td></tr>
-    <tr><td><code>dp[n][k][2]</code> Stocks</td><td><code>buy, sell</code> arrays — O(k)</td><td>At each day only 2 states per transaction count</td></tr>
-  </tbody>
+<thead><tr><th>Original</th><th>Reduced</th><th>Trick</th></tr></thead>
+<tbody>
+<tr><td><code>dp[n]</code> Fibonacci</td><td><code>a, b</code> — O(1)</td><td>Only need prev 2 values</td></tr>
+<tr><td><code>dp[n][W]</code> Knapsack</td><td><code>dp[W]</code> — O(W)</td><td>Iterate weights in reverse</td></tr>
+<tr><td><code>dp[m][n]</code> LCS</td><td><code>dp[n]</code> with prev var — O(n)</td><td>Row i only needs row i-1; save diagonal in <code>prev</code></td></tr>
+<tr><td><code>dp[n][k][2]</code> Stocks</td><td><code>buy, sell</code> arrays — O(k)</td><td>At each day only 2 states per transaction count</td></tr>
+</tbody>
 </table>
-
-    <nav class="pn-nav" id="pn-nav"></nav>
-  </main>
+<nav class="pn-nav" id="pn-nav"></nav>
+</main>
 </div>
 <script src="dp-shared.js"></script>
 <script src="dp-data.js"></script>
-<script src="shared.js" defer onerror="console.warn('shared.js not loaded')"></script>
+<script defer="" onerror="console.warn('shared.js not loaded')" src="shared.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initDPPage('state-design');
 });
 </script>
-</body>
+<script src="/firebase.js" type="module"></script></body>
 </html>

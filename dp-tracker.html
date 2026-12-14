@@ -1,32 +1,29 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <title>✅ Problem Tracker — DP Guide | LeetCode Pattern Tracker</title>
-<meta name="description" content="All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks."/>
-<meta name="keywords" content="dp problem tracker, dynamic programming problems, leetcode dp tracker, dsa practice tracker, coding interview practice tracker"/>
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
-<link rel="canonical" href="https://leetcodepattern.com/dp-tracker.html"/>
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Problem Tracker — DP Guide | LeetCode Pattern Tracker">
-<meta property="og:description" content="All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks.">
-<meta property="og:url" content="https://leetcodepattern.com/dp-tracker.html">
-<meta property="og:site_name" content="LeetCode Pattern Tracker">
-<meta property="og:locale" content="en_US">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Problem Tracker — DP Guide">
-<meta name="twitter:description" content="All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks.">
-<meta name="twitter:site" content="@lcpatterntrack">
-
+<meta content="All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks." name="description"/>
+<meta content="dp problem tracker, dynamic programming problems, leetcode dp tracker, dsa practice tracker, coding interview practice tracker" name="keywords"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<link href="https://leetcodepattern.com/dp-tracker.html" rel="canonical"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="Problem Tracker — DP Guide | LeetCode Pattern Tracker" property="og:title"/>
+<meta content="All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks." property="og:description"/>
+<meta content="https://leetcodepattern.com/dp-tracker.html" property="og:url"/>
+<meta content="LeetCode Pattern Tracker" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Problem Tracker — DP Guide" name="twitter:title"/>
+<meta content="All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks." name="twitter:description"/>
+<meta content="@lcpatterntrack" name="twitter:site"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,79 +34,73 @@
   "isPartOf": { "@type": "WebSite", "name": "LeetCode Pattern Tracker", "url": "https://leetcodepattern.com/" }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="dp-shared.css"/>
-
-</head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="dp-shared.css" rel="stylesheet"/>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-<nav id="gnav" class="gnav"></nav>
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <div class="dp-layout">
-  <aside id="dp-sidebar" class="dp-sidebar"></aside>
-  <main class="dp-content">
-    <div class="page-header">
-      <div class="page-eyebrow">🧮 Practice</div>
-      <h1 class="page-title">✅ Problem Tracker</h1>
-      <p class="page-desc">All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks.</p>
-    </div>
-    
+<aside class="dp-sidebar" id="dp-sidebar"></aside>
+<main class="dp-content">
+<div class="page-header">
+<div class="page-eyebrow">🧮 Practice</div>
+<h1 class="page-title">✅ Problem Tracker</h1>
+<p class="page-desc">All 102 DP problems. Beginner → Intermediate → Advanced → FAANG tracks.</p>
+</div>
 <div class="mod-progress">
-  <span style="font-size:12px;color:var(--t2)">Problems Solved</span>
-  <div class="mp-bar"><div class="mp-fill" id="tr-fill" style="width:0%"></div></div>
-  <span class="mp-label" id="tr-label">0 / 102</span>
+<span style="font-size:12px;color:var(--t2)">Problems Solved</span>
+<div class="mp-bar"><div class="mp-fill" id="tr-fill" style="width:0%"></div></div>
+<span class="mp-label" id="tr-label">0 / 102</span>
 </div>
-
 <div class="sh">Problem Roadmap</div>
-
 <div class="roadmap-track">
-  <div class="rt-header beginner">🌱 Beginner Track — Start Here (20 problems)</div>
-  <div class="rt-body" id="rt-beginner"></div>
+<div class="rt-header beginner">🌱 Beginner Track — Start Here (20 problems)</div>
+<div class="rt-body" id="rt-beginner"></div>
 </div>
 <div class="roadmap-track">
-  <div class="rt-header intermediate">🔥 Intermediate Track (35 problems)</div>
-  <div class="rt-body" id="rt-intermediate"></div>
+<div class="rt-header intermediate">🔥 Intermediate Track (35 problems)</div>
+<div class="rt-body" id="rt-intermediate"></div>
 </div>
 <div class="roadmap-track">
-  <div class="rt-header advanced">⚡ Advanced Track (30 problems)</div>
-  <div class="rt-body" id="rt-advanced"></div>
+<div class="rt-header advanced">⚡ Advanced Track (30 problems)</div>
+<div class="rt-body" id="rt-advanced"></div>
 </div>
 <div class="roadmap-track">
-  <div class="rt-header faang">🎯 FAANG Track — Hard must-knows (17 problems)</div>
-  <div class="rt-body" id="rt-faang"></div>
+<div class="rt-header faang">🎯 FAANG Track — Hard must-knows (17 problems)</div>
+<div class="rt-body" id="rt-faang"></div>
 </div>
-
 <div class="sh" style="margin-top:24px">All Problems</div>
 <div class="dp-search-wrap">
-  <span class="dp-search-icon">🔍</span>
-  <input class="dp-search" id="prob-search" placeholder="Search problems..." oninput="searchProbs(this.value)"/>
+<span class="dp-search-icon">🔍</span>
+<input class="dp-search" id="prob-search" oninput="searchProbs(this.value)" placeholder="Search problems..."/>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px" id="pf-bar">
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;border:1px solid rgba(249,115,22,.4);color:var(--orange);background:rgba(249,115,22,.08);font-family:var(--mono)" onclick="pfilt('all',this)">All</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('knapsack-01',this)">🎒 0/1 Knapsack</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('knapsack-unbounded',this)">♾️ Unbounded</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('fibonacci-dp',this)">🌱 Fibonacci</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('lcs',this)">🔡 LCS</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('lis',this)">📈 LIS</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('kadane',this)">⚡ Kadane</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('mcm',this)">🔗 MCM</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('dp-grid',this)">🗺️ Grid</button>
-  <button style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)" onclick="pfilt('dp-stocks',this)">💹 Stocks</button>
+<div id="pf-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+<button onclick="pfilt('all',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;border:1px solid rgba(249,115,22,.4);color:var(--orange);background:rgba(249,115,22,.08);font-family:var(--mono)">All</button>
+<button onclick="pfilt('knapsack-01',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">🎒 0/1 Knapsack</button>
+<button onclick="pfilt('knapsack-unbounded',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">♾️ Unbounded</button>
+<button onclick="pfilt('fibonacci-dp',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">🌱 Fibonacci</button>
+<button onclick="pfilt('lcs',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">🔡 LCS</button>
+<button onclick="pfilt('lis',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">📈 LIS</button>
+<button onclick="pfilt('kadane',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">⚡ Kadane</button>
+<button onclick="pfilt('mcm',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">🔗 MCM</button>
+<button onclick="pfilt('dp-grid',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">🗺️ Grid</button>
+<button onclick="pfilt('dp-stocks',this)" style="padding:5px 14px;border-radius:6px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);color:var(--t3);background:var(--bg3);font-family:var(--mono)">💹 Stocks</button>
 </div>
 <div style="overflow-x:auto">
-  <table style="width:100%;border-collapse:collapse;font-size:.8rem">
-    <thead>
-      <tr style="background:var(--bg4)">
-        <th style="padding:8px 10px;width:36px;text-align:center;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">✓</th>
-        <th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">#</th>
-        <th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Problem</th>
-        <th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Diff</th>
-        <th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Pattern</th>
-        <th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Key Concept</th>
-      </tr>
-    </thead>
-    <tbody id="prob-tbody"></tbody>
-  </table>
+<table style="width:100%;border-collapse:collapse;font-size:.8rem">
+<thead>
+<tr style="background:var(--bg4)">
+<th style="padding:8px 10px;width:36px;text-align:center;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">✓</th>
+<th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">#</th>
+<th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Problem</th>
+<th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Diff</th>
+<th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Pattern</th>
+<th style="padding:8px 10px;text-align:left;font-size:.7rem;color:var(--t3);border-bottom:1px solid var(--border)">Key Concept</th>
+</tr>
+</thead>
+<tbody id="prob-tbody"></tbody>
+</table>
 </div>
-
 <script>
 var BEGINNER_PROBS = ['climbing-stairs','fibonacci-number','min-cost-climbing-stairs',
   'house-robber','coin-change','number-of-coins','knapsack-with-duplicate-items',
@@ -199,7 +190,7 @@ function initTracker() {
 function isDoneProb(key) {
   if (window.isDone) return window.isDone('dp', key);
   try {
-    var st = JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}');
+    var st = window.state || JSON.parse(localStorage.getItem('lc_tracker_v2')||'{}');
     return !!(st['dp']&&st['dp'][key]);
   } catch { return false; }
 }
@@ -229,9 +220,9 @@ function renderTable() {
     var patIcon = PAT_ICONS[item.sec.id] || '';
     return '<tr style="cursor:pointer;transition:background .12s'+(done?';background:rgba(34,197,94,.04)':'')+'" onclick="trClick(this,event)" data-lc="'+(p.lc||'')+'" data-gfg="'+(p.gfg||'')+'">'
       + '<td style="text-align:center;padding:7px 10px">'
-      + '<div data-prob-key="'+key+'" onclick="event.stopPropagation();dpToggle(''+key+'',this)" class="prob-check'+(done?' done':'')+'" style="width:20px;height:20px;border-radius:5px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer;transition:all .15s">'
+      + '<button type="button" aria-label="Toggle completion for '+key+'" aria-pressed="'+done+'" data-prob-key="'+key+'" onclick="event.stopPropagation();dpToggle(this.dataset.probKey,this)"  class="prob-check'+(done?' done':'')+'" style="width:20px;height:20px;border-radius:5px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer;transition:all .15s">'
       + (done?'<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>':'')
-      + '</div></td>'
+      + '</button></td>'
       + '<td style="padding:7px 10px"><code style="font-size:.7rem;color:var(--t3)">'+(p.num||'—')+'</code></td>'
       + '<td style="padding:7px 10px">'+link+'</td>'
       + '<td style="padding:7px 10px"><span class="pill pill-'+diff.toLowerCase()+'">'+diff+'</span></td>'
@@ -294,23 +285,17 @@ document.addEventListener('DOMContentLoaded', function() {
   else { setTimeout(function(){ if(window.DP_DATA_INLINE) initTracker(); }, 200); }
 });
 
-var origDpToggle = window.dpToggle || function(){};
-window.dpToggle = function(key, el) {
-  origDpToggle(key, el);
-  updateTrackerProgress();
-};
 </script>
-
-    <nav class="pn-nav" id="pn-nav"></nav>
-  </main>
+<nav class="pn-nav" id="pn-nav"></nav>
+</main>
 </div>
 <script src="dp-shared.js"></script>
 <script src="dp-data.js"></script>
-<script src="shared.js" defer onerror="console.warn('shared.js not loaded')"></script>
+<script defer="" onerror="console.warn('shared.js not loaded')" src="shared.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initDPPage('tracker');
 });
 </script>
-</body>
+<script src="/firebase.js" type="module"></script></body>
 </html>

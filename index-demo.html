@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>LeetCode Pattern Tracker — Nav Demo</title>
-<meta name="robots" content="noindex, nofollow"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ══ DEMO: Shows how to integrate pattern-nav-btn into your existing tracker nav ══ */
 /* In production: this entire <style> block lives in backtracking.css               */
@@ -104,66 +105,23 @@ body{background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:14px
 }
 .arrow-guide span{color:var(--orange);font-weight:700}
 </style>
-</head>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-
 <!-- ══════ GLOBAL NAV — How the toggle buttons live in your nav ══════ -->
-<nav class="gnav" aria-label="Main navigation">
-
-  <a href="/" class="gnav-logo">LC<span>Pattern</span></a>
-
-  <!-- Your existing tracker links -->
-  <a href="/" class="gnav-link active">Tracker</a>
-
-  <!-- Separator between tracker links and pattern pages -->
-  <div class="gnav-sep" aria-hidden="true"></div>
-  <span class="gnav-section-label">Study Pages</span>
-
-  <!-- ━━━ PATTERN NAV BUTTONS ━━━ 
-       Each one opens a dedicated learning page.
-       Add class="active-page" on whichever page is currently open. -->
-  <a href="two-pointers.html" class="pattern-nav-btn" title="Two Pointers — 7 sub-patterns, 33 problems">
-    <span class="pnb-icon">👉</span>
-    Two Pointers
-    <span class="pnb-arr">↗</span>
-  </a>
-
-  <a href="sliding-window.html" class="pattern-nav-btn" title="Sliding Window — 4 sub-patterns, 28 problems">
-    <span class="pnb-icon">🪟</span>
-    Sliding Window
-    <span class="pnb-arr">↗</span>
-  </a>
-
-  <a href="backtracking.html" class="pattern-nav-btn active-page" title="Backtracking — 5 types, 58 problems">
-    <span class="pnb-icon">🌳</span>
-    Backtracking
-    <span class="pnb-arr">↗</span>
-  </a>
-
-  <a href="dp.html" class="pattern-nav-btn" title="Dynamic Programming — 16 patterns, 135 problems">
-    <span class="pnb-icon">🧮</span>
-    DP
-    <span class="pnb-arr">↗</span>
-  </a>
-
-</nav>
-
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <!-- ══════ DEMO EXPLANATION ══════ -->
 <div class="page">
-
-  <div class="demo-note">
-    <h2>🔌 How to add pattern buttons to your nav</h2>
-    <p>The four buttons above are <code>.pattern-nav-btn</code> elements. Each one links to a dedicated learning HTML page. The CSS for these buttons lives in <code>backtracking.css</code> so you only need one stylesheet across all pages.</p>
-    <p>On the page that is currently open, add class <code>active-page</code> to its button — this highlights it in orange so users know which page they're on.</p>
-    <p>In your <code>index.html</code>, just paste the nav buttons block into your existing <code>.gnav-links</code> div. No JS needed — they're plain anchor tags.</p>
-    <div class="arrow-guide">
-      <span>→</span>
-      <div>Click <strong>Backtracking ↗</strong> above to open the full learning page. All 8 sections, 58 problems, recursion trees, templates, quiz — now in a separate HTML + CSS file structure.</div>
-    </div>
-  </div>
-
+<div class="demo-note">
+<h2>🔌 How to add pattern buttons to your nav</h2>
+<p>The four buttons above are <code>.pattern-nav-btn</code> elements. Each one links to a dedicated learning HTML page. The CSS for these buttons lives in <code>backtracking.css</code> so you only need one stylesheet across all pages.</p>
+<p>On the page that is currently open, add class <code>active-page</code> to its button — this highlights it in orange so users know which page they're on.</p>
+<p>In your <code>index.html</code>, just paste the nav buttons block into your existing <code>.gnav-links</code> div. No JS needed — they're plain anchor tags.</p>
+<div class="arrow-guide">
+<span>→</span>
+<div>Click <strong>Backtracking ↗</strong> above to open the full learning page. All 8 sections, 58 problems, recursion trees, templates, quiz — now in a separate HTML + CSS file structure.</div>
 </div>
-
+</div>
+</div>
 <script>
 // Auto-detect current page and highlight the right nav button
 (function(){

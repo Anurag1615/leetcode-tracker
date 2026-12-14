@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Observer design pattern | LeetCodePattern</title><meta content="Observer design pattern in Java 17. Publishing a channel update. Can a subscriber leave while the publisher is notifying everyone?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/observer/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Observer design pattern | LeetCodePattern" property="og:title"/><meta content="Observer design pattern in Java 17. Publishing a channel update. Can a subscriber leave while the publisher is notifying everyone?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/observer/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>Observer design pattern</h1><article><h2 id="section-1">Intent</h2><p>Notify subscribers about changes</p><h2 id="section-2">Example use</h2><p>Order status events</p><h2 id="section-3">Trade-off</h2><p>Manage unsubscribe and failure isolation</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>class Subject {
+
+  final java.util.List&lt;java.util.function.Consumer&lt;String&gt;&gt; listeners =
+    new java.util.ArrayList&lt;&gt;();
+
+  void publish(String s) {
+    for (var l : java.util.List.copyOf(listeners)) l.accept(s);
+  }
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>Publish status after the order commits. A subscriber that unregisters during notification should not disturb the current traversal. Iterate over a snapshot and define how listener failures propagate.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">Publishing a channel update</h2>
+<h3>How does a channel notify subscribers without knowing their concrete types?</h3><p>Instead of calling a fixed list of email or app clients, the channel keeps observers behind a callback interface. Subscribers register their interest, receive each new title and can unsubscribe without changing the publisher.</p>
+<ol aria-label="Execution flow" class="trace"><li>New video</li><li>Channel</li><li>Subscription snapshot</li><li>Callbacks</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">import java.util.*;
+
+public class PatternDemo {
+
+  interface Subscriber {
+    void receive(String title);
+  }
+
+  static class Channel {
+
+    private final Set&lt;Subscriber&gt; members = new LinkedHashSet&lt;&gt;();
+
+    void subscribe(Subscriber s) {
+      members.add(s);
+    }
+
+    void leave(Subscriber s) {
+      members.remove(s);
+    }
+
+    void upload(String title) {
+      for (Subscriber member : List.copyOf(members)) member.receive(title);
+    }
+  }
+
+  public static void main(String[] args) {
+    var log = new ArrayList&lt;String&gt;();
+    var channel = new Channel();
+    channel.subscribe(
+      new Subscriber() {
+        public void receive(String title) {
+          log.add("Ana: " + title);
+          channel.leave(this);
+        }
+      }
+    );
+    channel.subscribe(title -&gt; log.add("Ben: " + title));
+    channel.upload("Java");
+    channel.upload("SQL");
+    System.out.println(String.join(" / ", log));
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">Ana: Java / Ben: Java / Ben: SQL</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">Can a subscriber leave while the publisher is notifying everyone?</h2><p>The publisher walks a snapshot, so unregistering during a callback changes the next broadcast. In the demo the first subscriber leaves after one update. The second subscriber receives both titles. This defines what a subscription change means during delivery.</p>
+<h3>Design trade-offs</h3><p class="worked">The synchronous loop runs on the publishing thread. A slow observer delays the rest and an uncaught exception can stop delivery. Decide whether to isolate failures or use a durable queue. Observer distributes events, while a mediator coordinates the participants’ interactions.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/Observer.md">Anurag1615 / Java-Interviews · Observer.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/observer" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

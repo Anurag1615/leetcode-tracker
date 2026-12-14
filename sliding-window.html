@@ -1,35 +1,31 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Sliding Window Pattern – Complete LeetCode Guide with Problems & Examples 2025</title>
-<meta name="description" content="Master the Sliding Window pattern for LeetCode interviews. Learn fixed window, variable window & monotonic deque techniques with 28 problems, code examples, and complexity analysis. Free guide.">
-<meta name="keywords" content="sliding window leetcode, sliding window pattern, sliding window algorithm, sliding window technique, fixed window leetcode, variable sliding window, minimum window substring, longest substring without repeating characters, sliding window problems list, dsa sliding window">
-<meta name="author" content="LeetCode Pattern Tracker">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#0d0f1a">
-<link rel="canonical" href="https://leetcodepattern.com/sliding-window.html">
-
-<meta property="og:type" content="article">
-<meta property="og:title" content="Sliding Window Pattern – Complete LeetCode Guide 2025">
-<meta property="og:description" content="Master the Sliding Window pattern with fixed, variable, and monotonic deque techniques. 28 curated LeetCode problems with explanations and code examples.">
-<meta property="og:url" content="https://leetcodepattern.com/sliding-window.html">
-<meta property="og:site_name" content="LeetCode Pattern Tracker">
-<meta property="og:locale" content="en_US">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Sliding Window LeetCode Pattern – Complete Guide 2025">
-<meta name="twitter:description" content="Fixed window, variable window, monotonic deque. 28 problems. Master sliding window for FAANG interviews.">
-<meta name="twitter:site" content="@lcpatterntrack">
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sliding Window Pattern – Complete LeetCode Guide with Problems &amp; Examples 2025</title>
+<meta content="Master the Sliding Window pattern for LeetCode interviews. Learn fixed window, variable window &amp; monotonic deque techniques with 28 problems, code examples, and complexity analysis. Free guide." name="description"/>
+<meta content="sliding window leetcode, sliding window pattern, sliding window algorithm, sliding window technique, fixed window leetcode, variable sliding window, minimum window substring, longest substring without repeating characters, sliding window problems list, dsa sliding window" name="keywords"/>
+<meta content="LeetCode Pattern Tracker" name="author"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<meta content="#0d0f1a" name="theme-color"/>
+<link href="https://leetcodepattern.com/sliding-window.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Sliding Window Pattern – Complete LeetCode Guide 2025" property="og:title"/>
+<meta content="Master the Sliding Window pattern with fixed, variable, and monotonic deque techniques. 28 curated LeetCode problems with explanations and code examples." property="og:description"/>
+<meta content="https://leetcodepattern.com/sliding-window.html" property="og:url"/>
+<meta content="LeetCode Pattern Tracker" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Sliding Window LeetCode Pattern – Complete Guide 2025" name="twitter:title"/>
+<meta content="Fixed window, variable window, monotonic deque. 28 problems. Master sliding window for FAANG interviews." name="twitter:description"/>
+<meta content="@lcpatterntrack" name="twitter:site"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +40,6 @@
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://leetcodepattern.com/sliding-window.html" }
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +51,6 @@
   ]
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,15 +79,12 @@
   ]
 }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <!-- Google AdSense — uncomment after approval
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 -->
-
 <style>
 :root {
   --bg: #0d0f1a; --surface: #131627; --surface2: #1a1f35;
@@ -365,9 +356,8 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
 .gnav-soon{opacity:.4;cursor:default;pointer-events:none;}
 </style>
 <script src="data.js"></script>
-<script src="shared.js" defer></script>
-<script type="module" src="firebase.js"></script>
-
+<script defer="" src="shared.js"></script>
+<script src="/profile-model.js"></script><script src="firebase.js" type="module"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 // SHARED STATE MODULE — runs on every guide/tool page
@@ -399,6 +389,7 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
     if (!window.state) window.state = {};
     if (!window.state[pattern]) window.state[pattern] = {};
     window.state[pattern][id] = (done === undefined) ? true : !!done;
+  window.ProfileModel?.record(window.state,pattern+":"+id,window.state[pattern][id]);
     window.persistState();
   };
 
@@ -428,9 +419,8 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
   });
 })();
 </script>
-</head>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-
 <!-- ══════════════════════════════════════════════
      GLOBAL NAV — shared across all pages
 ══════════════════════════════════════════════ -->
@@ -460,56 +450,20 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
 .gnav-cta:hover{opacity:0.85;text-decoration:none;}
 @media(max-width:700px){.gnav-links{display:none;}.gnav-inner{justify-content:space-between;}}
 </style>
-
-<header class="gnav" role="banner">
-  <div class="gnav-inner">
-    <a href="/" class="gnav-brand" aria-label="LeetCode Pattern Tracker Home">⚡ <span>LC</span>Pattern</a>
-    <nav class="gnav-links" aria-label="Main navigation">
-      <a href="/" class="gnav-link ">Home</a>
-      <div class="gnav-dd" role="navigation" aria-label="Patterns menu">
-        <button class="gnav-dd-btn" aria-haspopup="true" aria-expanded="false">
-          Patterns
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </button>
-        <div class="gnav-dd-menu" role="menu">
-          <a href="/two-pointers.html" class="gnav-dd-item " role="menuitem">
-            <span class="gnav-dd-icon">👉</span>
-            <span><span class="gnav-dd-label">Two Pointers</span><span class="gnav-dd-sub">7 sub-patterns · 33 problems</span></span>
-          </a>
-          <a href="/sliding-window.html" class="gnav-dd-item active-page" role="menuitem">
-            <span class="gnav-dd-icon">🪟</span>
-            <span><span class="gnav-dd-label">Sliding Window</span><span class="gnav-dd-sub">4 sub-patterns · 28 problems</span></span>
-          </a>
-          <hr class="gnav-dd-divider">
-          <span class="gnav-dd-item gnav-dd-soon" aria-disabled="true"><span class="gnav-dd-icon">🧮</span><span><span class="gnav-dd-label">Dynamic Programming</span><span class="gnav-dd-sub">Coming soon</span></span></span>
-          <span class="gnav-dd-item gnav-dd-soon" aria-disabled="true"><span class="gnav-dd-icon">🕸️</span><span><span class="gnav-dd-label">Graph Algorithms</span><span class="gnav-dd-sub">Coming soon</span></span></span>
-          <span class="gnav-dd-item gnav-dd-soon" aria-disabled="true"><span class="gnav-dd-icon">🔍</span><span><span class="gnav-dd-label">Binary Search</span><span class="gnav-dd-sub">Coming soon</span></span></span>
-          <hr class="gnav-dd-divider">
-          <a href="/#tracker" class="gnav-dd-item" role="menuitem"><span class="gnav-dd-icon">⚡</span><span><span class="gnav-dd-label">All 368 Problems</span><span class="gnav-dd-sub">Full tracker — all 15 categories</span></span></a>
-        </div>
-      </div>
-      <a href="/resume-checker.html" class="gnav-link " style="color:var(--green);">Resume Checker</a>
-      <a href="/about.html" class="gnav-link ">About</a>
-    </nav>
-    
-    <a href="/" class="gnav-cta" title="Free LeetCode DSA Patterns Tracker">Track Progress →</a>
-  </div>
-</header>
-
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <!-- ── BREADCRUMB ── -->
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="https://leetcodepattern.com/" title="Free LeetCode DSA Patterns Tracker">LeetCode Pattern Tracker</a></li>
-    <li class="sep">›</li>
-    <li><a href="https://leetcodepattern.com/#tracker">DSA Patterns</a></li>
-    <li class="sep">›</li>
-    <li aria-current="page" style="color:var(--text)">Sliding Window</li>
-  </ol>
+<nav aria-label="Breadcrumb" class="breadcrumb">
+<ol>
+<li><a href="https://leetcodepattern.com/" title="Free LeetCode DSA Patterns Tracker">LeetCode Pattern Tracker</a></li>
+<li class="sep">›</li>
+<li><a href="https://leetcodepattern.com/#tracker">DSA Patterns</a></li>
+<li class="sep">›</li>
+<li aria-current="page" style="color:var(--text)">Sliding Window</li>
+</ol>
 </nav>
-
 <!-- ── TOP AD ── -->
 <div class="ad-wrap">
-  <!--
+<!--
   ADSENSE TOP BANNER — 728x90 leaderboard
   <ins class="adsbygoogle ad-banner" style="display:block"
        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
@@ -517,110 +471,100 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
        data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   -->
-  <div class="ad-unit ad-banner">728 × 90 — Top Banner Ad</div>
+<div class="ad-unit ad-banner">728 × 90 — Top Banner Ad</div>
 </div>
-
 <!-- ── HERO ── -->
 <div class="hero">
-  <div class="hero-badge">DSA Pattern Guide</div>
-  <h1>🪟 Sliding Window Pattern</h1>
-  <p class="hero-sub">From beginner to advanced — learn every Sliding Window technique used in FAANG interviews with real LeetCode problems and working code.</p>
-  <div class="hero-stats">
-    <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Sub-patterns</div></div>
-    <div class="hero-stat"><div class="hero-stat-num">28</div><div class="hero-stat-label">Problems</div></div>
-    <div class="hero-stat"><div class="hero-stat-num">O(n)</div><div class="hero-stat-label">Typical Time</div></div>
-    <div class="hero-stat"><div class="hero-stat-num">★★★</div><div class="hero-stat-label">Interview Freq.</div></div>
-  </div>
+<div class="hero-badge">DSA Pattern Guide</div>
+<h1>🪟 Sliding Window Pattern</h1>
+<p class="hero-sub">From beginner to advanced — learn every Sliding Window technique used in FAANG interviews with real LeetCode problems and working code.</p>
+<div class="hero-stats">
+<div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Sub-patterns</div></div>
+<div class="hero-stat"><div class="hero-stat-num">28</div><div class="hero-stat-label">Problems</div></div>
+<div class="hero-stat"><div class="hero-stat-num">O(n)</div><div class="hero-stat-label">Typical Time</div></div>
+<div class="hero-stat"><div class="hero-stat-num">★★★</div><div class="hero-stat-label">Interview Freq.</div></div>
 </div>
-
+</div>
 <!-- ── MAIN LAYOUT ── -->
 <div class="layout">
-
-  <!-- SIDEBAR TOC -->
-  <aside class="sidebar-toc" aria-label="Table of contents">
-    <div class="toc-title">On This Page</div>
-    <a class="toc-item" href="#what-is-sliding-window">What Is Sliding Window?</a>
-    <a class="toc-item" href="#when-to-use">When to Use It</a>
-    <a class="toc-item" href="#sub-patterns">Sub-patterns</a>
-    <a class="toc-item sub" href="#fixed-window">Fixed Window</a>
-    <a class="toc-item sub" href="#variable-window">Variable Window</a>
-    <a class="toc-item sub" href="#monotonic-deque">Monotonic Deque</a>
-    <a class="toc-item sub" href="#freq-matching">Frequency Matching</a>
-    <a class="toc-item" href="#template">Code Templates</a>
-    <a class="toc-item" href="#problems">All Problems</a>
-    <a class="toc-item" href="#tips">Tips & Tricks</a>
-    <a class="toc-item" href="#faq">FAQ</a>
-  </aside>
-
-  <!-- CONTENT -->
-  <main class="content" id="content">
-
-    <!-- WHAT IS -->
-    <section class="section" id="what-is-sliding-window" aria-labelledby="h-what">
-      <h2><span class="sec-icon">🪟</span> <span id="h-what">What Is the Sliding Window Pattern?</span></h2>
-      <p>The <strong>Sliding Window</strong> pattern is a technique that processes a contiguous subarray or substring by maintaining a "window" that slides across the data structure. Instead of recomputing the result for each new window from scratch — which costs O(n·k) — you incrementally update by removing the element that left and adding the element that entered, achieving <strong>O(n) time complexity</strong>.</p>
-      <p>It is one of the most frequently tested patterns in FAANG interviews, appearing in problems related to subarrays, substrings, stream data, and optimization under constraints.</p>
-
-      <div class="callout">
-        <div class="callout-title">Core Intuition</div>
-        <p>Think of it as a physical window on a train. As the train moves, the window reveals a new slice of the scenery while the old one disappears — you never see the whole landscape, just the current "window."</p>
-      </div>
-    </section>
-
-    <!-- WHEN TO USE -->
-    <section class="section" id="when-to-use" aria-labelledby="h-when">
-      <h2><span class="sec-icon">🎯</span> <span id="h-when">When to Use Sliding Window</span></h2>
-      <p>Recognize these signals in a problem statement to reach for the sliding window technique:</p>
-      <ul>
-        <li>The problem involves a <strong>contiguous subarray or substring</strong></li>
-        <li>You need to find a <strong>maximum, minimum, longest, or shortest</strong> subarray/substring</li>
-        <li>The problem mentions a <strong>fixed window size k</strong> or a <strong>constraint</strong> (at most k distinct, sum ≥ target)</li>
-        <li>A brute-force solution is O(n²) and you need to optimize to O(n)</li>
-        <li>The problem involves <strong>character frequencies or counts</strong> in a window</li>
-      </ul>
-
-      <div class="callout warning">
-        <div class="callout-title">When NOT to use it</div>
-        <p>Sliding Window requires the data to be linear (array or string) and the window to be contiguous. It does not apply to non-contiguous subsets, tree paths, or graph traversals.</p>
-      </div>
-    </section>
-
-    <!-- SUB-PATTERNS -->
-    <section class="section" id="sub-patterns" aria-labelledby="h-sub">
-      <h2><span class="sec-icon">🔬</span> <span id="h-sub">The 4 Sliding Window Sub-patterns</span></h2>
-      <div class="pattern-type-grid">
-        <div class="pattern-type-card">
-          <div class="ptc-title">1. Fixed Window</div>
-          <div class="ptc-desc">Window size k is constant. Slide by removing left and adding right on every step.</div>
-          <div class="ptc-ex">Max avg subarray of size k</div>
-        </div>
-        <div class="pattern-type-card" style="border-top-color:#6366f1">
-          <div class="ptc-title">2. Variable Window</div>
-          <div class="ptc-desc">Window expands until a constraint is violated, then shrinks from the left.</div>
-          <div class="ptc-ex">Longest substring ≤ k distinct chars</div>
-        </div>
-        <div class="pattern-type-card" style="border-top-color:#f59e0b">
-          <div class="ptc-title">3. Monotonic Deque</div>
-          <div class="ptc-desc">Track max/min inside the window using a double-ended queue (deque).</div>
-          <div class="ptc-ex">Sliding Window Maximum (#239)</div>
-        </div>
-        <div class="pattern-type-card" style="border-top-color:#10b981">
-          <div class="ptc-title">4. Frequency Matching</div>
-          <div class="ptc-desc">Compare character frequency maps of window vs target using a match counter.</div>
-          <div class="ptc-ex">Minimum Window Substring (#76)</div>
-        </div>
-      </div>
-
-      <!-- FIXED WINDOW -->
-      <h3 id="fixed-window">Pattern 1: Fixed-Size Window</h3>
-      <p>The window size never changes. Initialize the window for the first k elements, then slide right by adding one element and removing one.</p>
-      <div class="complexity-row">
-        <span class="badge badge-time">⏱ Time: O(n)</span>
-        <span class="badge badge-space">💾 Space: O(1)</span>
-      </div>
-      <div class="code-block">
-        <div class="code-header"><span class="code-lang">Python</span><span>Fixed Window Template</span></div>
-        <pre><code><span class="kw">def</span> <span class="fn">fixed_window</span>(arr, k):
+<!-- SIDEBAR TOC -->
+<aside aria-label="Table of contents" class="sidebar-toc">
+<div class="toc-title">On This Page</div>
+<a class="toc-item" href="#what-is-sliding-window">What Is Sliding Window?</a>
+<a class="toc-item" href="#when-to-use">When to Use It</a>
+<a class="toc-item" href="#sub-patterns">Sub-patterns</a>
+<a class="toc-item sub" href="#fixed-window">Fixed Window</a>
+<a class="toc-item sub" href="#variable-window">Variable Window</a>
+<a class="toc-item sub" href="#monotonic-deque">Monotonic Deque</a>
+<a class="toc-item sub" href="#freq-matching">Frequency Matching</a>
+<a class="toc-item" href="#template">Code Templates</a>
+<a class="toc-item" href="#problems">All Problems</a>
+<a class="toc-item" href="#tips">Tips &amp; Tricks</a>
+<a class="toc-item" href="#faq">FAQ</a>
+</aside>
+<!-- CONTENT -->
+<main class="content" id="content">
+<!-- WHAT IS -->
+<section aria-labelledby="h-what" class="section" id="what-is-sliding-window">
+<h2><span class="sec-icon">🪟</span> <span id="h-what">What Is the Sliding Window Pattern?</span></h2>
+<p>The <strong>Sliding Window</strong> pattern is a technique that processes a contiguous subarray or substring by maintaining a "window" that slides across the data structure. Instead of recomputing the result for each new window from scratch — which costs O(n·k) — you incrementally update by removing the element that left and adding the element that entered, achieving <strong>O(n) time complexity</strong>.</p>
+<p>It is one of the most frequently tested patterns in FAANG interviews, appearing in problems related to subarrays, substrings, stream data, and optimization under constraints.</p>
+<div class="callout">
+<div class="callout-title">Core Intuition</div>
+<p>Think of it as a physical window on a train. As the train moves, the window reveals a new slice of the scenery while the old one disappears — you never see the whole landscape, just the current "window."</p>
+</div>
+</section>
+<!-- WHEN TO USE -->
+<section aria-labelledby="h-when" class="section" id="when-to-use">
+<h2><span class="sec-icon">🎯</span> <span id="h-when">When to Use Sliding Window</span></h2>
+<p>Recognize these signals in a problem statement to reach for the sliding window technique:</p>
+<ul>
+<li>The problem involves a <strong>contiguous subarray or substring</strong></li>
+<li>You need to find a <strong>maximum, minimum, longest, or shortest</strong> subarray/substring</li>
+<li>The problem mentions a <strong>fixed window size k</strong> or a <strong>constraint</strong> (at most k distinct, sum ≥ target)</li>
+<li>A brute-force solution is O(n²) and you need to optimize to O(n)</li>
+<li>The problem involves <strong>character frequencies or counts</strong> in a window</li>
+</ul>
+<div class="callout warning">
+<div class="callout-title">When NOT to use it</div>
+<p>Sliding Window requires the data to be linear (array or string) and the window to be contiguous. It does not apply to non-contiguous subsets, tree paths, or graph traversals.</p>
+</div>
+</section>
+<!-- SUB-PATTERNS -->
+<section aria-labelledby="h-sub" class="section" id="sub-patterns">
+<h2><span class="sec-icon">🔬</span> <span id="h-sub">The 4 Sliding Window Sub-patterns</span></h2>
+<div class="pattern-type-grid">
+<div class="pattern-type-card">
+<div class="ptc-title">1. Fixed Window</div>
+<div class="ptc-desc">Window size k is constant. Slide by removing left and adding right on every step.</div>
+<div class="ptc-ex">Max avg subarray of size k</div>
+</div>
+<div class="pattern-type-card" style="border-top-color:#6366f1">
+<div class="ptc-title">2. Variable Window</div>
+<div class="ptc-desc">Window expands until a constraint is violated, then shrinks from the left.</div>
+<div class="ptc-ex">Longest substring ≤ k distinct chars</div>
+</div>
+<div class="pattern-type-card" style="border-top-color:#f59e0b">
+<div class="ptc-title">3. Monotonic Deque</div>
+<div class="ptc-desc">Track max/min inside the window using a double-ended queue (deque).</div>
+<div class="ptc-ex">Sliding Window Maximum (#239)</div>
+</div>
+<div class="pattern-type-card" style="border-top-color:#10b981">
+<div class="ptc-title">4. Frequency Matching</div>
+<div class="ptc-desc">Compare character frequency maps of window vs target using a match counter.</div>
+<div class="ptc-ex">Minimum Window Substring (#76)</div>
+</div>
+</div>
+<!-- FIXED WINDOW -->
+<h3 id="fixed-window">Pattern 1: Fixed-Size Window</h3>
+<p>The window size never changes. Initialize the window for the first k elements, then slide right by adding one element and removing one.</p>
+<div class="complexity-row">
+<span class="badge badge-time">⏱ Time: O(n)</span>
+<span class="badge badge-space">💾 Space: O(1)</span>
+</div>
+<div class="code-block">
+<div class="code-header"><span class="code-lang">Python</span><span>Fixed Window Template</span></div>
+<pre><code><span class="kw">def</span> <span class="fn">fixed_window</span>(arr, k):
     <span class="cm"># Build the initial window</span>
     window_sum = <span class="fn">sum</span>(arr[:k])
     result = window_sum
@@ -631,19 +575,18 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
         result = <span class="fn">max</span>(result, window_sum)
 
     <span class="kw">return</span> result</code></pre>
-      </div>
-      <p><strong>Classic problems:</strong> <a href="https://leetcode.com/problems/maximum-average-subarray-i/" target="_blank" rel="noopener">643. Maximum Average Subarray I</a>, <a href="https://leetcode.com/problems/moving-average-from-data-stream/" target="_blank" rel="noopener">346. Moving Average from Data Stream</a></p>
-
-      <!-- VARIABLE WINDOW -->
-      <h3 id="variable-window">Pattern 2: Variable-Size Window</h3>
-      <p>Expand the right pointer unconditionally. When the constraint is violated, shrink from the left until the constraint is restored. The answer is tracked throughout.</p>
-      <div class="complexity-row">
-        <span class="badge badge-time">⏱ Time: O(n)</span>
-        <span class="badge badge-space">💾 Space: O(k)</span>
-      </div>
-      <div class="code-block">
-        <div class="code-header"><span class="code-lang">Python</span><span>Variable Window Template</span></div>
-        <pre><code><span class="kw">def</span> <span class="fn">variable_window</span>(s, k):
+</div>
+<p><strong>Classic problems:</strong> <a href="https://leetcode.com/problems/maximum-average-subarray-i/" rel="noopener" target="_blank">643. Maximum Average Subarray I</a>, <a href="https://leetcode.com/problems/moving-average-from-data-stream/" rel="noopener" target="_blank">346. Moving Average from Data Stream</a></p>
+<!-- VARIABLE WINDOW -->
+<h3 id="variable-window">Pattern 2: Variable-Size Window</h3>
+<p>Expand the right pointer unconditionally. When the constraint is violated, shrink from the left until the constraint is restored. The answer is tracked throughout.</p>
+<div class="complexity-row">
+<span class="badge badge-time">⏱ Time: O(n)</span>
+<span class="badge badge-space">💾 Space: O(k)</span>
+</div>
+<div class="code-block">
+<div class="code-header"><span class="code-lang">Python</span><span>Variable Window Template</span></div>
+<pre><code><span class="kw">def</span> <span class="fn">variable_window</span>(s, k):
     <span class="kw">from</span> collections <span class="kw">import</span> defaultdict
     freq = defaultdict(<span class="fn">int</span>)
     left = <span class="num">0</span>
@@ -652,7 +595,7 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
     <span class="kw">for</span> right <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(s)):
         freq[s[right]] += <span class="num">1</span>           <span class="cm"># expand window</span>
 
-        <span class="kw">while</span> <span class="fn">len</span>(freq) > k:           <span class="cm"># constraint violated</span>
+        <span class="kw">while</span> <span class="fn">len</span>(freq) &gt; k:           <span class="cm"># constraint violated</span>
             freq[s[left]] -= <span class="num">1</span>
             <span class="kw">if</span> freq[s[left]] == <span class="num">0</span>:
                 <span class="kw">del</span> freq[s[left]]
@@ -661,20 +604,19 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
         result = <span class="fn">max</span>(result, right - left + <span class="num">1</span>)
 
     <span class="kw">return</span> result</code></pre>
-      </div>
-      <p><strong>Classic problems:</strong> <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">3. Longest Substring Without Repeating Characters</a>, <a href="https://leetcode.com/problems/fruit-into-baskets/" target="_blank" rel="noopener">904. Fruit Into Baskets</a>, <a href="https://leetcode.com/problems/minimum-size-subarray-sum/" target="_blank" rel="noopener">209. Minimum Size Subarray Sum</a></p>
-
-      <!-- MONOTONIC DEQUE -->
-      <h3 id="monotonic-deque">Pattern 3: Monotonic Deque (Max/Min in Window)</h3>
-      <p>When you need the maximum or minimum of the current window in O(1), maintain a deque of indices whose values form a decreasing (for max) or increasing (for min) sequence. Remove elements outside the window and smaller/larger elements that are no longer useful.</p>
-      <div class="complexity-row">
-        <span class="badge badge-time">⏱ Time: O(n)</span>
-        <span class="badge badge-space">💾 Space: O(k)</span>
-        <span class="badge badge-diff badge-hard">Hard</span>
-      </div>
-      <div class="code-block">
-        <div class="code-header"><span class="code-lang">Python</span><span>Monotonic Deque Template — LC #239 Sliding Window Maximum</span></div>
-        <pre><code><span class="kw">from</span> collections <span class="kw">import</span> deque
+</div>
+<p><strong>Classic problems:</strong> <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" rel="noopener" target="_blank">3. Longest Substring Without Repeating Characters</a>, <a href="https://leetcode.com/problems/fruit-into-baskets/" rel="noopener" target="_blank">904. Fruit Into Baskets</a>, <a href="https://leetcode.com/problems/minimum-size-subarray-sum/" rel="noopener" target="_blank">209. Minimum Size Subarray Sum</a></p>
+<!-- MONOTONIC DEQUE -->
+<h3 id="monotonic-deque">Pattern 3: Monotonic Deque (Max/Min in Window)</h3>
+<p>When you need the maximum or minimum of the current window in O(1), maintain a deque of indices whose values form a decreasing (for max) or increasing (for min) sequence. Remove elements outside the window and smaller/larger elements that are no longer useful.</p>
+<div class="complexity-row">
+<span class="badge badge-time">⏱ Time: O(n)</span>
+<span class="badge badge-space">💾 Space: O(k)</span>
+<span class="badge badge-diff badge-hard">Hard</span>
+</div>
+<div class="code-block">
+<div class="code-header"><span class="code-lang">Python</span><span>Monotonic Deque Template — LC #239 Sliding Window Maximum</span></div>
+<pre><code><span class="kw">from</span> collections <span class="kw">import</span> deque
 
 <span class="kw">def</span> <span class="fn">maxSlidingWindow</span>(nums, k):
     dq = deque()        <span class="cm"># stores indices, values are decreasing</span>
@@ -682,33 +624,32 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
 
     <span class="kw">for</span> i, num <span class="kw">in</span> <span class="fn">enumerate</span>(nums):
         <span class="cm"># Remove indices outside window</span>
-        <span class="kw">if</span> dq <span class="kw">and</span> dq[<span class="num">0</span>] < i - k + <span class="num">1</span>:
+        <span class="kw">if</span> dq <span class="kw">and</span> dq[<span class="num">0</span>] &lt; i - k + <span class="num">1</span>:
             dq.popleft()
 
         <span class="cm"># Remove smaller elements (they'll never be the max)</span>
-        <span class="kw">while</span> dq <span class="kw">and</span> nums[dq[-<span class="num">1</span>]] < num:
+        <span class="kw">while</span> dq <span class="kw">and</span> nums[dq[-<span class="num">1</span>]] &lt; num:
             dq.pop()
 
         dq.append(i)
 
-        <span class="kw">if</span> i >= k - <span class="num">1</span>:
+        <span class="kw">if</span> i &gt;= k - <span class="num">1</span>:
             result.append(nums[dq[<span class="num">0</span>]])  <span class="cm"># front is always the max</span>
 
     <span class="kw">return</span> result</code></pre>
-      </div>
-
-      <!-- FREQ MATCHING -->
-      <h3 id="freq-matching">Pattern 4: Frequency Matching Window</h3>
-      <div class="pat-progress" aria-label="Progress for this pattern"><span style="font-size:11px;color:var(--muted);">Progress:</span><div class="pat-progress-bar"><div class="pat-progress-fill" data-pattern="sliding-window" data-total="5" style="width:0%"></div></div><span class="pat-progress-count" data-pattern="sliding-window" data-total="5" style="font-size:11px;color:var(--accent);">0 / 5</span></div>
-      <p>Used when the window must contain all characters of a target string (possibly with extra characters). Track a "formed" count — how many characters in the window have met their required frequency. When formed equals the number of unique characters in target, you have a valid window.</p>
-      <div class="complexity-row">
-        <span class="badge badge-time">⏱ Time: O(n + m)</span>
-        <span class="badge badge-space">💾 Space: O(n + m)</span>
-        <span class="badge badge-diff badge-hard">Hard</span>
-      </div>
-      <div class="code-block">
-        <div class="code-header"><span class="code-lang">Python</span><span>Frequency Matching — LC #76 Minimum Window Substring</span></div>
-        <pre><code><span class="kw">from</span> collections <span class="kw">import</span> Counter
+</div>
+<!-- FREQ MATCHING -->
+<h3 id="freq-matching">Pattern 4: Frequency Matching Window</h3>
+<div aria-label="Progress for this pattern" class="pat-progress"><span style="font-size:11px;color:var(--muted);">Progress:</span><div class="pat-progress-bar"><div class="pat-progress-fill" data-pattern="sliding-window" data-total="5" style="width:0%"></div></div><span class="pat-progress-count" data-pattern="sliding-window" data-total="5" style="font-size:11px;color:var(--accent);">0 / 5</span></div>
+<p>Used when the window must contain all characters of a target string (possibly with extra characters). Track a "formed" count — how many characters in the window have met their required frequency. When formed equals the number of unique characters in target, you have a valid window.</p>
+<div class="complexity-row">
+<span class="badge badge-time">⏱ Time: O(n + m)</span>
+<span class="badge badge-space">💾 Space: O(n + m)</span>
+<span class="badge badge-diff badge-hard">Hard</span>
+</div>
+<div class="code-block">
+<div class="code-header"><span class="code-lang">Python</span><span>Frequency Matching — LC #76 Minimum Window Substring</span></div>
+<pre><code><span class="kw">from</span> collections <span class="kw">import</span> Counter
 
 <span class="kw">def</span> <span class="fn">minWindow</span>(s, t):
     need = Counter(t)
@@ -723,21 +664,20 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
             have += <span class="num">1</span>
 
         <span class="kw">while</span> have == total:
-            <span class="kw">if</span> (right - left + <span class="num">1</span>) < res_len:
+            <span class="kw">if</span> (right - left + <span class="num">1</span>) &lt; res_len:
                 res, res_len = [left, right], right - left + <span class="num">1</span>
             window[s[left]] -= <span class="num">1</span>
-            <span class="kw">if</span> s[left] <span class="kw">in</span> need <span class="kw">and</span> window[s[left]] < need[s[left]]:
+            <span class="kw">if</span> s[left] <span class="kw">in</span> need <span class="kw">and</span> window[s[left]] &lt; need[s[left]]:
                 have -= <span class="num">1</span>
             left += <span class="num">1</span>
 
     l, r = res
     <span class="kw">return</span> s[l:r+<span class="num">1</span>] <span class="kw">if</span> res_len != <span class="fn">float</span>(<span class="str">"inf"</span>) <span class="kw">else</span> <span class="str">""</span></code></pre>
-      </div>
-    </section>
-
-    <!-- AD IN FEED -->
-    <div class="ad-wrap">
-      <!--
+</div>
+</section>
+<!-- AD IN FEED -->
+<div class="ad-wrap">
+<!--
       ADSENSE IN-FEED AD
       <ins class="adsbygoogle ad-in-feed" style="display:block"
            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
@@ -745,44 +685,47 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
            data-ad-format="auto"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       -->
-      <div class="ad-unit ad-in-feed">In-Feed Ad · 728 × 90</div>
-    </div>
-
-    <!-- ALL PROBLEMS -->
-    <section class="section" id="problems" aria-labelledby="h-problems">
-      <h2><span class="sec-icon">📋</span> <span id="h-problems">All Sliding Window LeetCode Problems</span></h2>
-      <p>22 curated problems across 3 sub-patterns. Start with Fixed Window, progress to Variable and Monotonic Deque.</p>
-      <div id="problems-container"></div>
-    </section>
-
-    <!-- TIPS -->
-    <section class="section" id="tips" aria-labelledby="h-tips">
-      <h2><span class="sec-icon">💡</span> <span id="h-tips">Interview Tips & Common Mistakes</span></h2>
-
-      <div class="callout tip">
-        <div class="callout-title">Tip #1 — Identify the constraint first</div>
-        <p>Before coding, ask: "What defines a valid window?" Is it the size (fixed), a sum (variable), or a character count (frequency)? The constraint determines the pattern.</p>
-      </div>
-
-      <div class="callout tip">
-        <div class="callout-title">Tip #2 — The "at most k" trick</div>
-        <p>Problems asking for subarrays with exactly k distinct values can be solved as: f(exactly k) = f(at most k) − f(at most k−1). This converts "exact" constraints to "at most" which is easier to window.</p>
-      </div>
-
-      <div class="callout warning">
-        <div class="callout-title">Common Mistake — Off-by-one on window size</div>
-        <p>Remember: window size = right − left + 1. When shrinking, increment left before computing the new window size. Always verify your template on the example case before submitting.</p>
-      </div>
-
-      <div class="callout warning">
-        <div class="callout-title">Common Mistake — Forgetting to update result inside the while loop</div>
-        <p>In some problems, the optimal window occurs while you are shrinking, not just after expanding. Update the result inside both the expansion and shrinkage phases when needed.</p>
-      </div>
-    </section>
-
-    <!-- AD 2 -->
-    <div class="ad-wrap">
-      <!--
+<div class="ad-unit ad-in-feed">In-Feed Ad · 728 × 90</div>
+</div>
+<!-- ALL PROBLEMS -->
+<section class="section" id="template"><h2>Java template · Maximum fixed-width sum</h2><pre style="overflow:auto;max-width:100%"><code>static long bestSum(int[] a, int k) {
+    if (k &lt; 1 || k &gt; a.length)
+        throw new IllegalArgumentException();
+    long sum = 0, best = Long.MIN_VALUE;
+    for (int r = 0; r &lt; a.length; r++) {
+        sum += a[r];
+        if (r &gt;= k) sum -= a[r - k];
+        if (r &gt;= k - 1) best = Math.max(best, sum);
+    }
+    return best;
+}</code></pre><p>For [-5, -1, -3] with width 2 the sums are -6 and -4. Starting best at zero would incorrectly accept an empty window. Each item enters once and leaves at most once, giving O(n) time and O(1) space.</p></section><section aria-labelledby="h-problems" class="section" id="problems">
+<h2><span class="sec-icon">📋</span> <span id="h-problems">All Sliding Window LeetCode Problems</span></h2>
+<p>22 curated problems across 3 sub-patterns. Start with Fixed Window, progress to Variable and Monotonic Deque.</p>
+<div id="problems-container"></div>
+</section>
+<!-- TIPS -->
+<section aria-labelledby="h-tips" class="section" id="tips">
+<h2><span class="sec-icon">💡</span> <span id="h-tips">Interview Tips &amp; Common Mistakes</span></h2>
+<div class="callout tip">
+<div class="callout-title">Tip #1 — Identify the constraint first</div>
+<p>Before coding, ask: "What defines a valid window?" Is it the size (fixed), a sum (variable), or a character count (frequency)? The constraint determines the pattern.</p>
+</div>
+<div class="callout tip">
+<div class="callout-title">Tip #2 — The "at most k" trick</div>
+<p>Problems asking for subarrays with exactly k distinct values can be solved as: f(exactly k) = f(at most k) − f(at most k−1). This converts "exact" constraints to "at most" which is easier to window.</p>
+</div>
+<div class="callout warning">
+<div class="callout-title">Common Mistake — Off-by-one on window size</div>
+<p>Remember: window size = right − left + 1. When shrinking, increment left before computing the new window size. Always verify your template on the example case before submitting.</p>
+</div>
+<div class="callout warning">
+<div class="callout-title">Common Mistake — Forgetting to update result inside the while loop</div>
+<p>In some problems, the optimal window occurs while you are shrinking, not just after expanding. Update the result inside both the expansion and shrinkage phases when needed.</p>
+</div>
+</section>
+<!-- AD 2 -->
+<div class="ad-wrap">
+<!--
       ADSENSE IN-FEED AD 2
       <ins class="adsbygoogle ad-in-feed" style="display:block"
            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
@@ -790,145 +733,129 @@ code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height:
            data-ad-format="auto"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       -->
-      <div class="ad-unit ad-in-feed">In-Feed Ad 2 · 728 × 90</div>
-    </div>
-
-    <!-- FAQ -->
-    <!-- Explore More Patterns section + Resume CTA -->
-    <section style="background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:24px;margin:0 0 32px;" aria-label="Explore More Patterns">
-      <h2 style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:14px;">🗺️ Explore More DSA Patterns</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px;">
-        <a href="/two-pointers.html" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
-          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">👉 Two Pointers</div>
-          <div style="font-size:11px;color:var(--muted);">Two Pointers Pattern Guide →</div>
-        </a>
-        <a href="/#cat-4" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
-          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">🧮 Dynamic Programming</div>
-          <div style="font-size:11px;color:var(--muted);">11 patterns · 35 problems →</div>
-        </a>
-        <a href="/#cat-3" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
-          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">🕸️ Graph Algorithms</div>
-          <div style="font-size:11px;color:var(--muted);">8 patterns · 53 problems →</div>
-        </a>
-        <!-- <a href="/resume-checker.html" style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.3)'">
-          <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:4px;">📄 Resume Checker</div>
-          <div style="font-size:11px;color:var(--muted);">Analyze for ATS & interviews →</div>
-        </a> -->
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="/#tracker" style="background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;">Track All 368 Problems →</a>
-        <a href="/resume-checker.html" style="background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;">Analyze Your Resume →</a>
-      </div>
-    </section>
-
-    <!-- Internal cross-link before FAQ — SEO internal linking -->
-    <aside style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 20px;margin:0 0 32px;" aria-label="Related pattern guide">
-      <p style="margin:0;font-size:13px;color:var(--muted);">
-        <strong style="color:var(--text);">Related Pattern:</strong>
+<div class="ad-unit ad-in-feed">In-Feed Ad 2 · 728 × 90</div>
+</div>
+<!-- FAQ -->
+<!-- Explore More Patterns section + Resume CTA -->
+<section aria-label="Explore More Patterns" style="background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:24px;margin:0 0 32px;">
+<h2 style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:14px;">🗺️ Explore More DSA Patterns</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px;">
+<a href="/two-pointers.html" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--accent)'" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;">
+<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">👉 Two Pointers</div>
+<div style="font-size:11px;color:var(--muted);">Two Pointers Pattern Guide →</div>
+</a>
+<a href="/#cat-4" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--accent)'" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;">
+<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">🧮 Dynamic Programming</div>
+<div style="font-size:11px;color:var(--muted);">11 patterns · 35 problems →</div>
+</a>
+<a href="/#cat-3" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--accent)'" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color 0.15s;">
+<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">🕸️ Graph Algorithms</div>
+<div style="font-size:11px;color:var(--muted);">8 patterns · 53 problems →</div>
+</a>
+<!-- -->
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<a href="/#tracker" style="background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;">Track All 368 Problems →</a>
+</div>
+</section>
+<!-- Internal cross-link before FAQ — SEO internal linking -->
+<aside aria-label="Related pattern guide" style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 20px;margin:0 0 32px;">
+<p style="margin:0;font-size:13px;color:var(--muted);">
+<strong style="color:var(--text);">Related Pattern:</strong>
         Sliding Window and <a href="two-pointers.html" style="color:var(--accent);font-weight:600;">Two Pointers</a> are closely connected — most Sliding Window problems use two pointer indices internally.
         Read the <a href="two-pointers.html" style="color:var(--accent);font-weight:600;" title="Two Pointers Pattern Guide">Two Pointers Pattern Guide</a> next, or
         <a href="https://leetcodepattern.com/#tracker" style="color:var(--accent);">track all 88 patterns</a> on the main tracker.
       </p>
-    </aside>
-    <section class="section" id="faq" aria-labelledby="h-faq">
-      <h2><span class="sec-icon">❓</span> <span id="h-faq">Sliding Window FAQ</span></h2>
-
-      <details class="faq-item" open>
-        <summary class="faq-q">What is the Sliding Window pattern in LeetCode?</summary>
-        <p class="faq-a">The Sliding Window pattern maintains a contiguous subarray or substring as a "window" that slides through the data. It reduces time complexity from O(n²) to O(n) by incrementally updating the window result — adding the entering element and removing the leaving element — instead of recomputing from scratch.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">When should I use a fixed vs variable sliding window?</summary>
-        <p class="faq-a">Use a <strong>fixed window</strong> when the problem specifies an exact window size k (e.g., "maximum average subarray of size k"). Use a <strong>variable window</strong> when the window size changes based on a constraint (e.g., "longest substring with at most k distinct characters"). The key difference is whether the window size is given or derived.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">What is the time complexity of Sliding Window?</summary>
-        <p class="faq-a">Most Sliding Window algorithms run in <strong>O(n)</strong> time because each element is added to and removed from the window at most once. Space complexity is typically <strong>O(1)</strong> for fixed windows or <strong>O(k)</strong> for windows using a hash map to track element frequencies, where k is the number of distinct elements.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">What are the most important Sliding Window problems to practice?</summary>
-        <p class="faq-a">The five must-solve problems are: <strong>Minimum Window Substring</strong> (hard — frequency matching), <strong>Longest Substring Without Repeating Characters</strong> (medium — variable window), <strong>Sliding Window Maximum</strong> (hard — monotonic deque), <strong>Longest Repeating Character Replacement</strong> (medium — maxCount trick), and <strong>Fruit Into Baskets</strong> (medium — at most k distinct). Master these and you can handle any sliding window interview question.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">How is Sliding Window different from Two Pointers?</summary>
-        <p class="faq-a">Both use two indices, but with different semantics. <strong>Sliding Window</strong> always operates on a contiguous subarray/substring between left and right pointers, focusing on the window contents. <strong>Two Pointers</strong> are more general — the pointers can move independently, toward each other, or at different speeds (fast &amp; slow), and don't always define a contiguous window.</p>
-      </details>
-    </section>
-
-    <!-- RELATED LINKS -->
-    <section class="section" aria-labelledby="h-related">
-      <h2><span class="sec-icon">🔗</span> <span id="h-related">Related Guides & Resources</span></h2>
-      <ul>
-        <li><a href="two-pointers.html">Two Pointers Pattern Guide – LeetCode Problems &amp; Templates</a> — master the foundational two-pointer technique</li>
-        <li><a href="https://leetcodepattern.com/#cat-1">Practice Sliding Window on the Tracker</a> — track your progress across all 28 problems</li>
-        <li><a href="https://leetcodepattern.com/#tracker">Full DSA Patterns Tracker</a> — all 88 patterns in one place</li>
-        <li><a href="https://leetcodepattern.com/#study-plan">8-Week Interview Study Plan</a> — where sliding window fits</li>
-      </ul>
-    </section>
-
-  </main>
+</aside>
+<section aria-labelledby="h-faq" class="section" id="faq">
+<h2><span class="sec-icon">❓</span> <span id="h-faq">Sliding Window FAQ</span></h2>
+<details class="faq-item" open="">
+<summary class="faq-q">What is the Sliding Window pattern in LeetCode?</summary>
+<p class="faq-a">The Sliding Window pattern maintains a contiguous subarray or substring as a "window" that slides through the data. It reduces time complexity from O(n²) to O(n) by incrementally updating the window result — adding the entering element and removing the leaving element — instead of recomputing from scratch.</p>
+</details>
+<details open class="faq-item">
+<summary class="faq-q">When should I use a fixed vs variable sliding window?</summary>
+<p class="faq-a">Use a <strong>fixed window</strong> when the problem specifies an exact window size k (e.g., "maximum average subarray of size k"). Use a <strong>variable window</strong> when the window size changes based on a constraint (e.g., "longest substring with at most k distinct characters"). The key difference is whether the window size is given or derived.</p>
+</details>
+<details open class="faq-item">
+<summary class="faq-q">What is the time complexity of Sliding Window?</summary>
+<p class="faq-a">Most Sliding Window algorithms run in <strong>O(n)</strong> time because each element is added to and removed from the window at most once. Space complexity is typically <strong>O(1)</strong> for fixed windows or <strong>O(k)</strong> for windows using a hash map to track element frequencies, where k is the number of distinct elements.</p>
+</details>
+<details open class="faq-item">
+<summary class="faq-q">What are the most important Sliding Window problems to practice?</summary>
+<p class="faq-a">The five must-solve problems are: <strong>Minimum Window Substring</strong> (hard — frequency matching), <strong>Longest Substring Without Repeating Characters</strong> (medium — variable window), <strong>Sliding Window Maximum</strong> (hard — monotonic deque), <strong>Longest Repeating Character Replacement</strong> (medium — maxCount trick), and <strong>Fruit Into Baskets</strong> (medium — at most k distinct). Master these and you can handle any sliding window interview question.</p>
+</details>
+<details open class="faq-item">
+<summary class="faq-q">How is Sliding Window different from Two Pointers?</summary>
+<p class="faq-a">Both use two indices, but with different semantics. <strong>Sliding Window</strong> always operates on a contiguous subarray/substring between left and right pointers, focusing on the window contents. <strong>Two Pointers</strong> are more general — the pointers can move independently, toward each other, or at different speeds (fast &amp; slow), and don't always define a contiguous window.</p>
+</details>
+</section>
+<!-- RELATED LINKS -->
+<section aria-labelledby="h-related" class="section">
+<h2><span class="sec-icon">🔗</span> <span id="h-related">Related Guides &amp; Resources</span></h2>
+<ul>
+<li><a href="two-pointers.html">Two Pointers Pattern Guide – LeetCode Problems &amp; Templates</a> — master the foundational two-pointer technique</li>
+<li><a href="https://leetcodepattern.com/#cat-1">Practice Sliding Window on the Tracker</a> — track your progress across all 28 problems</li>
+<li><a href="https://leetcodepattern.com/#tracker">Full DSA Patterns Tracker</a> — all 88 patterns in one place</li>
+<li><a href="https://leetcodepattern.com/#study-plan">8-Week Interview Study Plan</a> — where sliding window fits</li>
+</ul>
+</section>
+</main>
 </div>
-
 <!-- ── FOOTER ── -->
-<footer style="background:var(--surface,#131627);border-top:1px solid var(--border,#252a45);padding:36px 24px 20px;" role="contentinfo" aria-label="Site footer">
-  <div style="text-align:center;margin-bottom:24px;">
-    <div style="background:var(--surface2,#1a1f35);border:1px dashed var(--border,#252a45);border-radius:10px;height:90px;max-width:728px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--muted,#64748b);text-transform:uppercase;letter-spacing:.08em;position:relative;">
-      <span style="position:absolute;top:6px;left:10px;font-size:9px;color:var(--border,#252a45);letter-spacing:.1em;">Advertisement</span>
+<footer aria-label="Site footer" role="contentinfo" style="background:var(--surface,#131627);border-top:1px solid var(--border,#252a45);padding:36px 24px 20px;">
+<div style="text-align:center;margin-bottom:24px;">
+<div style="background:var(--surface2,#1a1f35);border:1px dashed var(--border,#252a45);border-radius:10px;height:90px;max-width:728px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--muted,#64748b);text-transform:uppercase;letter-spacing:.08em;position:relative;">
+<span style="position:absolute;top:6px;left:10px;font-size:9px;color:var(--border,#252a45);letter-spacing:.1em;">Advertisement</span>
       728 × 90 — Footer Banner Ad
     </div>
-  </div>
-  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-bottom:28px;">
-    <div>
-      <div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">⚡ LCPattern</div>
-      <p style="font-size:12px;color:var(--muted,#64748b);line-height:1.7;margin-bottom:10px;">Free DSA patterns tracker. 88 patterns, 368 problems. Built for FAANG interview prep.</p>
-      <a href="/#tracker" style="background:var(--accent,#6366f1);color:#fff;font-size:12px;font-weight:700;padding:7px 14px;border-radius:7px;text-decoration:none;">Start Tracking →</a>
-    </div>
-    <div>
-      <div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Pattern Guides</div>
-      <ul style="list-style:none;padding:0;">
-        <li style="margin-bottom:7px;"><a href="/two-pointers.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">👉 Two Pointers</a></li>
-        <li style="margin-bottom:7px;"><a href="/sliding-window.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">🪟 Sliding Window</a></li>
-        <!-- <li style="margin-bottom:7px;"><a href="/resume-checker.html" style="font-size:13px;color:var(--green,#10b981);text-decoration:none;">📄 Resume Checker</a></li> -->
-        <li style="margin-bottom:7px;"><a href="/#cat-4" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">🧮 Dynamic Programming</a></li>
-        <li style="margin-bottom:7px;"><a href="/#cat-3" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">🕸️ Graph Algorithms</a></li>
-      </ul>
-    </div>
-    <div>
-      <div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Resources</div>
-      <ul style="list-style:none;padding:0;">
-        <li style="margin-bottom:7px;"><a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">LeetCode</a></li>
-        <li style="margin-bottom:7px;"><a href="https://neetcode.io" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">NeetCode</a></li>
-        <li style="margin-bottom:7px;"><a href="https://takeuforward.org" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Striver's SDE Sheet</a></li>
-        <li style="margin-bottom:7px;"><a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">GeeksForGeeks</a></li>
-      </ul>
-    </div>
-    <div>
-      <div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Company</div>
-      <ul style="list-style:none;padding:0;">
-        <li style="margin-bottom:7px;"><a href="/about.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">About Us</a></li>
-        <li style="margin-bottom:7px;"><a href="/privacy-policy.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Privacy Policy</a></li>
-        <li style="margin-bottom:7px;"><a href="/terms.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Terms of Service</a></li>
-        <li style="margin-bottom:7px;"><a href="/contact.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Contact Us</a></li>
-        <li style="margin-bottom:7px;"><a href="/sitemap.xml" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Sitemap</a></li>
-      </ul>
-    </div>
-  </div>
-  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--border,#252a45);font-size:12px;color:var(--muted,#64748b);">
-    <span>© 2025 <a href="https://leetcodepattern.com/" style="color:var(--accent,#6366f1);font-weight:600;text-decoration:none;">LeetCode Pattern Tracker</a>. All rights reserved.</span>
-    <span style="display:flex;gap:14px;flex-wrap:wrap;">
-      <a href="/privacy-policy.html" style="color:var(--muted,#64748b);text-decoration:none;">Privacy</a>
-      <a href="/terms.html" style="color:var(--muted,#64748b);text-decoration:none;">Terms</a>
-      <a href="/about.html" style="color:var(--muted,#64748b);text-decoration:none;">About</a>
-      <a href="/contact.html" style="color:var(--muted,#64748b);text-decoration:none;">Contact</a>
-    </span>
-  </div>
+</div>
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-bottom:28px;">
+<div>
+<div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">⚡ LCPattern</div>
+<p style="font-size:12px;color:var(--muted,#64748b);line-height:1.7;margin-bottom:10px;">Free DSA patterns tracker. 88 patterns, 368 problems. Built for FAANG interview prep.</p>
+<a href="/#tracker" style="background:var(--accent,#6366f1);color:#fff;font-size:12px;font-weight:700;padding:7px 14px;border-radius:7px;text-decoration:none;">Start Tracking →</a>
+</div>
+<div>
+<div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Pattern Guides</div>
+<ul style="list-style:none;padding:0;">
+<li style="margin-bottom:7px;"><a href="/two-pointers.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">👉 Two Pointers</a></li>
+<li style="margin-bottom:7px;"><a href="/sliding-window.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">🪟 Sliding Window</a></li>
+<!-- <li style="margin-bottom:7px;"></li> -->
+<li style="margin-bottom:7px;"><a href="/#cat-4" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">🧮 Dynamic Programming</a></li>
+<li style="margin-bottom:7px;"><a href="/#cat-3" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">🕸️ Graph Algorithms</a></li>
+</ul>
+</div>
+<div>
+<div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Resources</div>
+<ul style="list-style:none;padding:0;">
+<li style="margin-bottom:7px;"><a href="https://leetcode.com" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;" target="_blank">LeetCode</a></li>
+<li style="margin-bottom:7px;"><a href="https://neetcode.io" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;" target="_blank">NeetCode</a></li>
+<li style="margin-bottom:7px;"><a href="https://takeuforward.org" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;" target="_blank">Striver's SDE Sheet</a></li>
+<li style="margin-bottom:7px;"><a href="https://www.geeksforgeeks.org" rel="noopener noreferrer" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;" target="_blank">GeeksForGeeks</a></li>
+</ul>
+</div>
+<div>
+<div style="font-size:11px;font-weight:700;color:var(--text,#e2e8f0);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Company</div>
+<ul style="list-style:none;padding:0;">
+<li style="margin-bottom:7px;"><a href="/about.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">About Us</a></li>
+<li style="margin-bottom:7px;"><a href="/privacy-policy.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Privacy Policy</a></li>
+<li style="margin-bottom:7px;"><a href="/terms.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Terms of Service</a></li>
+<li style="margin-bottom:7px;"><a href="/contact.html" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Contact Us</a></li>
+<li style="margin-bottom:7px;"><a href="/sitemap.xml" style="font-size:13px;color:var(--muted,#64748b);text-decoration:none;">Sitemap</a></li>
+</ul>
+</div>
+</div>
+<div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--border,#252a45);font-size:12px;color:var(--muted,#64748b);">
+<span>© 2025 <a href="https://leetcodepattern.com/" style="color:var(--accent,#6366f1);font-weight:600;text-decoration:none;">LeetCode Pattern Tracker</a>. All rights reserved.</span>
+<span style="display:flex;gap:14px;flex-wrap:wrap;">
+<a href="/privacy-policy.html" style="color:var(--muted,#64748b);text-decoration:none;">Privacy</a>
+<a href="/terms.html" style="color:var(--muted,#64748b);text-decoration:none;">Terms</a>
+<a href="/about.html" style="color:var(--muted,#64748b);text-decoration:none;">About</a>
+<a href="/contact.html" style="color:var(--muted,#64748b);text-decoration:none;">Contact</a>
+</span>
+</div>
 </footer>
-
-
 <script>
 // ── Page-level tracking for sliding-window ──
 // Loads from localStorage/Firebase and renders checked state on all problem rows
@@ -1038,16 +965,18 @@ window.refreshPageUI = function() {
     const done = window.isDone(pattern, slug);
     if (done) doneCount++;
     row.classList.toggle('done-row', done);
-    const chk = document.getElementById('chk-' + slug);
+    const chk = row.querySelector('.track-check');
     if (chk) { chk.classList.toggle('done', done); chk.setAttribute('aria-checked', String(done)); }
   });
   // Update progress bars + counters
   document.querySelectorAll('.pat-progress-count[data-pattern="sliding-window"]').forEach(el => {
+    const doneCount=el.closest('section').querySelectorAll('.done-row').length;
     const total = parseInt(el.dataset.total || 0);
     el.textContent = doneCount + ' / ' + total;
     el.style.color = doneCount > 0 && doneCount === total ? 'var(--green)' : 'var(--accent)';
   });
   document.querySelectorAll('.pat-progress-fill[data-pattern="sliding-window"]').forEach(el => {
+    const doneCount=el.closest('section').querySelectorAll('.done-row').length;
     const total = parseInt(el.dataset.total || 1);
     el.style.width = Math.round((doneCount / total) * 100) + '%';
   });
@@ -1086,8 +1015,8 @@ function renderProblems(dataArr, pattern, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = dataArr.map(section => `
-    <section class="section" id="${section.id}" aria-labelledby="h-${section.id}" style="scroll-margin-top:80px;">
-      <h3 id="h-${section.id}">${section.section}</h3>
+    <section class="section" id="practice-${section.id}" aria-labelledby="practice-h-${section.id}" style="scroll-margin-top:80px;">
+      <h3 id="practice-h-${section.id}">${section.section}</h3>
       <div class="pat-progress" aria-label="Progress for ${section.section}">
         <span style="font-size:11px;color:var(--muted);">Progress:</span>
         <div class="pat-progress-bar"><div class="pat-progress-fill" data-pattern="${pattern}" data-total="${section.problems.length}" style="width:0%"></div></div>

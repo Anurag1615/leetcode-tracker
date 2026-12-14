@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Tic-Tac-Toe | LeetCodePattern</title><meta content="Alternate moves and detect winner" name="description"/><link href="https://leetcodepattern.com/low-level-design/tic-tac-toe/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Tic-Tac-Toe | LeetCodePattern" property="og:title"/><meta content="Alternate moves and detect winner" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/tic-tac-toe/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Tic-Tac-Toe — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Alternate moves and detect winner. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Board and current player.</p><ol class="trace"><li>X moves</li><li>Validate cell</li><li>Detect line</li><li>Win or next turn</li></ol><h3>Walkthrough and trade-offs</h3><p>A filled square must reject a move without switching players. Three diagonal X marks win even on the last free cell, so evaluate victory before draw. On an n by n board signed row, column and diagonal counters reduce win detection to O(1) per move.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+
+public class Main {
+
+  static class Design {
+
+    final char[][] b = new char[3][3];
+    char turn = 'X',
+      winner;
+    int moves;
+
+    void play(int r, int c) {
+      if (
+        winner != 0 || moves == 9 || b[r][c] != 0
+      ) throw new IllegalStateException();
+      b[r][c] = turn;
+      moves++;
+      for (int i = 0; i &lt; 3; i++) {
+        if (
+          (b[i][0] == turn &amp;&amp; b[i][1] == turn &amp;&amp; b[i][2] == turn) ||
+          (b[0][i] == turn &amp;&amp; b[1][i] == turn &amp;&amp; b[2][i] == turn)
+        ) winner = turn;
+      }
+      if (
+        (b[0][0] == turn &amp;&amp; b[1][1] == turn &amp;&amp; b[2][2] == turn) ||
+        (b[0][2] == turn &amp;&amp; b[1][1] == turn &amp;&amp; b[2][0] == turn)
+      ) winner = turn;
+      turn = turn == 'X' ? 'O' : 'X';
+    }
+  }
+
+  public static void main(String[] args) {
+    Design d = new Design();
+    d.play(0, 0);
+    d.play(1, 0);
+    d.play(0, 1);
+    d.play(1, 1);
+    d.play(0, 2);
+    assert d.winner == 'X';
+  }
+}
+</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/tic-tac-toe" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

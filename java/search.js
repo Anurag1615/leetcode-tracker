@@ -1,0 +1,1 @@
+const s=document.querySelector("#java-search");if(s){const cards=[...document.querySelectorAll("[data-question]")];const update=()=>{let n=0;for(const c of cards){c.hidden=!c.textContent.toLowerCase().includes(s.value.trim().toLowerCase());if(!c.hidden)n++;}document.querySelector("#java-count").textContent=n+" results";};s.addEventListener("input",update);update();}

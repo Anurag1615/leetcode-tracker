@@ -1,26 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Core App -->
-  <url><loc>https://leetcodepattern.com/</loc><lastmod>2025-04-07</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-
-  <!-- Pattern Guides -->
-  <url><loc>https://leetcodepattern.com/sliding-window.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://leetcodepattern.com/two-pointers.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://leetcodepattern.com/backtracking.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://leetcodepattern.com/dp.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://leetcodepattern.com/dp-index.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://leetcodepattern.com/dp-tracker.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://leetcodepattern.com/dp-patterns.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://leetcodepattern.com/dp-state-design.html</loc><lastmod>2025-04-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
-  <!-- Company / Legal -->
-  <url><loc>https://leetcodepattern.com/about.html</loc><lastmod>2025-04-07</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://leetcodepattern.com/privacy-policy.html</loc><lastmod>2025-04-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://leetcodepattern.com/terms.html</loc><lastmod>2025-04-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://leetcodepattern.com/contact.html</loc><lastmod>2025-04-07</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://leetcodepattern.com/</loc></url>
+<url><loc>https://leetcodepattern.com/about.html</loc></url>
+<url><loc>https://leetcodepattern.com/backend/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/jpa/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/microservices/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/production/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/rest-api/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/security/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/spring-boot/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/spring-core/</loc></url>
+<url><loc>https://leetcodepattern.com/backend/transactions/</loc></url>
+<url><loc>https://leetcodepattern.com/backtracking.html</loc></url>
+<url><loc>https://leetcodepattern.com/behavioral/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/adobe/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/amazon/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/apple/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/atlassian/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/flipkart/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/goldman-sachs/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/google/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/linkedin/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/meta/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/microsoft/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/netflix/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/paypal/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/salesforce/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/uber/</loc></url>
+<url><loc>https://leetcodepattern.com/companies/walmart/</loc></url>
+<url><loc>https://leetcodepattern.com/contact.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-index.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-faang.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-fibonacci.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-foundations.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-grid.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-kadane.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-knapsack.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-lcs.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-lis.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-mcm.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-memoization.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-mistakes.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-patterns.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-recursion.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-state-design.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-stocks.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-tabulation.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-tracker.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-trees.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp-unbounded.html</loc></url>
+<url><loc>https://leetcodepattern.com/dp.html</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/dbms/</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/kafka/</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/networking/</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/os/</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/redis/</loc></url>
+<url><loc>https://leetcodepattern.com/fundamentals/sql/</loc></url>
+<url><loc>https://leetcodepattern.com/interview-guides.html</loc></url>
+<url><loc>https://leetcodepattern.com/interview.html</loc></url>
+<url><loc>https://leetcodepattern.com/java/</loc></url>
+<url><loc>https://leetcodepattern.com/java/collections/</loc></url>
+<url><loc>https://leetcodepattern.com/java/concurrency/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/abstract-factory/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/adapter/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/bridge/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/builder/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/chain-of-responsibility/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/command/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/composite/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/decorator/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/facade/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/factory-method/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/flyweight/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/interpreter/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/iterator/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/mediator/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/memento/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/observer/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/prototype/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/proxy/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/singleton/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/state/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/strategy/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/template-method/</loc></url>
+<url><loc>https://leetcodepattern.com/java/design-patterns/visitor/</loc></url>
+<url><loc>https://leetcodepattern.com/java/jvm/</loc></url>
+<url><loc>https://leetcodepattern.com/java/language/</loc></url>
+<url><loc>https://leetcodepattern.com/java/streams/</loc></url>
+<url><loc>https://leetcodepattern.com/java/versions/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/atm/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/car-rental/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/chess/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/elevator/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/food-delivery/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/in-memory-key-value-store/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/lfu-cache/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/library-management/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/logging-framework/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/lru-cache/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/meeting-scheduler/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/movie-ticket-booking/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/notification-framework/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/parking-lot/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/ride-sharing/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/snake-and-ladder/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/splitwise/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/task-scheduler/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/tic-tac-toe/</loc></url>
+<url><loc>https://leetcodepattern.com/low-level-design/vending-machine/</loc></url>
+<url><loc>https://leetcodepattern.com/privacy-policy.html</loc></url>
+<url><loc>https://leetcodepattern.com/sliding-window.html</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/api-gateway/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/banking-transfers/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/distributed-cache/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/distributed-job-scheduler/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/distributed-key-value-store/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/distributed-logging/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/distributed-message-queue/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/e-commerce/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/file-storage/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/instagram-style-feed/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/maps-routing/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/metrics-monitoring/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/news-feed/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/notification-service/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/pastebin/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/payment-gateway/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/rate-limiter/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/search-autocomplete/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/ticket-booking/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/twitter-style-timeline/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/uber-style-ride-matching/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/url-shortener/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/web-crawler/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/whatsapp-style-messaging/</loc></url>
+<url><loc>https://leetcodepattern.com/system-design/youtube-style-video/</loc></url>
+<url><loc>https://leetcodepattern.com/terms.html</loc></url>
+<url><loc>https://leetcodepattern.com/two-pointers.html</loc></url>
 </urlset>

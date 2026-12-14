@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>LFU Cache | LeetCodePattern</title><meta content="Evict least frequently used key, oldest on ties" name="description"/><link href="https://leetcodepattern.com/low-level-design/lfu-cache/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="LFU Cache | LeetCodePattern" property="og:title"/><meta content="Evict least frequently used key, oldest on ties" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/lfu-cache/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>LFU Cache — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Evict least frequently used key, oldest on ties. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Value and frequency records.</p><ol class="trace"><li>Put A and B</li><li>Read A</li><li>Insert C</li><li>Evict B</li></ol><h3>Walkthrough and trade-offs</h3><p>Frequency dominates recency. A read increments both counters, and the oldest timestamp breaks ties. This version scans O(n) on eviction. For expected O(1) operations keep a linked set per frequency plus a minimum-frequency pointer and remove empty buckets.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+
+public class Main {
+
+  static class Design {
+
+    record Entry(int value, int freq, long time) {}
+
+    final Map&lt;Integer, Entry&gt; m = new HashMap&lt;&gt;();
+    final int cap;
+    long tick;
+
+    Design(int c) {
+      if (c &lt; 1) throw new IllegalArgumentException();
+      cap = c;
+    }
+
+    Integer get(int k) {
+      Entry x = m.get(k);
+      if (x == null) return null;
+      m.put(k, new Entry(x.value(), x.freq() + 1, ++tick));
+      return x.value();
+    }
+
+    void put(int k, int v) {
+      Entry x = m.get(k);
+      if (x != null) {
+        m.put(k, new Entry(v, x.freq() + 1, ++tick));
+        return;
+      }
+      if (m.size() == cap) {
+        int victim = m
+          .entrySet()
+          .stream()
+          .min(
+            Comparator.comparingInt((Map.Entry&lt;Integer, Entry&gt; a) -&gt;
+              a.getValue().freq()
+            ).thenComparingLong(a -&gt; a.getValue().time())
+          )
+          .orElseThrow()
+          .getKey();
+        m.remove(victim);
+      }
+      m.put(k, new Entry(v, 1, ++tick));
+    }
+  }
+
+  public static void main(String[] args) {
+    Design d = new Design(2);
+    d.put(1, 1);
+    d.put(2, 2);
+    d.get(1);
+    d.put(3, 3);
+    assert d.get(2) == null;
+  }
+}
+</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/lfu-cache" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

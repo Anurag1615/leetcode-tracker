@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Abstract Factory design pattern | LeetCodePattern</title><meta content="Abstract Factory design pattern in Java 17. Matching desktop controls. Does the interface guarantee a matching family?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/abstract-factory/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Abstract Factory design pattern | LeetCodePattern" property="og:title"/><meta content="Abstract Factory design pattern in Java 17. Matching desktop controls. Does the interface guarantee a matching family?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/abstract-factory/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>Abstract Factory design pattern</h1><article><h2 id="section-1">Intent</h2><p>Create related product families through one interface</p><h2 id="section-2">Example use</h2><p>Cloud-specific storage and queue clients</p><h2 id="section-3">Trade-off</h2><p>Adding a product type changes all factories</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>interface Factory {
+  Runnable storage();
+  Runnable queue();
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>Keep clients from mixing cloud families by passing one factory into the deployment routine. A fake factory can record both creations. Adding a new product like secrets forces every factory to change.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">Matching desktop controls</h2>
+<h3>How can one dialog consistently follow a platform theme?</h3><p>If a dialog independently selects its button and checkbox, a partial platform change can leave the dialog with mixed controls. Give the dialog a single family factory. At startup choose Windows or Mac once, then request every product from that same factory.</p>
+<ol aria-label="Execution flow" class="trace"><li>Platform selection</li><li>GUI factory</li><li>Button and checkbox</li><li>Dialog</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">public class PatternDemo {
+
+  interface Button {
+    String draw();
+  }
+
+  interface Checkbox {
+    String draw();
+  }
+
+  interface GuiFactory {
+    Button button();
+    Checkbox checkbox();
+  }
+
+  static class Windows implements GuiFactory {
+
+    public Button button() {
+      return () -&gt; "Windows button";
+    }
+
+    public Checkbox checkbox() {
+      return () -&gt; "Windows checkbox";
+    }
+  }
+
+  static class Mac implements GuiFactory {
+
+    public Button button() {
+      return () -&gt; "Mac button";
+    }
+
+    public Checkbox checkbox() {
+      return () -&gt; "Mac checkbox";
+    }
+  }
+
+  static String dialog(GuiFactory factory) {
+    return factory.button().draw() + " + " + factory.checkbox().draw();
+  }
+
+  public static void main(String[] args) {
+    System.out.println(dialog(new Windows()) + " / " + dialog(new Mac()));
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">Windows button + Windows checkbox / Mac button + Mac checkbox</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">Does the interface guarantee a matching family?</h2><p>The client can only ask the chosen factory for its controls. A faulty implementation could still return a mixed pair, so test each concrete factory as a unit. The demo renders both families through exactly the same dialog function.</p>
+<h3>Design trade-offs</h3><p class="worked">A new platform needs one more factory and its products. Adding a third product, such as a slider, changes every factory. Choose this pattern when families expand more frequently than product types. A single creation hook is often enough for one product.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/3.Abstract%20Factory.md">Anurag1615 / Java-Interviews · 3.Abstract Factory.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/abstract-factory" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

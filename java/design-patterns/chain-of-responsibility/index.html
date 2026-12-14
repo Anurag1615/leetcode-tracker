@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Chain of Responsibility design pattern | LeetCodePattern</title><meta content="Chain of Responsibility design pattern in Java 17. Routing a support request. What if two handlers both match?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/chain-of-responsibility/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Chain of Responsibility design pattern | LeetCodePattern" property="og:title"/><meta content="Chain of Responsibility design pattern in Java 17. Routing a support request. What if two handlers both match?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/chain-of-responsibility/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>Chain of Responsibility design pattern</h1><article><h2 id="section-1">Intent</h2><p>Pass requests through ordered handlers</p><h2 id="section-2">Example use</h2><p>Validation pipeline</p><h2 id="section-3">Trade-off</h2><p>Define behavior when no handler accepts</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>interface Handler {
+  boolean handle(String s);
+}
+
+record Chain(java.util.List&lt;Handler&gt; handlers) {
+  boolean run(String s) {
+    return handlers.stream().anyMatch(h -&gt; h.handle(s));
+  }
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>Place cheap structural checks before remote lookups. Supply an invalid payload and assert that the next handler was never called. A pass through the chain should have one explicit terminal result.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">Routing a support request</h2>
+<h3>Who handles a request when several teams could respond?</h3><p>A central dispatcher can grow a branch for every support role. Instead, assemble an ordered sequence of handlers. Each handler either claims the request or passes it on. The terminal handler explicitly reports an unmatched request.</p>
+<ol aria-label="Execution flow" class="trace"><li>Request</li><li>Admin desk</li><li>Manager desk</li><li>User desk</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">public class PatternDemo {
+
+  interface Handler {
+    String route(String role);
+  }
+
+  record Desk(String role, Handler next) implements Handler {
+    public String route(String request) {
+      if (role.equals(request)) return role + " desk";
+      return next.route(request);
+    }
+  }
+
+  public static void main(String[] args) {
+    Handler fallback = role -&gt; "Unassigned";
+    Handler users = new Desk("User", fallback);
+    Handler managers = new Desk("Manager", users);
+    Handler chain = new Desk("Admin", managers);
+    System.out.println(chain.route("User") + " / " + chain.route("Guest"));
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">User desk / Unassigned</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">What if two handlers both match?</h2><p>This chain uses first-match semantics. The user request passes two desks and stops at the third. A broad match placed before a specialized desk would hide the latter. The fallback prevents an unknown role from disappearing silently.</p>
+<h3>Design trade-offs</h3><p class="worked">Keep the order in one composition point and test overlapping matches. The longest path visits all n handlers. A validation pipeline may need every stage to run, which calls for a different continuation contract. A mediator would instead decide how participating objects interact.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/6.ChainOfResponsability.md">Anurag1615 / Java-Interviews · 6.ChainOfResponsability.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/chain-of-responsibility" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

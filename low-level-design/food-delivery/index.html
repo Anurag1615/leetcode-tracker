@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Food Delivery | LeetCodePattern</title><meta content="Track order lifecycle" name="description"/><link href="https://leetcodepattern.com/low-level-design/food-delivery/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Food Delivery | LeetCodePattern" property="og:title"/><meta content="Track order lifecycle" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/food-delivery/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Food Delivery — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Track order lifecycle. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Explicit state transitions.</p><ol class="trace"><li>Placed</li><li>Accepted</li><li>Preparing</li><li>Out</li><li>Delivered</li></ol><h3>Walkthrough and trade-offs</h3><p>Cancellation competes with preparation. The transition check and write share a monitor, so only the first legal operation succeeds. Persist a version with the state if multiple restaurant terminals update the order. Reject stale commands and return the winning version.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+
+public class Main {
+
+  static class Design {
+
+    enum State {
+      PLACED,
+      ACCEPTED,
+      PREPARING,
+      OUT,
+      DELIVERED,
+      CANCELLED,
+    }
+
+    State state = State.PLACED;
+
+    synchronized void advance(State next) {
+      boolean ok = switch (state) {
+        case PLACED -&gt; next == State.ACCEPTED || next == State.CANCELLED;
+        case ACCEPTED -&gt; next == State.PREPARING || next == State.CANCELLED;
+        case PREPARING -&gt; next == State.OUT;
+        case OUT -&gt; next == State.DELIVERED;
+        default -&gt; false;
+      };
+      if (!ok) throw new IllegalStateException();
+      state = next;
+    }
+  }
+
+  public static void main(String[] args) {
+    Design d = new Design();
+    d.advance(Design.State.ACCEPTED);
+    d.advance(Design.State.PREPARING);
+    assert d.state == Design.State.PREPARING;
+  }
+}
+</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/food-delivery" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>

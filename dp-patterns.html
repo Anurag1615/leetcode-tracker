@@ -1,32 +1,29 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <title>🗺️ Pattern Recognition — DP Guide | LeetCode Pattern Tracker</title>
-<meta name="description" content="Evolution maps, interview signal cards, keywords and traps for every DP pattern."/>
-<meta name="keywords" content="dp pattern recognition, dynamic programming patterns, dsa patterns cheat sheet, coding interview patterns, dp cheatsheet"/>
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
-<link rel="canonical" href="https://leetcodepattern.com/dp-patterns.html"/>
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Pattern Recognition — DP Guide | LeetCode Pattern Tracker">
-<meta property="og:description" content="Evolution maps, interview signal cards, keywords and traps for every DP pattern.">
-<meta property="og:url" content="https://leetcodepattern.com/dp-patterns.html">
-<meta property="og:site_name" content="LeetCode Pattern Tracker">
-<meta property="og:locale" content="en_US">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Pattern Recognition — DP Guide">
-<meta name="twitter:description" content="Evolution maps, interview signal cards, keywords and traps for every DP pattern.">
-<meta name="twitter:site" content="@lcpatterntrack">
-
+<meta content="Evolution maps, interview signal cards, keywords and traps for every DP pattern." name="description"/>
+<meta content="dp pattern recognition, dynamic programming patterns, dsa patterns cheat sheet, coding interview patterns, dp cheatsheet" name="keywords"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
+<link href="https://leetcodepattern.com/dp-patterns.html" rel="canonical"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="Pattern Recognition — DP Guide | LeetCode Pattern Tracker" property="og:title"/>
+<meta content="Evolution maps, interview signal cards, keywords and traps for every DP pattern." property="og:description"/>
+<meta content="https://leetcodepattern.com/dp-patterns.html" property="og:url"/>
+<meta content="LeetCode Pattern Tracker" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Pattern Recognition — DP Guide" name="twitter:title"/>
+<meta content="Evolution maps, interview signal cards, keywords and traps for every DP pattern." name="twitter:description"/>
+<meta content="@lcpatterntrack" name="twitter:site"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,87 +34,77 @@
   "isPartOf": { "@type": "WebSite", "name": "LeetCode Pattern Tracker", "url": "https://leetcodepattern.com/" }
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="dp-shared.css"/>
-
-</head>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="dp-shared.css" rel="stylesheet"/>
+<link href="/v2-legacy-nav.css" rel="stylesheet"/></head>
 <body>
-<nav id="gnav" class="gnav"></nav>
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><a href="/#tracker">Sign in on DSA tracker</a></div></div></details></div></header>
 <div class="dp-layout">
-  <aside id="dp-sidebar" class="dp-sidebar"></aside>
-  <main class="dp-content">
-    <div class="page-header">
-      <div class="page-eyebrow">🧮 Module 6</div>
-      <h1 class="page-title">🗺️ Pattern Recognition</h1>
-      <p class="page-desc">Evolution maps, interview signal cards, keywords and traps for every DP pattern.</p>
-    </div>
-    
+<aside class="dp-sidebar" id="dp-sidebar"></aside>
+<main class="dp-content">
+<div class="page-header">
+<div class="page-eyebrow">🧮 Module 6</div>
+<h1 class="page-title">🗺️ Pattern Recognition</h1>
+<p class="page-desc">Evolution maps, interview signal cards, keywords and traps for every DP pattern.</p>
+</div>
 <div class="callout co-orange" style="margin-bottom:20px">
-  <div class="callout-title">🗺️ Pattern Recognition is a Skill, Not Magic</div>
-  <p>Experienced engineers don't "see" DP problems — they have trained pattern matching from solving hundreds of problems.
+<div class="callout-title">🗺️ Pattern Recognition is a Skill, Not Magic</div>
+<p>Experienced engineers don't "see" DP problems — they have trained pattern matching from solving hundreds of problems.
   This module gives you the mental models to shortcut that process.</p>
 </div>
-
 <div class="sh">Pattern Evolution Maps</div>
 <p style="font-size:.82rem;color:var(--t2);margin-bottom:16px">See how simple problems evolve into complex ones. Each arrow adds ONE new constraint.</p>
-
 <div class="sh-sm">Fibonacci Family</div>
 <div class="evo-map">
-  <div class="evo-node start"><div class="en-lc">LC 509</div><div class="en-name">Fibonacci</div><div class="en-diff"><span class="pill pill-easy">Easy</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node start"><div class="en-lc">LC 70</div><div class="en-name">Climbing Stairs</div><div class="en-diff"><span class="pill pill-easy">Easy</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 198</div><div class="en-name">House Robber</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 213</div><div class="en-name">House Robber II</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node end"><div class="en-lc">LC 740</div><div class="en-name">Delete &amp; Earn</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-node start"><div class="en-lc">LC 509</div><div class="en-name">Fibonacci</div><div class="en-diff"><span class="pill pill-easy">Easy</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node start"><div class="en-lc">LC 70</div><div class="en-name">Climbing Stairs</div><div class="en-diff"><span class="pill pill-easy">Easy</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 198</div><div class="en-name">House Robber</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 213</div><div class="en-name">House Robber II</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node end"><div class="en-lc">LC 740</div><div class="en-name">Delete &amp; Earn</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
 </div>
-
 <div class="sh-sm">Knapsack Family</div>
 <div class="evo-map">
-  <div class="evo-node start"><div class="en-lc">GFG</div><div class="en-name">0/1 Knapsack</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node start"><div class="en-lc">GFG</div><div class="en-name">Subset Sum</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 416</div><div class="en-name">Partition Equal</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 494</div><div class="en-name">Target Sum</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node end"><div class="en-lc">LC 474</div><div class="en-name">Ones &amp; Zeroes</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-node start"><div class="en-lc">GFG</div><div class="en-name">0/1 Knapsack</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node start"><div class="en-lc">GFG</div><div class="en-name">Subset Sum</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 416</div><div class="en-name">Partition Equal</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 494</div><div class="en-name">Target Sum</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node end"><div class="en-lc">LC 474</div><div class="en-name">Ones &amp; Zeroes</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
 </div>
-
 <div class="sh-sm">LCS Family</div>
 <div class="evo-map">
-  <div class="evo-node start"><div class="en-lc">LC 1143</div><div class="en-name">LCS</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 72</div><div class="en-name">Edit Distance</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 1092</div><div class="en-name">Shortest Superseq</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node end"><div class="en-lc">LC 115</div><div class="en-name">Distinct Subseq</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
+<div class="evo-node start"><div class="en-lc">LC 1143</div><div class="en-name">LCS</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 72</div><div class="en-name">Edit Distance</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 1092</div><div class="en-name">Shortest Superseq</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node end"><div class="en-lc">LC 115</div><div class="en-name">Distinct Subseq</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
 </div>
-
 <div class="sh-sm">Stock Family</div>
 <div class="evo-map">
-  <div class="evo-node start"><div class="en-lc">LC 121</div><div class="en-name">Stock I</div><div class="en-diff"><span class="pill pill-easy">Easy</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node start"><div class="en-lc">LC 122</div><div class="en-name">Stock II (∞)</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 309</div><div class="en-name">+Cooldown</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node mid"><div class="en-lc">LC 714</div><div class="en-name">+Fee</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node end"><div class="en-lc">LC 123</div><div class="en-name">2 Transactions</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
-  <div class="evo-arr">→</div>
-  <div class="evo-node end"><div class="en-lc">LC 188</div><div class="en-name">k Transactions</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
+<div class="evo-node start"><div class="en-lc">LC 121</div><div class="en-name">Stock I</div><div class="en-diff"><span class="pill pill-easy">Easy</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node start"><div class="en-lc">LC 122</div><div class="en-name">Stock II (∞)</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 309</div><div class="en-name">+Cooldown</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node mid"><div class="en-lc">LC 714</div><div class="en-name">+Fee</div><div class="en-diff"><span class="pill pill-med">Med</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node end"><div class="en-lc">LC 123</div><div class="en-name">2 Transactions</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
+<div class="evo-arr">→</div>
+<div class="evo-node end"><div class="en-lc">LC 188</div><div class="en-name">k Transactions</div><div class="en-diff"><span class="pill pill-hard">Hard</span></div></div>
 </div>
-
 <div class="sh">Interview Signal Cards</div>
 <p style="font-size:.82rem;color:var(--t2);margin-bottom:16px">For each pattern: keywords to listen for, traps to avoid, instant state template.</p>
-
 <div id="signal-cards"></div>
-
 <script>
 var SIGNALS = [
   { name:'0/1 Knapsack', icon:'🎒',
@@ -176,17 +163,16 @@ if (el) {
   }).join('');
 }
 </script>
-
-    <nav class="pn-nav" id="pn-nav"></nav>
-  </main>
+<nav class="pn-nav" id="pn-nav"></nav>
+</main>
 </div>
 <script src="dp-shared.js"></script>
 <script src="dp-data.js"></script>
-<script src="shared.js" defer onerror="console.warn('shared.js not loaded')"></script>
+<script defer="" onerror="console.warn('shared.js not loaded')" src="shared.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   initDPPage('patterns');
 });
 </script>
-</body>
+<script src="/firebase.js" type="module"></script></body>
 </html>

@@ -1,0 +1,9 @@
+alice Signed in · automatic cloud saving enabled
+alice Signed in · automatic cloud saving enabled
+PASS second device
+PASS offline interview queue replay
+bob Signed in · automatic cloud saving enabled
+None Guest mode · progress stays on this browser
+PASS cross-user and anonymous denies
+PASS DSA write and profile read
+PASS concurrent independent DSA edits

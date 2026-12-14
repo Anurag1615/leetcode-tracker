@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Iterator design pattern | LeetCodePattern</title><meta content="Iterator design pattern in Java 17. Independent collection cursors. What happens at the end of the collection?" name="description"/><link href="https://leetcodepattern.com/java/design-patterns/iterator/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Iterator design pattern | LeetCodePattern" property="og:title"/><meta content="Iterator design pattern in Java 17. Independent collection cursors. What happens at the end of the collection?" property="og:description"/><meta content="https://leetcodepattern.com/java/design-patterns/iterator/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><style>main [id]{scroll-margin-top:90px}main h3{line-height:1.4}main article>small{display:block;margin-top:1rem}main pre{max-width:100%;overflow-wrap:anywhere}</style></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Intent</a><a href="#section-2">Example use</a><a href="#section-3">Trade-off</a><a href="#section-4">Java 17 sketch</a><a href="#section-5">Applying the pattern</a><a href="#case">Worked example</a><a href="#run">Run in Java 17</a><a href="#reason">Interview follow-up</a></aside><main id="main-content" tabindex="-1"><h1>Iterator design pattern</h1><article><h2 id="section-1">Intent</h2><p>Traverse without exposing representation</p><h2 id="section-2">Example use</h2><p>Custom collection traversal</p><h2 id="section-3">Trade-off</h2><p>Define mutation behavior</p><h2 id="section-4">Java 17 sketch</h2><div><button data-copy="">Copy code</button><pre><code>class Range implements Iterable&lt;Integer&gt; {
+
+  public java.util.Iterator&lt;Integer&gt; iterator() {
+    return java.util.stream.IntStream.range(0, 3).boxed().iterator();
+  }
+}
+</code></pre></div><h2 id="section-5">Applying the pattern</h2><p>Two iterators over one range should advance independently. Test the empty range and require next to throw NoSuchElementException after exhaustion. Keep cursor state outside the collection.</p></article><article aria-labelledby="case">
+<small class="muted">Beginner · Worked example</small>
+<h2 id="case">Independent collection cursors</h2>
+<h3>Why should a collection avoid keeping one shared position?</h3><p>A playlist needs two simultaneous traversals, for example playback and preview. If the list owns one cursor, the preview advances playback. Returning a fresh iterator gives each consumer a private position while hiding how the elements are stored.</p>
+<ol aria-label="Execution flow" class="trace"><li>Playlist</li><li>New cursor</li><li>hasNext()</li><li>next()</li></ol>
+<h2 id="run">Run the example</h2>
+<p>Save <a download="" href="PatternDemo.java">PatternDemo.java</a> in its own directory. With JDK 17, run <code>javac PatternDemo.java &amp;&amp; java -ea PatternDemo</code>.</p>
+<div><button data-copy="" type="button">Copy Java</button><pre><code id="demo-source">import java.util.*;
+
+public class PatternDemo {
+
+  record Playlist(List&lt;String&gt; tracks) implements Iterable&lt;String&gt; {
+    Playlist {
+      tracks = List.copyOf(tracks);
+    }
+
+    public Iterator&lt;String&gt; iterator() {
+      return new Iterator&lt;&gt;() {
+        private int position;
+
+        public boolean hasNext() {
+          return position &lt; tracks.size();
+        }
+
+        public String next() {
+          if (!hasNext()) throw new NoSuchElementException();
+          return tracks.get(position++);
+        }
+      };
+    }
+  }
+
+  public static void main(String[] args) {
+    var tracks = new Playlist(List.of("Intro", "Outro"));
+    var a = tracks.iterator();
+    var b = tracks.iterator();
+    System.out.println(a.next() + " / " + a.next() + " / " + b.next());
+    assert !a.hasNext();
+  }
+}
+</code></pre></div>
+<h3>Expected output</h3><pre id="expected">Intro / Outro / Intro</pre>
+<small class="muted">Experienced · Interview follow-up</small>
+<h2 id="reason">What happens at the end of the collection?</h2><p>Two cursors start at the same track. Advancing one twice leaves the other at the beginning. Repeated hasNext calls do not consume elements. Once the cursor is exhausted, next must throw NoSuchElementException, including for a collection that began empty.</p>
+<h3>Design trade-offs</h3><p class="worked">The demo copies the list once when creating the playlist so later changes to the input cannot disrupt traversal. Each cursor then uses O(1) extra space. If clients need random access rather than sequential traversal, an indexed API may be more appropriate.</p>
+<p class="muted">Scenario adapted from <a href="https://github.com/Anurag1615/Java-Interviews/blob/main/LLD/Iterator.md">Anurag1615 / Java-Interviews · Iterator.md</a>. The Java demo and walkthrough were written for LeetCodePattern.</p>
+<label><input data-study="java/pattern/iterator" type="checkbox"/> Mark studied</label></article></main><footer class="prep-footer"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation resource</p></footer><script src="/java/search.js"></script><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
