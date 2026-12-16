@@ -57,6 +57,12 @@ async function init() {
       ({ doc, setDoc, onSnapshot, FieldPath } = storeSDK);
       auth = getAuth(app);
       db = getFirestore(app);
+      // Persist unacknowledged writes across navigation where IndexedDB is available.
+      try {
+        await storeSDK.enableMultiTabIndexedDbPersistence(db);
+      } catch {
+        // Another module may already have started Firestore. The memory cache still works.
+      }
       provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
 
@@ -180,9 +186,7 @@ function _loadFirestoreState(uid) {
       (snap) => {
         if (currentUser?.uid !== uid) return;
         const remote = snap.exists() ? snap.data().state || {} : {};
-        // Merge: remote wins on conflict (Firestore = source of truth),
-        // local fills gaps for keys not yet pushed (e.g. offline edits)
-        if (currentUser?.uid !== uid) return;
+        // Snapshots include local pending mutations for this authenticated client.
         window.state = remote;
         remember();
         const badge = document.getElementById("sync-badge");

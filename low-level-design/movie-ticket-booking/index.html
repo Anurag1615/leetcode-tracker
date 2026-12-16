@@ -1,38 +1,125 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Movie Ticket Booking | LeetCodePattern</title><meta content="Hold and confirm seats" name="description"/><link href="https://leetcodepattern.com/low-level-design/movie-ticket-booking/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Movie Ticket Booking | LeetCodePattern" property="og:title"/><meta content="Hold and confirm seats" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/movie-ticket-booking/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Movie Ticket Booking — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Hold and confirm seats. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Seat hold token and expiry.</p><ol class="trace"><li>Available</li><li>Hold T until 10</li><li>Confirm at 9</li><li>Sold</li></ol><h3>Walkthrough and trade-offs</h3><p>A confirmation at 10 must fail. If U acquires the seat after expiry, a delayed confirmation from T must also fail. Unique unpredictable tokens distinguish owners. The maps give expected constant time within a process. Use conditional database transitions across servers.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Movie Ticket Booking | LeetCodePattern</title><meta content="Hold and confirm seats" name="description"/><link href="https://leetcodepattern.com/low-level-design/movie-ticket-booking/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Movie Ticket Booking | LeetCodePattern" property="og:title"/><meta content="Hold and confirm seats" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/movie-ticket-booking/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Movie Ticket Booking | LeetCodePattern" name="twitter:title"/><meta content="Hold and confirm seats" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Movie Ticket Booking | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/movie-ticket-booking/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">A stale checkout tab</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · Two tabs confirm one lease</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/movie-ticket-booking" id="main-content" tabindex="-1"><h1>Movie Ticket Booking — Java LLD</h1><article class="chapter"><p class="lead">Hold and confirm seats.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Does the checkout page own the seat indefinitely?</h3><p>A hold belongs to a token until a strict deadline. The server clock decides whether it is still live. A client countdown is a hint. Once another buyer acquires the seat, the old token cannot confirm it.</p><p><b>Primary actor</b> · Buyer. The entry point for this walkthrough is Show.confirm(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>A7 held until time 5. Confirm at time 5. Expired.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Show</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">holds, time</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">confirm()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Clock</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">now()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Clock</td><td>contract</td><td>movieticketbooking.port</td></tr><tr><td>Hold</td><td>value</td><td>movieticketbooking.domain</td></tr><tr><td>Show</td><td>behavior</td><td>movieticketbooking.application</td></tr></tbody></table></div><h3>Why lease?</h3><p>A confirmation at 10 must fail. If U acquires the seat after expiry, a delayed confirmation from T must also fail. Unique unpredictable tokens distinguish owners. The maps give expected constant time within a process. Use conditional database transitions across servers.</p><p>Keep the public contract small. A caller needs Show.confirm() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Selected interaction in the successful path" role="region" tabindex="0"><svg aria-label="Selected interaction in the successful path" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Selected interaction in the successful path</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Buyer</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Show</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Clock</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">confirm()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">now()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or outcome</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">result</text></svg></div><figcaption>Selected interaction in the successful path</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Available</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Hold T until 10</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Confirm at 9</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Sold</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  interface Clock {
+    long now();
+  }
 
-    record Hold(String token, long until) {}
+  record Hold(UUID token, long until) {}
 
-    final Map&lt;String, Hold&gt; holds = new HashMap&lt;&gt;();
-    final Set&lt;String&gt; sold = new HashSet&lt;&gt;();
+  static final class Show {
 
-    synchronized boolean hold(String seat, String token, long now, long until) {
-      Hold h = holds.get(seat);
-      if (
-        until &lt;= now || sold.contains(seat) || (h != null &amp;&amp; h.until() &gt; now)
-      ) return false;
-      holds.put(seat, new Hold(token, until));
-      return true;
+    private final Set&lt;String&gt; seats,
+      sold = new HashSet&lt;&gt;();
+    private final Map&lt;String, Hold&gt; holds = new HashMap&lt;&gt;();
+    private final Clock time;
+
+    Show(Set&lt;String&gt; seats, Clock time) {
+      this.seats = Set.copyOf(seats);
+      this.time = Objects.requireNonNull(time);
     }
 
-    synchronized boolean confirm(String seat, String token, long now) {
+    synchronized Hold acquire(String seat, long ttl) {
+      if (!seats.contains(seat) || ttl &lt;= 0) throw new IllegalArgumentException();
+      long now = time.now();
+      var old = holds.get(seat);
+      if (
+        sold.contains(seat) || (old != null &amp;&amp; old.until &gt; now)
+      ) throw new IllegalStateException("unavailable");
+      Hold h = new Hold(UUID.randomUUID(), Math.addExact(now, ttl));
+      holds.put(seat, h);
+      return h;
+    }
+
+    synchronized boolean confirm(String seat, UUID token) {
       Hold h = holds.get(seat);
-      if (h == null || !h.token().equals(token) || h.until() &lt;= now) return false;
+      if (
+        h == null || !h.token.equals(token) || h.until &lt;= time.now()
+      ) return false;
       holds.remove(seat);
       return sold.add(seat);
     }
   }
 
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
   public static void main(String[] args) {
-    Design d = new Design();
-    assert d.hold("A", "T", 0, 10);
-    assert d.confirm("A", "T", 5);
-    assert !d.hold("A", "U", 6, 12);
+    long[] clock = { 0 };
+    var show = new Show(Set.of("A7"), () -&gt; clock[0]);
+    var first = show.acquire("A7", 5);
+    reject(() -&gt; show.acquire("A7", 5));
+    clock[0] = 5;
+    check(!show.confirm("A7", first.token));
+    var second = show.acquire("A7", 5);
+    check(!show.confirm("A7", first.token));
+    System.out.println("Booked = " + show.confirm("A7", second.token));
+    reject(() -&gt; show.acquire("A7", 5));
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/movie-ticket-booking" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">A stale checkout tab</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>A7 held until time 5</td><td>Confirm at time 5</td><td>Expired</td></tr><tr><td>Expired</td><td>Acquire using a new token</td><td>Only the new token can win</td></tr></tbody></table></div><p>The first checkout tab receives a temporary capability. At time five it is already too late. The replacement token then distinguishes the new buyer from the stale tab even though both refer to A7. A successful confirmation moves the seat into the sold set. An attempt to acquire it again must fail regardless of how far the clock advances.</p><h3>What changes at the next scale?</h3><p>The sample stores a sold flag without a purchase history. Replaying a successful confirmation after a response loss cannot recover a receipt from that flag alone. Add an order ID with a unique constraint and keep the corresponding result alongside the sold transition. Decide what the token authorizes and bind it to an authenticated buyer when moving beyond the local interview simulation.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">Booked = true
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · Two tabs confirm one lease</h2><p>Both callers have a valid token and see a clock value before expiry. Exactly one call may create a sale. A second confirmation returns false because the hold has already been consumed. Also try acquiring the seat again, verifying that the code moved it to sold inventory instead of simply deleting the previous temporary hold.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("request must fail");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
+  static void race(
+    java.util.function.Predicate&lt;String&gt; request
+  ) throws Exception {
+    var start = new CountDownLatch(1);
+    var pool = Executors.newFixedThreadPool(2);
+    try {
+      List&lt;Future&lt;Boolean&gt;&gt; attempts = new ArrayList&lt;&gt;();
+      for (String id : List.of("A", "B"))
+        attempts.add(
+          pool.submit(() -&gt; {
+            start.await();
+            try {
+              return request.test(id);
+            } catch (IllegalStateException conflict) {
+              return false;
+            }
+          })
+        );
+      start.countDown();
+      boolean first = attempts.get(0).get(3, TimeUnit.SECONDS);
+      boolean second = attempts.get(1).get(3, TimeUnit.SECONDS);
+      check(first != second);
+    } finally {
+      pool.shutdownNow();
+    }
+  }
+
+  public static void main(String[] args) throws Exception {
+    var show = new Main.Show(Set.of("B3"), () -&gt; 0);
+    var hold = show.acquire("B3", 15);
+    race(id -&gt; show.confirm("B3", hold.token()));
+    reject(() -&gt; show.acquire("B3", 15));
+    System.out.println("PASS movie-ticket-booking");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS movie-ticket-booking</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Trusting an old seat number as proof of ownership.</strong> Advance a fake clock exactly to expiry, acquire a second hold and try both tokens in reverse order.</p><h3>How would the design change in production?</h3><p>Authorize payment before confirmation and capture after. If a hold expires between those actions, void the authorization. Keep a durable order reference to distinguish a lost success response from a new attempt.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

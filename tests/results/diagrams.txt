@@ -1,0 +1,4 @@
+PASS HLD 125 SVGs, text bounds and two themes 390
+PASS HLD 125 SVGs, text bounds and two themes 768
+PASS HLD 125 SVGs, text bounds and two themes 1280
+PASS HLD 125 SVGs, text bounds and two themes 1920

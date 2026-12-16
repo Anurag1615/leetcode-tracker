@@ -1,39 +1,105 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Elevator | LeetCodePattern</title><meta content="Schedule floor requests" name="description"/><link href="https://leetcodepattern.com/low-level-design/elevator/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Elevator | LeetCodePattern" property="og:title"/><meta content="Schedule floor requests" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/elevator/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Elevator — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Schedule floor requests. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Sorted pending floors and direction.</p><ol class="trace"><li>Floor 0</li><li>Requests 3 and 1</li><li>Stop 1</li><li>Stop 3</li></ol><h3>Walkthrough and trade-offs</h3><p>Ceiling selects the nearest stop above, floor the nearest below. A set removes duplicate calls and costs O(log n) per change. A constant stream above can delay lower floors, so freeze the sweep boundary or prioritize aged requests.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Elevator | LeetCodePattern</title><meta content="Schedule floor requests" name="description"/><link href="https://leetcodepattern.com/low-level-design/elevator/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Elevator | LeetCodePattern" property="og:title"/><meta content="Schedule floor requests" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/elevator/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Elevator | LeetCodePattern" name="twitter:title"/><meta content="Schedule floor requests" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Elevator | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/elevator/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Direction changes during a sweep</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · A call for the current floor</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/elevator" id="main-content" tabindex="-1"><h1>Elevator — Java LLD</h1><article class="chapter"><p class="lead">Schedule floor requests.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Should the closest floor always win?</h3><p>Service pending stops in the current direction before reversing. From floor 4 with calls at 3 and 8 while ascending, go to 8 first. Distinguish this scheduling decision from a command to operate a motor.</p><p><b>Primary actor</b> · Passenger. The entry point for this walkthrough is Elevator.step(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Floor 0, going up. Call 7 then 3 twice. Serve floor 3 once.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Elevator</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">floor, direction</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">step()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Route</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">next()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Direction</td><td>closed choices</td><td>elevator.domain</td></tr><tr><td>Route</td><td>contract</td><td>elevator.port</td></tr><tr><td>Sweep</td><td>value</td><td>elevator.domain</td></tr><tr><td>Elevator</td><td>behavior</td><td>elevator.application</td></tr></tbody></table></div><h3>Why strategy?</h3><p>Ceiling selects the nearest stop above, floor the nearest below. A set removes duplicate calls and costs O(log n) per change. A constant stream above can delay lower floors, so freeze the sweep boundary or prioritize aged requests.</p><p>Keep the public contract small. A caller needs Elevator.step() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Selected interaction in the successful path" role="region" tabindex="0"><svg aria-label="Selected interaction in the successful path" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Selected interaction in the successful path</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Passenger</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Elevator</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Route</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">step()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">next()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or outcome</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">result</text></svg></div><figcaption>Selected interaction in the successful path</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Floor 0</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Requests 3 and 1</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Stop 1</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Stop 3</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  enum Direction {
+    UP,
+    DOWN,
+  }
 
-    int floor = 0;
-    boolean up = true;
-    final NavigableSet&lt;Integer&gt; stops = new TreeSet&lt;&gt;();
+  interface Route {
+    Integer next(NavigableSet&lt;Integer&gt; stops, int floor, Direction dir);
+  }
 
-    synchronized void request(int f) {
-      stops.add(f);
+  record Sweep() implements Route {
+    public Integer next(NavigableSet&lt;Integer&gt; stops, int floor, Direction dir) {
+      return dir == Direction.UP ? stops.ceiling(floor) : stops.floor(floor);
+    }
+  }
+
+  static final class Elevator {
+
+    private int floor = 0;
+    private Direction direction = Direction.UP;
+    private final NavigableSet&lt;Integer&gt; stops = new TreeSet&lt;&gt;();
+    private final int top;
+    private final Route policy;
+
+    Elevator(int top, Route policy) {
+      if (top &lt; 1) throw new IllegalArgumentException();
+      this.top = top;
+      this.policy = Objects.requireNonNull(policy);
     }
 
-    synchronized int step() {
-      Integer n = up ? stops.ceiling(floor) : stops.floor(floor);
-      if (n == null) {
-        up = !up;
-        n = up ? stops.ceiling(floor) : stops.floor(floor);
-      }
-      if (n != null) {
-        floor = n;
-        stops.remove(n);
-      }
-      return floor;
+    synchronized void request(int level) {
+      if (level &lt; 0 || level &gt; top) throw new IllegalArgumentException(
+        "unknown floor"
+      );
+      stops.add(level);
     }
+
+    synchronized OptionalInt step() {
+      if (stops.isEmpty()) return OptionalInt.empty();
+      var view = Collections.unmodifiableNavigableSet(stops);
+      Integer target = policy.next(view, floor, direction);
+      if (target == null) {
+        direction = direction == Direction.UP ? Direction.DOWN : Direction.UP;
+        target = policy.next(view, floor, direction);
+      }
+      if (
+        target == null || !stops.remove(target)
+      ) throw new IllegalStateException("invalid route");
+      floor = target;
+      return OptionalInt.of(floor);
+    }
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
   }
 
   public static void main(String[] args) {
-    Design d = new Design();
-    d.request(3);
-    d.request(1);
-    assert d.step() == 1;
-    assert d.step() == 3;
+    var lift = new Elevator(9, new Sweep());
+    lift.request(7);
+    lift.request(3);
+    lift.request(3);
+    check(lift.step().orElseThrow() == 3);
+    lift.request(1);
+    check(lift.step().orElseThrow() == 7);
+    System.out.println("Reversed to floor " + lift.step().orElseThrow());
+    check(lift.step().isEmpty());
+    reject(() -&gt; lift.request(10));
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/elevator" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Direction changes during a sweep</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Floor 0, going up</td><td>Call 7 then 3 twice</td><td>Serve floor 3 once</td></tr><tr><td>Serve floor 3 once</td><td>Add floor 1</td><td>Serve 7 then reverse to 1</td></tr></tbody></table></div><p>A sorted set represents outstanding destinations. Two calls to floor three coalesce because servicing the floor satisfies both callers in this model. Once the first stop is reached, a new request below the current floor does not interrupt the ascending sweep. At seven the route has no higher candidate. Reversing direction makes one reachable and the next call returns empty.</p><h3>What changes at the next scale?</h3><p>A configurable route is invoked under the elevator lock. It must compute quickly and return a pending destination. The unmodifiable view prevents direct edits but is still live. A plugin retaining that view cannot safely inspect it from a background thread. If route calculation becomes expensive, pass a snapshot and version to the planner, then validate the proposed result when reacquiring the lock.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">Reversed to floor 1
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · A call for the current floor</h2><p>A strictly higher search would skip the current floor. The contract here treats a call for the current floor as a stop even when another destination is already pending. After serving zero the controller must still reach the highest configured floor. An empty step is distinctly different from a stop at zero, which is why the public result uses OptionalInt.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  public static void main(String[] args) throws Exception {
+    var e = new Main.Elevator(12, new Main.Sweep());
+    e.request(12);
+    e.request(0);
+    check(e.step().orElseThrow() == 0);
+    check(e.step().orElseThrow() == 12);
+    check(e.step().isEmpty());
+    System.out.println("PASS elevator");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS elevator</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Duplicate calls cause repeated stops.</strong> Press the same button twice before stepping and verify only one stop is served.</p><h3>How would the design change in production?</h3><p>A building with several cars needs an allocator above this route policy. Score predicted pickup time with existing stops included. Mark a hall request assigned until a car acknowledges pickup or its lease expires.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

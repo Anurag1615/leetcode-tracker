@@ -1,0 +1,13 @@
+java 200 beginner 80 diagrams 8
+backend 100 beginner 53 diagrams 5
+behavioral 50 beginner 15 diagrams 0
+fundamentals/dbms 50 beginner 20 diagrams 1
+fundamentals/sql 50 beginner 20 diagrams 0
+fundamentals/os 50 beginner 20 diagrams 1
+fundamentals/networking 50 beginner 20 diagrams 1
+fundamentals/redis 30 beginner 10 diagrams 1
+fundamentals/kafka 30 beginner 10 diagrams 2
+system-design 25 diagrams 125 mean words excluding listings and SVG 2016
+low-level-design 20 diagrams 60 mean words excluding listings and SVG 587
+java/design-patterns 23 diagrams 115 mean words excluding listings and SVG 1497
+All question headings distinct within subject, SQL sources match, answers expanded.

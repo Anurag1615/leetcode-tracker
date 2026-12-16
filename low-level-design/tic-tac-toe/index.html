@@ -1,44 +1,147 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Tic-Tac-Toe | LeetCodePattern</title><meta content="Alternate moves and detect winner" name="description"/><link href="https://leetcodepattern.com/low-level-design/tic-tac-toe/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Tic-Tac-Toe | LeetCodePattern" property="og:title"/><meta content="Alternate moves and detect winner" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/tic-tac-toe/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Tic-Tac-Toe — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Alternate moves and detect winner. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Board and current player.</p><ol class="trace"><li>X moves</li><li>Validate cell</li><li>Detect line</li><li>Win or next turn</li></ol><h3>Walkthrough and trade-offs</h3><p>A filled square must reject a move without switching players. Three diagonal X marks win even on the last free cell, so evaluate victory before draw. On an n by n board signed row, column and diagonal counters reduce win detection to O(1) per move.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Tic-Tac-Toe | LeetCodePattern</title><meta content="Alternate moves and detect winner" name="description"/><link href="https://leetcodepattern.com/low-level-design/tic-tac-toe/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Tic-Tac-Toe | LeetCodePattern" property="og:title"/><meta content="Alternate moves and detect winner" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/tic-tac-toe/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Tic-Tac-Toe | LeetCodePattern" name="twitter:title"/><meta content="Alternate moves and detect winner" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Tic-Tac-Toe | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/tic-tac-toe/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Win before evaluating a draw</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · Search every legal three by three game</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/tic-tac-toe" id="main-content" tabindex="-1"><h1>Tic-Tac-Toe — Java LLD</h1><article class="chapter"><p class="lead">Alternate moves and detect winner.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Does a full board always mean a draw?</h3><p>On a legal move update the affected counters and evaluate the winning condition first. On an odd board the center contributes to both diagonals. The occupied-cell check is still necessary even with counters.</p><p><b>Primary actor</b> · Player. The entry point for this walkthrough is Grid.play(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>X occupies 0,0. O tries the same cell. Reject and keep O next.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Grid</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">n, board</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">play()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Result</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">enum</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">name()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Mark</td><td>closed choices</td><td>tictactoe.domain</td></tr><tr><td>Result</td><td>closed choices</td><td>tictactoe.domain</td></tr><tr><td>Match</td><td>contract</td><td>tictactoe.port</td></tr><tr><td>Grid</td><td>behavior</td><td>tictactoe.application</td></tr></tbody></table></div><h3>Why state?</h3><p>A filled square must reject a move without switching players. Three diagonal X marks win even on the last free cell, so evaluate victory before draw. On an n by n board signed row, column and diagonal counters reduce win detection to O(1) per move.</p><p>Keep the public contract small. A caller needs Grid.play() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Interaction in the running example" role="region" tabindex="0"><svg aria-label="Interaction in the running example" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Interaction in the running example</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Caller</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Grid</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Result</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">play()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">winning constant</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or completion</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">operation result</text></svg></div><figcaption>Interaction in the running example</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">X moves</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Validate cell</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Detect line</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Win or next turn</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  enum Mark {
+    X,
+    O,
+  }
 
-    final char[][] b = new char[3][3];
-    char turn = 'X',
-      winner;
-    int moves;
+  enum Result {
+    PLAYING,
+    X_WINS,
+    O_WINS,
+    DRAW,
+  }
 
-    void play(int r, int c) {
+  interface Match {
+    Result play(Mark who, int row, int col);
+  }
+
+  static final class Grid implements Match {
+
+    private final int n;
+    private final Mark[][] board;
+    private final int[] rows, cols;
+    private int diagonal, reverse, moves;
+    private Result result = Result.PLAYING;
+
+    Grid(int n) {
+      if (n &lt; 1 || n &gt; 1000) throw new IllegalArgumentException();
+      this.n = n;
+      board = new Mark[n][n];
+      rows = new int[n];
+      cols = new int[n];
+    }
+
+    public synchronized Result play(Mark who, int r, int c) {
+      if (r &lt; 0 || r &gt;= n || c &lt; 0 || c &gt;= n) throw new IllegalArgumentException(
+        "bounds"
+      );
       if (
-        winner != 0 || moves == 9 || b[r][c] != 0
-      ) throw new IllegalStateException();
-      b[r][c] = turn;
+        result != Result.PLAYING ||
+        board[r][c] != null ||
+        who != (moves % 2 == 0 ? Mark.X : Mark.O)
+      ) throw new IllegalStateException("illegal turn");
+      board[r][c] = who;
       moves++;
-      for (int i = 0; i &lt; 3; i++) {
-        if (
-          (b[i][0] == turn &amp;&amp; b[i][1] == turn &amp;&amp; b[i][2] == turn) ||
-          (b[0][i] == turn &amp;&amp; b[1][i] == turn &amp;&amp; b[2][i] == turn)
-        ) winner = turn;
-      }
+      int d = who == Mark.X ? 1 : -1;
+      rows[r] += d;
+      cols[c] += d;
+      if (r == c) diagonal += d;
+      if (r + c == n - 1) reverse += d;
       if (
-        (b[0][0] == turn &amp;&amp; b[1][1] == turn &amp;&amp; b[2][2] == turn) ||
-        (b[0][2] == turn &amp;&amp; b[1][1] == turn &amp;&amp; b[2][0] == turn)
-      ) winner = turn;
-      turn = turn == 'X' ? 'O' : 'X';
+        Math.abs(rows[r]) == n ||
+        Math.abs(cols[c]) == n ||
+        Math.abs(diagonal) == n ||
+        Math.abs(reverse) == n
+      ) result = who == Mark.X ? Result.X_WINS : Result.O_WINS;
+      else if (moves == n * n) result = Result.DRAW;
+      return result;
     }
   }
 
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
   public static void main(String[] args) {
-    Design d = new Design();
-    d.play(0, 0);
-    d.play(1, 0);
-    d.play(0, 1);
-    d.play(1, 1);
-    d.play(0, 2);
-    assert d.winner == 'X';
+    Match game = new Grid(3);
+    game.play(Mark.X, 0, 0);
+    reject(() -&gt; game.play(Mark.O, 0, 0));
+    game.play(Mark.O, 0, 1);
+    game.play(Mark.X, 1, 1);
+    game.play(Mark.O, 0, 2);
+    System.out.println(game.play(Mark.X, 2, 2));
+    reject(() -&gt; game.play(Mark.O, 2, 1));
+    check(new Grid(1).play(Mark.X, 0, 0) == Result.X_WINS);
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/tic-tac-toe" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Win before evaluating a draw</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>X occupies 0,0</td><td>O tries the same cell</td><td>Reject and keep O next</td></tr><tr><td>Reject and keep O next</td><td>X eventually fills 2,2</td><td>Diagonal win</td></tr></tbody></table></div><p>Rejecting a duplicate move must leave both moves and counters alone. The winning move on the main diagonal produces an absolute counter equal to the board size. A subsequent attempt fails even when the targeted square is empty. The size-one test is important because the first move both fills the board and creates a winning line.</p><h3>What changes at the next scale?</h3><p>Assign opposite signs to marks. A line of length n has sum n only if every cell is X, and minus n only if every cell is O. Empty cells contribute zero. This proves constant-time win detection once occupancy is checked. The counters require linear storage but the board still consumes quadratic space. For very large, sparsely played boards an occupied-cell map can avoid allocating every square upfront.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">X_WINS
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · Search every legal three by three game</h2><p>Compare the counter-based model with a direct line scan for every possible legal continuation. Rebuild the grid for each history and stop expansion as soon as a player wins or the board fills. There are 255,168 terminal move sequences when rotations and reflections remain distinct. This is small enough to enumerate in a local Java test. The count would change if games continued after a winning line or a valid branch were discarded.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  public static void main(String[] args) throws Exception {
+    class Games {
+
+      int visit(List&lt;Integer&gt; moves) {
+        var grid = new Main.Grid(3);
+        var result = Main.Result.PLAYING;
+        int[] squares = new int[9];
+        for (int i = 0; i &lt; moves.size(); i++) {
+          int pos = moves.get(i);
+          squares[pos] = (i % 2) + 1;
+          result = grid.play(
+            i % 2 == 0 ? Main.Mark.X : Main.Mark.O,
+            pos / 3,
+            pos % 3
+          );
+        }
+        var expected = moves.size() == 9 ? Main.Result.DRAW : Main.Result.PLAYING;
+        for (int[] line : new int[][] {
+          { 0, 1, 2 },
+          { 3, 4, 5 },
+          { 6, 7, 8 },
+          { 0, 3, 6 },
+          { 1, 4, 7 },
+          { 2, 5, 8 },
+          { 0, 4, 8 },
+          { 2, 4, 6 },
+        }) {
+          int v = squares[line[0]];
+          if (v != 0 &amp;&amp; v == squares[line[1]] &amp;&amp; v == squares[line[2]]) expected =
+            v == 1 ? Main.Result.X_WINS : Main.Result.O_WINS;
+        }
+        check(expected == result);
+        if (result != Main.Result.PLAYING) return 1;
+        int n = 0;
+        for (int p = 0; p &lt; 9; p++) if (squares[p] == 0) {
+          moves.add(p);
+          n += visit(moves);
+          moves.remove(moves.size() - 1);
+        }
+        return n;
+      }
+    }
+    check(new Games().visit(new ArrayList&lt;&gt;()) == 255168);
+    System.out.println("PASS tic-tac-toe");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS tic-tac-toe</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Making diagonal updates mutually exclusive.</strong> Win along the reverse diagonal through the center. An else-if that updates only one diagonal loses this win.</p><h3>How would the design change in production?</h3><p>For a win length shorter than the board, row totals become insufficient because marks may be separated. Walk from the latest mark in both directions along each axis, stopping at the first gap or opposing mark.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   go('/interview.html')
   page.click('#plan button')
   assert page.evaluate("problems.length===444 && problems.every(q=> !/undefined|null/.test(link(q).href)) && legacy.length===422")
-  assert page.evaluate('''()=>[30,60,90,180].every(days=>[1,2,3,4].every(hours=>{
+  assert page.evaluate('''()=>[30,60,90,168,180].every(days=>[1,2,3,4].every(hours=>{
     const saved=state.plan;state.plan={...saved,days,hours};
     const lists=Array.from({length:days},(_,i)=>daily(i+1));
     state.plan=saved;return lists.every(l=>l.length>0)&&lists.flat().length===new Set(lists.flat().map(q=>q.num)).size
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
   page.locator('#tasks button').first.click()
   page.click('[data-jump="23"]')
   go('/interview.html')
-  assert page.input_value('#day')=='174'
+  assert page.input_value('#day')=='162'
   page.fill('#day','1');page.press('#day','Tab')
   assert page.locator('#tasks input').first.is_checked()
   page.click('#mock');page.click('#stop')
@@ -51,13 +51,14 @@ with sync_playwright() as pw:
   assert page.locator('article:visible').count()==200
   page.fill('#book-search','is java pass by reference')
   assert page.locator('article:visible').count()==1
-  page.locator('article:visible [data-study]').check()
-  go('/java/language/')
-  assert page.locator('[data-study="java/language/1"]').is_checked()
+  page.click('#study-current')
+  go('/java/language/');page.click('#q-language-1 a')
+  page.wait_for_function('window.studyLoaded')
+  assert page.locator('[data-study-id="java/language/1"]').get_attribute('data-studied')=='true'
   go('/system-design/maps-routing/')
-  page.check('[data-study]')
+  page.click('#study-current')
   go('/system-design/')
-  assert page.locator('[data-study="system-design/maps-routing"]').is_checked()
+  assert page.locator('[data-study-id="system-design/maps-routing"]').get_attribute('data-studied')=='true'
  def notes():
   go('/behavioral/')
   page.fill('[data-story="0"]','A real test')

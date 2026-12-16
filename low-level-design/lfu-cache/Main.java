@@ -2,55 +2,88 @@ import java.util.*;
 
 public class Main {
 
-  static class Design {
+  interface IntCache {
+    Integer get(int k);
+    void put(int k, int v);
+  }
 
-    record Entry(int value, int freq, long time) {}
+  record Item(int value, long frequency) {}
 
-    final Map<Integer, Entry> m = new HashMap<>();
-    final int cap;
-    long tick;
+  static final class FrequencyCache implements IntCache {
 
-    Design(int c) {
-      if (c < 1) throw new IllegalArgumentException();
-      cap = c;
+    private final int capacity;
+    private long min = 0;
+    private final Map<Integer, Item> items = new HashMap<>();
+    private final Map<Long, LinkedHashSet<Integer>> buckets = new HashMap<>();
+
+    FrequencyCache(int capacity) {
+      if (capacity < 1) throw new IllegalArgumentException();
+      this.capacity = capacity;
     }
 
-    Integer get(int k) {
-      Entry x = m.get(k);
-      if (x == null) return null;
-      m.put(k, new Entry(x.value(), x.freq() + 1, ++tick));
-      return x.value();
+    private void add(int k, int v, long n) {
+      items.put(k, new Item(v, n));
+      buckets.computeIfAbsent(n, x -> new LinkedHashSet<>()).add(k);
     }
 
-    void put(int k, int v) {
-      Entry x = m.get(k);
-      if (x != null) {
-        m.put(k, new Entry(v, x.freq() + 1, ++tick));
+    private void promote(int k, int v, long n) {
+      long next = Math.incrementExact(n);
+      var keys = buckets.get(n);
+      keys.remove(k);
+      if (keys.isEmpty()) {
+        buckets.remove(n);
+        if (min == n) min = next;
+      }
+      add(k, v, next);
+    }
+
+    public synchronized Integer get(int k) {
+      var old = items.get(k);
+      if (old == null) return null;
+      promote(k, old.value, old.frequency);
+      return old.value;
+    }
+
+    public synchronized void put(int k, int v) {
+      var old = items.get(k);
+      if (old != null) {
+        promote(k, v, old.frequency);
         return;
       }
-      if (m.size() == cap) {
-        int victim = m
-          .entrySet()
-          .stream()
-          .min(
-            Comparator.comparingInt((Map.Entry<Integer, Entry> a) ->
-              a.getValue().freq()
-            ).thenComparingLong(a -> a.getValue().time())
-          )
-          .orElseThrow()
-          .getKey();
-        m.remove(victim);
+      if (items.size() == capacity) {
+        var keys = buckets.get(min);
+        int victim = keys.iterator().next();
+        keys.remove(victim);
+        items.remove(victim);
+        if (keys.isEmpty()) buckets.remove(min);
       }
-      m.put(k, new Entry(v, 1, ++tick));
+      min = 1;
+      add(k, v, min);
     }
   }
 
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
   public static void main(String[] args) {
-    Design d = new Design(2);
-    d.put(1, 1);
-    d.put(2, 2);
-    d.get(1);
-    d.put(3, 3);
-    assert d.get(2) == null;
+    IntCache cache = new FrequencyCache(2);
+    cache.put(1, 11);
+    cache.put(2, 22);
+    check(cache.get(1) == 11);
+    cache.put(3, 33);
+    check(cache.get(2) == null);
+    cache.get(3);
+    cache.put(4, 44);
+    check(cache.get(1) == null);
+    System.out.println("Survivors " + cache.get(3) + " and " + cache.get(4));
+    reject(() -> new FrequencyCache(0));
   }
 }

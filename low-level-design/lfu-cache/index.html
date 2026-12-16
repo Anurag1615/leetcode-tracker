@@ -1,59 +1,135 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>LFU Cache | LeetCodePattern</title><meta content="Evict least frequently used key, oldest on ties" name="description"/><link href="https://leetcodepattern.com/low-level-design/lfu-cache/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="LFU Cache | LeetCodePattern" property="og:title"/><meta content="Evict least frequently used key, oldest on ties" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/lfu-cache/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>LFU Cache — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Evict least frequently used key, oldest on ties. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Value and frequency records.</p><ol class="trace"><li>Put A and B</li><li>Read A</li><li>Insert C</li><li>Evict B</li></ol><h3>Walkthrough and trade-offs</h3><p>Frequency dominates recency. A read increments both counters, and the oldest timestamp breaks ties. This version scans O(n) on eviction. For expected O(1) operations keep a linked set per frequency plus a minimum-frequency pointer and remove empty buckets.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>LFU Cache | LeetCodePattern</title><meta content="Evict least frequently used key, oldest on ties" name="description"/><link href="https://leetcodepattern.com/low-level-design/lfu-cache/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="LFU Cache | LeetCodePattern" property="og:title"/><meta content="Evict least frequently used key, oldest on ties" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/lfu-cache/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="LFU Cache | LeetCodePattern" name="twitter:title"/><meta content="Evict least frequently used key, oldest on ties" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "LFU Cache | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/lfu-cache/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Tie breaking inside a frequency bucket</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · A small reference implementation</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/lfu-cache" id="main-content" tabindex="-1"><h1>LFU Cache — Java LLD</h1><article class="chapter"><p class="lead">Evict least frequently used key, oldest on ties.</p><h2 id="section-1">Requirements and boundaries</h2><h3>How do equal counts break ties?</h3><p>Keep a linked set of keys for each count. Promotion removes a key from its current set and appends it to the next. When the minimum bucket empties during promotion, the promoted item proves the next bucket exists.</p><p><b>Primary actor</b> · API worker. The entry point for this walkthrough is FrequencyCache.get(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Keys 1 and 2 at count 1. Read 1 then insert 3. Evict 2, preserve 1.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">FrequencyCache</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">capacity, min</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">get()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Item</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">record</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">frequency()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>IntCache</td><td>contract</td><td>lfucache.port</td></tr><tr><td>Item</td><td>value</td><td>lfucache.domain</td></tr><tr><td>FrequencyCache</td><td>behavior</td><td>lfucache.application</td></tr></tbody></table></div><h3>Why cache policy?</h3><p>Insert A and B at frequency one. Reading A leaves B alone in the minimum bucket. C displaces B and starts at one. Each promotion touches a constant number of hash and linked-set entries, so expected time is O(1) with O(capacity) live entries.</p><p>Keep the public contract small. A caller needs FrequencyCache.get() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Interaction in the running example" role="region" tabindex="0"><svg aria-label="Interaction in the running example" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Interaction in the running example</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Caller</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">FrequencyCache</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Item</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">get()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">frequency()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or completion</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">operation result</text></svg></div><figcaption>Interaction in the running example</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Put A and B</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Read A</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Insert C</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Evict B</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  interface IntCache {
+    Integer get(int k);
+    void put(int k, int v);
+  }
 
-    record Entry(int value, int freq, long time) {}
+  record Item(int value, long frequency) {}
 
-    final Map&lt;Integer, Entry&gt; m = new HashMap&lt;&gt;();
-    final int cap;
-    long tick;
+  static final class FrequencyCache implements IntCache {
 
-    Design(int c) {
-      if (c &lt; 1) throw new IllegalArgumentException();
-      cap = c;
+    private final int capacity;
+    private long min = 0;
+    private final Map&lt;Integer, Item&gt; items = new HashMap&lt;&gt;();
+    private final Map&lt;Long, LinkedHashSet&lt;Integer&gt;&gt; buckets = new HashMap&lt;&gt;();
+
+    FrequencyCache(int capacity) {
+      if (capacity &lt; 1) throw new IllegalArgumentException();
+      this.capacity = capacity;
     }
 
-    Integer get(int k) {
-      Entry x = m.get(k);
-      if (x == null) return null;
-      m.put(k, new Entry(x.value(), x.freq() + 1, ++tick));
-      return x.value();
+    private void add(int k, int v, long n) {
+      items.put(k, new Item(v, n));
+      buckets.computeIfAbsent(n, x -&gt; new LinkedHashSet&lt;&gt;()).add(k);
     }
 
-    void put(int k, int v) {
-      Entry x = m.get(k);
-      if (x != null) {
-        m.put(k, new Entry(v, x.freq() + 1, ++tick));
+    private void promote(int k, int v, long n) {
+      long next = Math.incrementExact(n);
+      var keys = buckets.get(n);
+      keys.remove(k);
+      if (keys.isEmpty()) {
+        buckets.remove(n);
+        if (min == n) min = next;
+      }
+      add(k, v, next);
+    }
+
+    public synchronized Integer get(int k) {
+      var old = items.get(k);
+      if (old == null) return null;
+      promote(k, old.value, old.frequency);
+      return old.value;
+    }
+
+    public synchronized void put(int k, int v) {
+      var old = items.get(k);
+      if (old != null) {
+        promote(k, v, old.frequency);
         return;
       }
-      if (m.size() == cap) {
-        int victim = m
-          .entrySet()
-          .stream()
-          .min(
-            Comparator.comparingInt((Map.Entry&lt;Integer, Entry&gt; a) -&gt;
-              a.getValue().freq()
-            ).thenComparingLong(a -&gt; a.getValue().time())
-          )
-          .orElseThrow()
-          .getKey();
-        m.remove(victim);
+      if (items.size() == capacity) {
+        var keys = buckets.get(min);
+        int victim = keys.iterator().next();
+        keys.remove(victim);
+        items.remove(victim);
+        if (keys.isEmpty()) buckets.remove(min);
       }
-      m.put(k, new Entry(v, 1, ++tick));
+      min = 1;
+      add(k, v, min);
     }
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
   }
 
   public static void main(String[] args) {
-    Design d = new Design(2);
-    d.put(1, 1);
-    d.put(2, 2);
-    d.get(1);
-    d.put(3, 3);
-    assert d.get(2) == null;
+    IntCache cache = new FrequencyCache(2);
+    cache.put(1, 11);
+    cache.put(2, 22);
+    check(cache.get(1) == 11);
+    cache.put(3, 33);
+    check(cache.get(2) == null);
+    cache.get(3);
+    cache.put(4, 44);
+    check(cache.get(1) == null);
+    System.out.println("Survivors " + cache.get(3) + " and " + cache.get(4));
+    reject(() -&gt; new FrequencyCache(0));
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/lfu-cache" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Tie breaking inside a frequency bucket</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Keys 1 and 2 at count 1</td><td>Read 1 then insert 3</td><td>Evict 2, preserve 1</td></tr><tr><td>Evict 2, preserve 1</td><td>Read 3 then insert 4</td><td>Evict 1, preserve 3</td></tr></tbody></table></div><p>After the first read, key one alone has frequency two. The next insert removes key two. Reading key three promotes it to frequency two behind key one. Counts now tie, so insertion order within that bucket chooses key one for eviction. The printed values prove that the cache retained three and four. A plain hash set would leave this choice unspecified.</p><h3>What changes at the next scale?</h3><p>There are two indexes over the same keys. Every live item must occur in exactly one frequency set matching its recorded count. Each operation must leave min pointing to the smallest nonempty set. A randomized test can compare the cache with a slow reference map that scans entries by frequency and last-access sequence. Generate many existing-key updates because insertion and replacement follow different paths.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">Survivors 33 and 44
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · A small reference implementation</h2><p>Use a deterministic sequence of mixed reads and writes. For each hit or write record a counter and the operation number. On a full insert the slow reference selects the smallest pair of count and last use. Unlike the optimized structure it has no frequency buckets, so the two models are unlikely to have the same bookkeeping bug. Increasing the key range produces more misses. Decreasing it exercises frequent promotions.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  public static void main(String[] args) throws Exception {
+    var cache = new Main.FrequencyCache(3);
+    var random = new Random(42);
+    record Ref(int value, int count, int last) {}
+    Map&lt;Integer, Ref&gt; slow = new HashMap&lt;&gt;();
+    for (int step = 1; step &lt;= 2000; step++) {
+      int k = random.nextInt(7);
+      var prior = slow.get(k);
+      if (random.nextBoolean()) {
+        cache.put(k, step);
+        if (prior == null &amp;&amp; slow.size() == 3) {
+          int victim = Collections.min(
+            slow.keySet(),
+            Comparator.comparingInt((Integer x) -&gt;
+              slow.get(x).count()
+            ).thenComparingInt(x -&gt; slow.get(x).last())
+          );
+          slow.remove(victim);
+        }
+        slow.put(k, new Ref(step, prior == null ? 1 : prior.count() + 1, step));
+      } else {
+        check(Objects.equals(cache.get(k), prior == null ? null : prior.value()));
+        if (prior != null) slow.put(
+          k,
+          new Ref(prior.value(), prior.count() + 1, step)
+        );
+      }
+    }
+    System.out.println("PASS lfu-cache");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS lfu-cache</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Empty sets accumulate on repeated hits.</strong> Read one key a million times and check that exactly one nonempty frequency bucket remains.</p><h3>How would the design change in production?</h3><p>An old viral post can stay hot in the counters long after interest dies. Periodically halve frequencies and rebuild ordering, or use a bounded approximate sketch for admission. Compare hit rate after a workload shift against plain LRU.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

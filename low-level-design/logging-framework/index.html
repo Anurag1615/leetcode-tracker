@@ -1,30 +1,115 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Logging Framework | LeetCodePattern</title><meta content="Filter and dispatch log events" name="description"/><link href="https://leetcodepattern.com/low-level-design/logging-framework/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Logging Framework | LeetCodePattern" property="og:title"/><meta content="Filter and dispatch log events" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/logging-framework/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Logging Framework — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Filter and dispatch log events. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Level and sink interface.</p><ol class="trace"><li>Event</li><li>Severity gate</li><li>Sink list</li><li>Writes</li></ol><h3>Walkthrough and trade-offs</h3><p>Below-threshold events skip all sinks in constant time. Dispatch costs O(number of sinks) plus I/O. A slow file writer blocks later sinks. For asynchronous output bound the queue, count dropped debug events and reserve a synchronous path for critical failures.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Logging Framework | LeetCodePattern</title><meta content="Filter and dispatch log events" name="description"/><link href="https://leetcodepattern.com/low-level-design/logging-framework/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Logging Framework | LeetCodePattern" property="og:title"/><meta content="Filter and dispatch log events" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/logging-framework/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Logging Framework | LeetCodePattern" name="twitter:title"/><meta content="Filter and dispatch log events" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Logging Framework | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/logging-framework/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Delivery to independent destinations</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · Format once across sinks</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/logging-framework" id="main-content" tabindex="-1"><h1>Logging Framework — Java LLD</h1><article class="chapter"><p class="lead">Filter and dispatch log events.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Does one failed destination suppress the rest?</h3><p>Render once after the threshold check and attempt each subscribed destination. Record failures separately from the application event. Logging a sink error through the same failing logger risks an unbounded recursion.</p><p><b>Primary actor</b> · Application. The entry point for this walkthrough is Logger.log(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Threshold excludes debug. Log a debug event. No writes.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Logger</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">sinks, min</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">log()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Sink</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">write()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Level</td><td>closed choices</td><td>loggingframework.domain</td></tr><tr><td>Event</td><td>value</td><td>loggingframework.domain</td></tr><tr><td>Sink</td><td>contract</td><td>loggingframework.port</td></tr><tr><td>Format</td><td>contract</td><td>loggingframework.port</td></tr><tr><td>Logger</td><td>behavior</td><td>loggingframework.application</td></tr></tbody></table></div><h3>Why observer?</h3><p>Below-threshold events skip all sinks in constant time. Dispatch costs O(number of sinks) plus I/O. A slow file writer blocks later sinks. For asynchronous output bound the queue, count dropped debug events and reserve a synchronous path for critical failures.</p><p>Keep the public contract small. A caller needs Logger.log() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Selected interaction in the successful path" role="region" tabindex="0"><svg aria-label="Selected interaction in the successful path" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Selected interaction in the successful path</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Application</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Logger</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Sink</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">log()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">write()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or outcome</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">result</text></svg></div><figcaption>Selected interaction in the successful path</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Event</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Severity gate</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Sink list</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Writes</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  enum Level {
+    DEBUG,
+    INFO,
+    WARN,
+    ERROR,
+  }
 
-    interface Sink {
-      void write(String s);
+  record Event(Level level, String text) {
+    Event {
+      Objects.requireNonNull(level);
+      valid(text);
+    }
+  }
+
+  interface Sink {
+    void write(String message);
+  }
+
+  interface Format {
+    String render(Event e);
+  }
+
+  static final class Logger {
+
+    private final List&lt;Sink&gt; sinks;
+    private final Level min;
+    private final Format format;
+
+    Logger(Level min, Format format, List&lt;Sink&gt; sinks) {
+      this.min = Objects.requireNonNull(min);
+      this.format = Objects.requireNonNull(format);
+      this.sinks = List.copyOf(sinks);
+      if (this.sinks.isEmpty()) throw new IllegalArgumentException(
+        "missing destination"
+      );
     }
 
-    final List&lt;Sink&gt; sinks = new ArrayList&lt;&gt;();
-    int threshold = 1;
-
-    void log(int level, String msg) {
-      if (level &gt;= threshold) for (Sink s : sinks) s.write(msg);
+    int log(Event e) {
+      if (e.level.compareTo(min) &lt; 0) return 0;
+      String line = format.render(e);
+      int failed = 0;
+      for (Sink sink : sinks)
+        try {
+          sink.write(line);
+        } catch (RuntimeException error) {
+          failed++;
+        }
+      return failed;
     }
+  }
+
+  static void valid(String value) {
+    if (value == null || value.isBlank()) throw new IllegalArgumentException(
+      "empty identifier or text"
+    );
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
   }
 
   public static void main(String[] args) {
-    Design d = new Design();
     List&lt;String&gt; out = new ArrayList&lt;&gt;();
-    d.sinks.add(out::add);
-    d.log(0, "skip");
-    d.log(1, "ok");
-    assert out.equals(List.of("ok"));
+    Sink down = line -&gt; {
+      throw new IllegalStateException("offline");
+    };
+    Logger logger = new Logger(
+      Level.INFO,
+      e -&gt; e.level + " " + e.text,
+      List.of(down, out::add)
+    );
+    check(logger.log(new Event(Level.DEBUG, "skip")) == 0);
+    check(logger.log(new Event(Level.ERROR, "disk full")) == 1);
+    check(out.size() == 1);
+    System.out.println(out.get(0));
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/logging-framework" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Delivery to independent destinations</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Threshold excludes debug</td><td>Log a debug event</td><td>No writes</td></tr><tr><td>No writes</td><td>Log an error to two sinks</td><td>One captured, one failed</td></tr></tbody></table></div><p>A disabled event returns before formatting. An enabled error produces one rendered line shared by the destinations. The failing sink increments the failure count while the working sink still receives ERROR disk full. A zero failure count alone cannot distinguish a filtered event from successful delivery. Check the captured output in addition to the number of failures.</p><h3>What changes at the next scale?</h3><p>An asynchronous logger needs a policy for a full queue. Dropping debug events may be acceptable if drops are counted. Audit records may need a separate durable path. Never block while holding a business lock on a queue drained by a worker that needs that same lock. Flush on shutdown with an explicit deadline and describe what happens to records that cannot drain.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">ERROR disk full
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · Format once across sinks</h2><p>Have a counting formatter and two destinations. A DEBUG event should trigger neither the formatter nor either destination. The INFO event is exactly at the threshold, so it should pass. Require one rendering and two writes. This catches a common inefficiency where formatting is performed once per destination and a common boundary bug where the threshold itself is excluded.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  public static void main(String[] args) throws Exception {
+    var lines = new ArrayList&lt;String&gt;();
+    int[] formats = { 0 };
+    var logger = new Main.Logger(
+      Main.Level.INFO,
+      e -&gt; {
+        formats[0]++;
+        return e.text();
+      },
+      List.of(lines::add, lines::add)
+    );
+    logger.log(new Main.Event(Main.Level.DEBUG, "x"));
+    check(formats[0] == 0);
+    logger.log(new Main.Event(Main.Level.INFO, "y"));
+    check(formats[0] == 1);
+    check(lines.equals(List.of("y", "y")));
+    System.out.println("PASS logging-framework");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS logging-framework</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Formatting expensive arguments for discarded events.</strong> Count formatter invocations at a disabled severity. Consider a lazy message supplier for costly arguments.</p><h3>How would the design change in production?</h3><p>Immutable configuration makes sharing cheap only if the supplied formatter and destinations tolerate parallel calls. To rotate files safely, serialize writes and rotation inside the file sink. Console output should remain independent.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

@@ -1167,7 +1167,7 @@
         problems: p.problems
           .filter(q => q.lc || q.slug)   // only include if has a LC link (trackable)
           .map(q => ({
-            num: q.num || '',
+            num: q.num || '', diff:q.diff,
             title: q.title,
             slug: q.lc || q.slug || ''
           }))

@@ -1,30 +1,122 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Notification Framework | LeetCodePattern</title><meta content="Route notifications by channel" name="description"/><link href="https://leetcodepattern.com/low-level-design/notification-framework/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Notification Framework | LeetCodePattern" property="og:title"/><meta content="Route notifications by channel" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/notification-framework/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Notification Framework — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Route notifications by channel. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Channel strategy registry.</p><ol class="trace"><li>Message</li><li>Channel key</li><li>Adapter</li><li>Recipient</li></ol><h3>Walkthrough and trade-offs</h3><p>A fake email channel can capture the recipient and body without network I/O. Unknown keys fail before delivery. Keep provider-specific encoding in adapters and place retries outside them so the same delivery ID survives a provider timeout.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Notification Framework | LeetCodePattern</title><meta content="Route notifications by channel" name="description"/><link href="https://leetcodepattern.com/low-level-design/notification-framework/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Notification Framework | LeetCodePattern" property="og:title"/><meta content="Route notifications by channel" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/notification-framework/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Notification Framework | LeetCodePattern" name="twitter:title"/><meta content="Route notifications by channel" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Notification Framework | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/notification-framework/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Routing a duplicate event</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · Retry after a provider refusal</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/notification-framework" id="main-content" tabindex="-1"><h1>Notification Framework — Java LLD</h1><article class="chapter"><p class="lead">Route notifications by channel.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Does an accepted ID prove delivery?</h3><p>It can also mean delivery is in flight. Mark the notice under a short lock, invoke the provider outside it and remove the claim on failure. A duplicate gets false and must not infer that the recipient saw the message.</p><p><b>Primary actor</b> · Publisher. The entry point for this walkthrough is Router.send(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Email route installed. Send n1. Capture Shipped once.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Router</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">channels, accepted</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">send()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Channel</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">deliver()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Kind</td><td>closed choices</td><td>notificationframework.domain</td></tr><tr><td>Notice</td><td>value</td><td>notificationframework.domain</td></tr><tr><td>Channel</td><td>contract</td><td>notificationframework.port</td></tr><tr><td>Router</td><td>behavior</td><td>notificationframework.application</td></tr></tbody></table></div><h3>Why adapter?</h3><p>A fake email channel can capture the recipient and body without network I/O. Unknown keys fail before delivery. Keep provider-specific encoding in adapters and place retries outside them so the same delivery ID survives a provider timeout.</p><p>Keep the public contract small. A caller needs Router.send() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Selected interaction in the successful path" role="region" tabindex="0"><svg aria-label="Selected interaction in the successful path" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Selected interaction in the successful path</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Publisher</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Router</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Channel</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">send()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">deliver()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or outcome</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">result</text></svg></div><figcaption>Selected interaction in the successful path</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Message</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Channel key</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Adapter</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Recipient</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  enum Kind {
+    EMAIL,
+    SMS,
+    PUSH,
+  }
 
-    interface Channel {
-      void send(String recipient, String text);
+  record Notice(String id, Kind kind, String to, String body) {
+    Notice {
+      valid(id);
+      valid(to);
+      valid(body);
+      Objects.requireNonNull(kind);
+    }
+  }
+
+  interface Channel {
+    void deliver(Notice n);
+  }
+
+  static final class Router {
+
+    private final Map&lt;Kind, Channel&gt; channels;
+    private final Map&lt;String, Notice&gt; accepted = new HashMap&lt;&gt;();
+
+    Router(Map&lt;Kind, Channel&gt; channels) {
+      this.channels = Map.copyOf(channels);
     }
 
-    final Map&lt;String, Channel&gt; channels = new HashMap&lt;&gt;();
-
-    void send(String type, String to, String text) {
-      Channel c = channels.get(type);
-      if (c == null) throw new IllegalArgumentException();
-      c.send(to, text);
+    boolean send(Notice n) {
+      Channel target = channels.get(n.kind);
+      if (target == null) throw new IllegalArgumentException("no route");
+      synchronized (this) {
+        var prior = accepted.putIfAbsent(n.id, n);
+        if (prior != null) {
+          if (!prior.equals(n)) throw new IllegalArgumentException(
+            "changed notice"
+          );
+          return false;
+        }
+      }
+      try {
+        target.deliver(n);
+        return true;
+      } catch (RuntimeException e) {
+        synchronized (this) {
+          accepted.remove(n.id, n);
+        }
+        throw e;
+      }
     }
+  }
+
+  static void valid(String value) {
+    if (value == null || value.isBlank()) throw new IllegalArgumentException(
+      "empty identifier or text"
+    );
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
   }
 
   public static void main(String[] args) {
-    Design d = new Design();
     List&lt;String&gt; out = new ArrayList&lt;&gt;();
-    d.channels.put("email", (to, msg) -&gt; out.add(to + msg));
-    d.send("email", "A", "B");
-    assert out.equals(List.of("AB"));
+    Router router = new Router(Map.of(Kind.EMAIL, n -&gt; out.add(n.body)));
+    Notice event = new Notice("n1", Kind.EMAIL, "me", "Shipped");
+    check(router.send(event) &amp;&amp; !router.send(event));
+    reject(() -&gt; router.send(new Notice("n2", Kind.SMS, "me", "test")));
+    System.out.println(out);
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/notification-framework" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Routing a duplicate event</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Email route installed</td><td>Send n1</td><td>Capture Shipped once</td></tr><tr><td>Capture Shipped once</td><td>Send n1 again</td><td>Return false, no new write</td></tr></tbody></table></div><p>The lambda substitutes for an email client and captures the body. The second identical notice sees an existing claim. A missing SMS adapter fails before a new claim can obstruct future delivery. The adapter boundary lets the test exercise routing and deduplication without validating the behavior of an external provider.</p><h3>What changes at the next scale?</h3><p>A thread arriving while another delivery is in flight receives the same false result as a completed duplicate. If the first attempt then throws, neither caller has a guarantee of delivery. A richer contract can expose PENDING, DELIVERED and RETRYABLE states or share a completion future. Limit how long completed IDs are retained and document how that retention window bounds the duplicate protection.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">[Shipped]
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · Retry after a provider refusal</h2><p>The fake transport throws before accepting the first notice. The claim must be removed so the second call can deliver. The third identical call is a duplicate. Finally change the body under the original ID and expect a conflict. This distinguishes using an ID to deduplicate identical requests from using an ID to silently discard inconsistent messages.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("request must fail");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
+  public static void main(String[] args) throws Exception {
+    int[] attempts = { 0 };
+    var router = new Main.Router(
+      Map.of(Main.Kind.SMS, n -&gt; {
+        if (++attempts[0] == 1) throw new IllegalStateException();
+      })
+    );
+    var event = new Main.Notice("n", Main.Kind.SMS, "recipient", "one");
+    reject(() -&gt; router.send(event));
+    check(router.send(event));
+    check(!router.send(event));
+    reject(() -&gt;
+      router.send(new Main.Notice("n", Main.Kind.SMS, "recipient", "two"))
+    );
+    check(attempts[0] == 2);
+    System.out.println("PASS notification-framework");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS notification-framework</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Retrying under a fresh notice ID.</strong> Simulate a successful provider write followed by a timeout. Verify that the retry carries identical content and identity.</p><h3>How would the design change in production?</h3><p>With a durable outbox, keep a row per notice and channel. Pass the same key through to providers that support deduplication. A timeout after provider acceptance can still produce a duplicate if the provider ignores keys.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

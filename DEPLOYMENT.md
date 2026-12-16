@@ -1,21 +1,36 @@
-# LeetCodePattern V2
+# GitHub Pages release
 
-The archive root is the site root. The site uses static HTML, CSS and JavaScript with the Firebase web SDK. No bundler or Node server is required in production. No leaderboard was added.
+## Publish the static files
 
-## Release
+1. Preserve a copy of the existing publishing branch and its workflows, domain settings and Firebase rules. Use the same HTTPS origin to retain guest progress. No destructive data migration is part of this release.
+2. Extract the ZIP. Place index.html, .nojekyll, CNAME and the subject folders directly at the publishing root. Keep file names and capitalization intact. Commit the extracted contents, including the hidden .nojekyll file, to the chosen branch. Do not publish the archive as a single file or place the site inside an extra directory.
+3. In repository Settings → Pages choose Deploy from a branch, the release branch and /(root). Keep the custom domain leetcodepattern.com. Root-relative links assume this domain or another root-mounted site. A repository subpath needs URL changes.
+4. Retain working DNS. For a new apex configuration use GitHub's current [custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site). Verify domain ownership, DNS checks and certificate issuance, then enable Enforce HTTPS. Check that CNAME contains only leetcodepattern.com.
+5. Visit /, /java/, /fundamentals/sql/, /low-level-design/chess/, /system-design/url-shortener/ and /profile.html directly and reload each page. Check the sitemap and robots file on the live host. Test nested assets, the custom domain, both themes and one mobile browser.
+6. Keep tests/fixtures.sql if choosing to omit optional reports or test tooling from a separate publishing branch. Test fixtures are fictional. The included AdSense client and ads.txt are retained from the supplied source. Validate ownership and advertising requirements separately.
 
-1. Back up the current site, Firebase rules and data before replacing a deployment. Preserve repository workflows, DNS and any unrelated Firestore matches. A rollback of static files cannot roll back database writes.
-2. Serve the extracted directory with `python -m http.server 8080 --bind 127.0.0.1` for local review. Open `http://127.0.0.1:8080/`. Use an HTTP origin because modules and absolute links require a web server.
-3. Publish the site files at the root of an HTTPS host with directory index support. On GitHub Pages publish the root of the deployment branch. Keep CNAME for leetcodepattern.com. Exclude tests and documentation from public serving if desired. Use the original origin to retain browser storage. Changing scheme, host or port creates a separate guest store.
-4. The bundled Firebase client configuration still points to the supplied leetcode-pattern project. In Firebase Authentication, enable Google and authorize the exact deployed hostname. Ensure the default Firestore database exists. Compare firestore.rules with the deployed rules. Merge the owner checks for users/{uid} and interviewSync/{uid}/items/{item} into existing rules, reviewing any overlapping wildcard permissions. Publish rules separately through Firebase Console. Uploading this ZIP to Pages does not activate database rules.
-5. Use two test accounts and two browsers for a production smoke test. Confirm Google sign-in, a checkbox round trip, sign-out and account isolation. Verify HTTPS, sitemap.xml, robots.txt and the canonical domain after publishing. To rebrand, update CNAME, absolute metadata, the sitemap and robots together.
+For an optional local smoke test, serve the extracted folder with the following command and visit http://127.0.0.1:8080/. Stop it with Ctrl+C. Opening a file URL does not reproduce the production origin.
 
-## Storage compatibility
+```sh
+python -m http.server 8080 --bind 127.0.0.1
+```
 
-The existing lc_tracker_v2, bt_v2_done, bt_profile_dates and interview keys remain readable. DSA sync still uses the users document's state map. Granular field writes preserve unrelated progress. Interview records use the existing encoded document IDs. Guest changes stay on the current browser. Account caches are scoped by UID and never automatically populated from guest data. The Dashboard JSON backup contains interview history and notes only. Restoring replaces that profile's interview records and syncs signed-in changes. Treat backups as personal data.
+## Configure the supplied Firebase project
 
-Existing plans retain their original task order. Creating a replacement plan uses the extended 444-entry catalog and resets plan task checks while retaining revision history. Old undated solves count in the profile without an invented date.
+The application uses Firebase web SDK 10.12.2 and the public web app configuration for leetcode-pattern in firebase.js and interview-sync.js. Keep both aligned. Do not put a service account, private key or CLI token into HTML, JavaScript or the repository.
 
-## Validation
+1. Confirm the project remains on Spark. In Authentication → Sign-in method, enable Google, select a support email and save. Under Authentication → Settings → Authorized domains verify leetcodepattern.com. Include a local test host only when needed. Check the web app's authDomain against the supplied project.
+2. Confirm the default Firestore database exists. Do not replace an existing database. For a new project choose its location deliberately and start with restricted access.
+3. In Firestore Database → Rules save the deployed text privately. Compare it with firestore.rules in this release. Preserve any unrelated collections while checking for broader matches that grant overlapping access. Firestore permits a request if any matching allow rule grants access.
+4. Publish the owner-scoped rules through the Firebase console after reviewing differences. GitHub Pages cannot activate them. Check a signed-in owner read and update, a different user's denied read and write, and an anonymous denial. Do not test with real private records. Use fresh test accounts.
+5. Sign in on two devices, record a solve and a study item, wait for saves, refresh the other browser, verify profile totals and sign out. Check that the guest store returns. Repeat with a second account. Review the Firestore usage panel before directing substantial traffic to the site.
 
-See TESTING.md. The browser suites use an isolated local HTTP server. Production credentials, test accounts and emulator binaries are not bundled.
+## Data compatibility and operational limits
+
+No collection or progress-key migration is required. users/{uid} contains a state map. DSA uses field-level merges for independent edits, except an explicit reset. The SDK attempts persistent multi-tab caching where supported. The tracker document must fit Firestore's 1 MiB document limit. Long notes consume part of that budget. Persistent browser storage is best effort.
+
+interviewSync/{uid}/items/{encodedKey} contains key, value and server-generated updatedAt. A null value represents deletion. Existing keys include design-study:, lc-star:, lc_interview_v1, lc-activity-v1 and lc-readiness-v1. The first load includes legacy records. Subsequent reads use an inclusive timestamp watermark with nanosecond precision and a 30-second browser freshness window. Reload bypasses that window. Keep the automatic updatedAt index. External edits must maintain the timestamp. Hard deletes made outside this client are not synchronized by this incremental protocol.
+
+The client coalesces changes for 800 ms, writes batches of at most 12 records and retains a UID-scoped retry queue. Repeated edits to the same item, including a whole plan or activity map, have last-writer semantics. Changes to independent keys can sync separately. Guest keys such as lc_tracker_v2, bt_v2_done and bt_profile_dates are preserved. No guest data is silently merged into an account.
+
+Free quotas depend on actual traffic. Monitor reads, writes and document sizes. Do not enable billing to resolve application errors. If authentication is unavailable, lessons still render and guest mode remains available. If a rollout fails, restore the previous static release and review the rules separately. Rolling back a client does not undo database writes.

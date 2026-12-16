@@ -1,36 +1,106 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>In-memory Key-value Store | LeetCodePattern</title><meta content="Store values with expiry" name="description"/><link href="https://leetcodepattern.com/low-level-design/in-memory-key-value-store/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="In-memory Key-value Store | LeetCodePattern" property="og:title"/><meta content="Store values with expiry" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/in-memory-key-value-store/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>In-memory Key-value Store — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Store values with expiry. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Concurrent map of immutable entries.</p><ol class="trace"><li>Read entry</li><li>Compare expiry</li><li>Remove observed value</li><li>Miss</li></ol><h3>Walkthrough and trade-offs</h3><p>At expiry 10 a read at 9 hits and one at 10 misses. A concurrent put between lookup and cleanup must survive. Conditional removal compares the observed entry before deleting it. Lazy expiry keeps average reads O(1) but leaves unread expired entries resident.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>In-memory Key-value Store | LeetCodePattern</title><meta content="Store values with expiry" name="description"/><link href="https://leetcodepattern.com/low-level-design/in-memory-key-value-store/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="In-memory Key-value Store | LeetCodePattern" property="og:title"/><meta content="Store values with expiry" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/in-memory-key-value-store/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="In-memory Key-value Store | LeetCodePattern" name="twitter:title"/><meta content="Store values with expiry" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "In-memory Key-value Store | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/in-memory-key-value-store/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Expiry during replacement</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · Refresh just before the old deadline</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/in-memory-key-value-store" id="main-content" tabindex="-1"><h1>In-memory Key-value Store — Java LLD</h1><article class="chapter"><p class="lead">Store values with expiry.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Does expiry require a timer per key?</h3><p>Check the deadline against an injected clock inside a per-key computation. Returning null from that computation removes the current mapping. Sweeping cold keys controls memory while reads enforce correctness independently of sweep speed.</p><p><b>Primary actor</b> · Reader. The entry point for this walkthrough is Store.get(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Clock 10. Write alpha for 5. Read before 15 hits.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Store</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">values, clock</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">get()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Clock</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">now()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Clock</td><td>contract</td><td>inmemorykeyvaluestore.port</td></tr><tr><td>Entry</td><td>value</td><td>inmemorykeyvaluestore.domain</td></tr><tr><td>Store</td><td>behavior</td><td>inmemorykeyvaluestore.application</td></tr></tbody></table></div><h3>Why strategy?</h3><p>At expiry 10 a read at 9 hits and one at 10 misses. A concurrent put between lookup and cleanup must survive. Conditional removal compares the observed entry before deleting it. Lazy expiry keeps average reads O(1) but leaves unread expired entries resident.</p><p>Keep the public contract small. A caller needs Store.get() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Selected interaction in the successful path" role="region" tabindex="0"><svg aria-label="Selected interaction in the successful path" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Selected interaction in the successful path</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Reader</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Store</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Clock</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">get()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">now()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or outcome</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">result</text></svg></div><figcaption>Selected interaction in the successful path</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Read entry</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Compare expiry</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="48.5">Remove observed</text><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="65.5">value</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Miss</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  interface Clock {
+    long now();
+  }
 
-    record Entry(String value, long expiry) {}
+  record Entry(String value, long expiry) {}
 
-    final java.util.concurrent.ConcurrentHashMap&lt;String, Entry&gt; m =
+  static final class Store {
+
+    private final java.util.concurrent.ConcurrentHashMap&lt;String, Entry&gt; values =
       new java.util.concurrent.ConcurrentHashMap&lt;&gt;();
+    private final Clock clock;
 
-    void put(String k, String v, long expiry) {
-      m.put(k, new Entry(v, expiry));
+    Store(Clock clock) {
+      this.clock = Objects.requireNonNull(clock);
     }
 
-    String get(String k, long now) {
-      Entry x = m.get(k);
-      if (x == null) return null;
-      if (x.expiry() &lt;= now) {
-        m.remove(k, x);
-        return null;
-      }
-      return x.value();
+    void put(String key, String value, long ttl) {
+      valid(key);
+      if (ttl &lt;= 0) throw new IllegalArgumentException("ttl");
+      values.put(
+        key,
+        new Entry(Objects.requireNonNull(value), Math.addExact(clock.now(), ttl))
+      );
     }
+
+    Optional&lt;String&gt; get(String key) {
+      valid(key);
+      Entry e = values.computeIfPresent(key, (k, v) -&gt;
+        v.expiry &lt;= clock.now() ? null : v
+      );
+      return Optional.ofNullable(e).map(Entry::value);
+    }
+
+    void sweep() {
+      for (String key : values.keySet()) get(key);
+    }
+
+    boolean delete(String key) {
+      valid(key);
+      return values.remove(key) != null;
+    }
+  }
+
+  static void valid(String value) {
+    if (value == null || value.isBlank()) throw new IllegalArgumentException(
+      "empty identifier or text"
+    );
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
   }
 
   public static void main(String[] args) {
-    Design d = new Design();
-    d.put("A", "B", 10);
-    assert d.get("A", 9).equals("B");
-    assert d.get("A", 10) == null;
+    long[] time = { 10 };
+    Store store = new Store(() -&gt; time[0]);
+    store.put("A", "alpha", 5);
+    check(store.get("A").orElseThrow().equals("alpha"));
+    time[0] = 15;
+    check(store.get("A").isEmpty());
+    store.put("A", "beta", 1);
+    store.sweep();
+    System.out.println(store.get("A").orElseThrow());
+    reject(() -&gt; store.put("B", "bad", 0));
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/in-memory-key-value-store" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Expiry during replacement</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Clock 10</td><td>Write alpha for 5</td><td>Read before 15 hits</td></tr><tr><td>Read before 15 hits</td><td>Read exactly at 15</td><td>Mapping removed</td></tr></tbody></table></div><p>The clock in main reads a mutable test value. No thread needs to sleep. The lookup at 15 returns empty and removes the expired entry during the key computation. The following write creates beta with its own deadline of 16. A sweep at 15 must keep it alive. The test distinguishes a stale timer firing for the old entry from cleanup of the current mapping.</p><h3>What changes at the next scale?</h3><p>ConcurrentHashMap supports this per-key decision without a global store lock. A sweep sees a weakly consistent key view and may miss a concurrent insert. That is acceptable because every read evaluates expiry again. A size endpoint must specify whether it counts physical entries or live values. Returning an exact live count for one instant would require additional coordination or snapshot semantics.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">beta
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · Refresh just before the old deadline</h2><p>Set a short lifetime on the first value and replace it one tick before it would expire. Advance exactly to the old deadline and sweep. If eviction tracks only a key and an old deadline, the second value disappears. Check its survival, then step to the replacement deadline and require an empty result. This also distinguishes absolute expiry from a sliding expiration policy that extends on read.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  public static void main(String[] args) throws Exception {
+    long[] t = { 0 };
+    var store = new Main.Store(() -&gt; t[0]);
+    store.put("k", "old", 10);
+    t[0] = 9;
+    store.put("k", "fresh", 5);
+    t[0] = 10;
+    store.sweep();
+    check(store.get("k").orElseThrow().equals("fresh"));
+    t[0] = 14;
+    check(store.get("k").isEmpty());
+    System.out.println("PASS in-memory-key-value-store");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS in-memory-key-value-store</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Reading a stale reference then removing by key.</strong> Interleave an expired read with a new put. The new mapping must remain readable until its own deadline.</p><h3>How would the design change in production?</h3><p>For millions of keys, sample expired entries incrementally or keep a timing wheel. Timer records need a generation or deadline comparison because an old timer may fire after a refresh. Use monotonic elapsed time for local TTLs.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

@@ -10,20 +10,24 @@ public class Main {
 
   record Spot(int id, Size size) {}
 
-  static class Design {
+  interface Allocation {
+    Optional<Spot> park(String plate, Size minimum);
+  }
+
+  static class ParkingLot implements Allocation {
 
     private final Map<Size, NavigableSet<Integer>> free = new EnumMap<>(
       Size.class
     );
     private final Map<String, Spot> tickets = new HashMap<>();
 
-    Design(Size... sizes) {
+    ParkingLot(Size... sizes) {
       for (Size size : Size.values()) free.put(size, new TreeSet<>());
       for (int i = 0; i < sizes.length; i++) free.get(sizes[i]).add(i + 1);
     }
 
-    synchronized Optional<Spot> park(String plate, Size minimum) {
-      Objects.requireNonNull(plate);
+    public synchronized Optional<Spot> park(String plate, Size minimum) {
+      if (plate == null || plate.isBlank()) throw new IllegalArgumentException();
       Objects.requireNonNull(minimum);
       if (tickets.containsKey(plate)) throw new IllegalStateException(
         "Already parked"
@@ -47,9 +51,11 @@ public class Main {
   }
 
   public static void main(String[] args) throws Exception {
-    Design lot = new Design(Size.COMPACT);
+    ParkingLot lot = new ParkingLot(Size.COMPACT);
     assert lot.park("truck", Size.LARGE).isEmpty();
-    assert lot.park("A", Size.COMPACT).orElseThrow().id() == 1;
+    if (
+      lot.park("A", Size.COMPACT).orElseThrow().id() != 1
+    ) throw new AssertionError();
     assert lot.park("B", Size.COMPACT).isEmpty();
     lot.exit("A");
     try {
@@ -69,7 +75,10 @@ public class Main {
         );
       }
       start.countDown();
-      assert results.get(0).get() ^ results.get(1).get();
+      if (
+        !(results.get(0).get() ^ results.get(1).get())
+      ) throw new AssertionError();
+      System.out.println("One winner");
     } finally {
       pool.shutdownNow();
     }

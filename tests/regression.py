@@ -14,7 +14,7 @@ with sync_playwright() as pw:
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.set_default_timeout(4000)
  failures=[]
- for width in (360,1280):
+ for width in (390,768,1280,1920):
   page.set_viewport_size({'width':width,'height':850})
   for f in sorted(Path('.').rglob('*.html')):
    if f.name=='footer.html':continue
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
    if f.name in ('index.html','sliding-window.html','two-pointers.html') and f.parent==Path('.'):
     bad=page.evaluate("""()=>[...document.querySelectorAll('a[href^="#"]')].map(a=>a.hash.slice(1)).filter(id=>id&&!document.getElementById(id))""")
     if bad:errors.append(bad)
-   result=page.evaluate("""()=>[document.documentElement.scrollWidth-innerWidth,document.querySelectorAll("details:not(.lp-menu):not([open]) summary").length,document.querySelectorAll("[data-study]:disabled").length]""")
+   result=page.evaluate("""()=>[document.documentElement.scrollWidth-innerWidth,document.querySelectorAll("details:not(.lp-menu):not([open]) summary").length,document.querySelectorAll("[data-study-id]:disabled").length]""")
    if any(result) or errors:failures.append((width,path,result,errors.copy()));print(width,path,result,errors,flush=True)
   print('scanned',width,flush=True)
  b.close()

@@ -167,7 +167,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <script src="data.js"></script>
-<script defer="" src="shared.js"></script>
+
 <script src="/profile-model.js"></script><script src="firebase.js" type="module"></script>
 <!-- Google AdSense (replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID) -->
 <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
@@ -254,7 +254,7 @@ body,button,input,textarea,.stat-num,.lc-btn,.btn,.search-input,.hero h1 {font-f
 }
 </style>
 <script defer src="/v2-layout.js"></script>
-</head>
+<link rel="stylesheet" href="/reading.css"><meta property="og:image" content="https://leetcodepattern.com/apple-touch-icon.png"></head>
 <body>
 <!-- ═══════════════════════════════════════════
      FIREBASE STATUS BANNER
@@ -342,8 +342,8 @@ body,button,input,textarea,.stat-num,.lc-btn,.btn,.search-input,.hero h1 {font-f
   #auth-btn.signed-in:hover{border-color:#ef4444;color:#ef4444;}
   @media(max-width:700px){.gnav-links{display:none;}.gnav-inner{justify-content:space-between;}}
   </style>
-<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><img alt="Profile" id="auth-avatar" src="" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--accent);display:none;object-fit:cover;"/><span id="auth-name" style="font-size:12px;font-weight:500;color:var(--muted);">Guest</span><span id="sync-badge" style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(245,158,11,0.1);color:#f59e0b;white-space:nowrap;">💾 Local</span><button aria-label="Sign in with Google" id="auth-btn" onclick="window.signInWithGoogle?.()" style="display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:border-color 0.15s,color 0.15s;white-space:nowrap;">
-<svg aria-hidden="true" height="14" viewbox="0 0 18 18" width="14"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"></path><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"></path><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"></path><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"></path></svg>
+<header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"><img alt="Profile" id="auth-avatar" src="" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--accent);display:none;object-fit:cover;"/><span id="auth-name" style="font-size:12px;font-weight:500;color:var(--muted);">Guest</span><span id="sync-badge" style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(245,158,11,0.1);color:#f59e0b;white-space:nowrap;">💾 Local</span><button aria-label="Sign in with Google" id="auth-btn" onclick="window.signInWithGoogle?.()" style="display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:border-color 0.15s,color 0.15s;white-space:nowrap;">
+<svg aria-hidden="true" height="14" viewBox="0 0 18 18" width="14"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"></path><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"></path><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"></path><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"></path></svg>
           Sign in
         </button></div></div></details></div></header>
 <!-- ═══════════════════════════════════════════
@@ -454,9 +454,12 @@ body,button,input,textarea,.stat-num,.lc-btn,.btn,.search-input,.hero h1 {font-f
 ═══════════════════════════════════════════ -->
 <nav aria-label="Filter and search controls" class="controls" role="navigation">
 <div class="search-wrap">
-<svg aria-hidden="true" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" fill-rule="evenodd"></path></svg>
+<svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" fill-rule="evenodd"></path></svg>
 <input aria-label="Search problems" class="search-input" id="search" placeholder="Search problems by name or number..." type="search"/>
 </div>
+<select id="difficulty" aria-label="Difficulty"><option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+<select id="pattern-filter" aria-label="Pattern"><option value="">All patterns</option></select>
+<span role="status" id="result-count"></span>
 <button class="btn active" id="btn-all" onclick="filterProblems('all')">All</button>
 <button class="btn" id="btn-unsolved" onclick="filterProblems('unsolved')">Unsolved</button>
 <button class="btn" id="btn-solved" onclick="filterProblems('solved')">Solved ✅</button>
@@ -668,7 +671,7 @@ body,button,input,textarea,.stat-num,.lc-btn,.btn,.search-input,.hero h1 {font-f
 </section>
 <!-- ═══════════════════════════════════════════
      GLOBAL FOOTER-->
-<div id="footer"></div>
+
 <!-- ═══════════════════════════════════════════
      MODALS
 ═══════════════════════════════════════════ -->
@@ -759,9 +762,12 @@ function refreshAllUI() {
       const s = isSolved(ci,pi,qi);
       row.classList.toggle('solved', s);
       check?.classList.toggle('checked', s);
+      check?.setAttribute('aria-checked',String(s));
+      const field=document.querySelector('#note-panel-'+ci+'-'+pi+'-'+qi+' textarea');
+      if(field&&field!==document.activeElement)field.value=getNote(ci,pi,qi);
     })
   ));
-  updateGlobal();
+  updateGlobal();applyFilters();
 }
 
 function updateGlobal() {
@@ -856,7 +862,7 @@ function toggleSolve(ci, pi, qi) {
   const row   = document.getElementById(`row-${ci}-${pi}-${qi}`);
   const check = document.getElementById(`chk-${ci}-${pi}-${qi}`);
   row?.classList.toggle('solved', now);
-  check?.classList.toggle('checked', now);
+  check?.classList.toggle('checked', now);check?.setAttribute('aria-checked',String(now));applyFilters();
   if (now) { showToast('✅ Marked as solved!','#10b981'); spawnConfetti(row); }
   else       showToast('↩️ Unmarked','#6366f1');
   updatePatternUI(ci,pi); updateCategoryUI(ci); updateGlobal();
@@ -884,17 +890,38 @@ function filterProblems(mode) {
   ['all','unsolved','solved'].forEach(m => document.getElementById(`btn-${m}`)?.classList.toggle('active', m===mode));
   applyFilters();
 }
+const difficultySelect=document.getElementById('difficulty'),patternSelect=document.getElementById('pattern-filter');
+DATA.forEach((cat,i)=>cat.patterns.forEach((pat,j)=>patternSelect.add(new Option(pat.name,i+'-'+j))));
+difficultySelect.onchange=patternSelect.onchange=applyFilters;
 function applyFilters() {
+  const diff=difficultySelect.value,pattern=patternSelect.value;
+  let totalVisible=0;
   const q = document.getElementById('search').value.toLowerCase();
   document.querySelectorAll('.prob-row').forEach(row => {
     const title  = row.dataset.title || '';
     const num    = row.dataset.num   || '';
     const solved = row.classList.contains('solved');
-    let vis = title.includes(q) || num.includes(q);
+    let vis = (title.includes(q) || num.includes(q)) && (!diff||diff===row.dataset.diff) && (!pattern||pattern===row.dataset.pattern);
     if (filterMode==='solved'   && !solved) vis = false;
     if (filterMode==='unsolved' &&  solved) vis = false;
-    row.style.display = vis ? '' : 'none';
+    row.hidden=!vis;
+    if(row.nextElementSibling)row.nextElementSibling.hidden=!vis;
+    if(vis)totalVisible++;
   });
+  const active=q||diff||pattern||filterMode!=='all';
+  for(const block of document.querySelectorAll('.pattern-block')){
+    block.hidden=!block.querySelector('.prob-row:not([hidden])');
+    if(active&&!block.hidden){
+      block.querySelector('.problems-list').classList.add('open');
+      block.querySelector('.pat-chevron').classList.add('open');
+      block.querySelector('h3').setAttribute('aria-expanded','true');
+    }
+  }
+  for(const section of document.querySelectorAll('.category-section')){
+    section.hidden=!section.querySelector('.pattern-block:not([hidden])');
+    if(active&&!section.hidden)section.querySelector('.cat-body').style.display='';
+  }
+  document.getElementById('result-count').textContent=totalVisible+' matches';
 }
 function confirmReset() {
   if (confirm('Reset ALL progress? This cannot be undone.')) {
@@ -954,7 +981,7 @@ function buildContent() {
       const patNum=pat.name.match(/^Pattern (\d+)/)?.[1]||(pi+1);
       const probsHTML = pat.problems.map((prob,qi)=>`
         <article class="prob-row" id="row-${ci}-${pi}-${qi}"
-          data-title="${prob.title.toLowerCase()}" data-num="${prob.num}"
+          data-pattern="${ci}-${pi}" data-diff="${prob.diff}" data-title="${prob.title.toLowerCase()}" data-num="${prob.num}"
           role="listitem" aria-label="${prob.title}">
           <div class="prob-check" id="chk-${ci}-${pi}-${qi}"
             onclick="toggleSolve(${ci},${pi},${qi})"
@@ -964,7 +991,7 @@ function buildContent() {
           </div>
           <span class="prob-num">#${prob.num}</span>
           <span class="prob-title-text">${prob.title}</span>
-          <button class="note-btn" onclick="toggleNote(${ci},${pi},${qi})" title="Add notes/solution" aria-label="Toggle notes for ${prob.title}">📝</button>
+          <a class="lc-btn" href="https://leetcode.com/problems/${prob.slug}/solutions/" target="_blank" rel="noopener noreferrer" aria-label="Solutions for ${prob.title}">Solutions</a><button class="note-btn" onclick="toggleNote(${ci},${pi},${qi})" title="Add notes/solution" aria-label="Toggle notes for ${prob.title}">📝</button>
           <a class="lc-btn" href="https://leetcode.com/problems/${prob.slug}/" target="_blank" rel="noopener noreferrer" aria-label="Open ${prob.title} on LeetCode" onclick="event.stopPropagation()">
             <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M5.5 1h3.5v3.5M9 1L4 6M2 3H1v6h6V8"/></svg>LC
           </a>
@@ -988,7 +1015,7 @@ function buildContent() {
     }).join('');
 
     // Insert in-feed ad every 4 categories
-    const adSlot = (ci > 0 && ci % 4 === 0) ? `<div class="ad-unit ad-in-feed" style="margin-bottom:0">In-Feed Ad</div>` : '';
+    const adSlot = '';
 
     return `${adSlot}<section class="category-section" id="cat-${ci}" aria-label="${cat.category}">
       <h2 class="cat-header" onclick="toggleCategory(${ci})" role="button" aria-expanded="true" aria-controls="cat-body-${ci}">
@@ -1028,6 +1055,13 @@ if (localStorage.getItem('lc_seen_onboard') === '1') {
 
 // Search
 document.getElementById('search').addEventListener('input', applyFilters);
+document.getElementById('search').value=new URLSearchParams(location.search).get('search')||'';
+applyFilters();
+document.querySelectorAll('.pattern-header,.cat-header').forEach(h=>{
+  h.tabIndex=0;
+  h.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();h.click()}});
+  h.addEventListener('click',()=>{const panel=document.getElementById(h.getAttribute('aria-controls'));h.setAttribute('aria-expanded',String(h.matches('.pattern-header')?panel.classList.contains('open'):panel.style.display!=='none'))});
+});
 document.getElementById('btn-all').classList.add('active');
 
 // Keyboard accessibility for prob rows
@@ -1074,5 +1108,5 @@ window.refreshAllUI = function() {
 // Also call on load (LCT may load after this script)
 setTimeout(updatePatternStrips, 100);
 </script>
-</body>
+<footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body>
 </html>

@@ -2,34 +2,67 @@ import java.util.*;
 
 public class Main {
 
-  static class Design {
+  interface Clock {
+    long now();
+  }
 
-    record Hold(String token, long until) {}
+  record Hold(UUID token, long until) {}
 
-    final Map<String, Hold> holds = new HashMap<>();
-    final Set<String> sold = new HashSet<>();
+  static final class Show {
 
-    synchronized boolean hold(String seat, String token, long now, long until) {
-      Hold h = holds.get(seat);
-      if (
-        until <= now || sold.contains(seat) || (h != null && h.until() > now)
-      ) return false;
-      holds.put(seat, new Hold(token, until));
-      return true;
+    private final Set<String> seats,
+      sold = new HashSet<>();
+    private final Map<String, Hold> holds = new HashMap<>();
+    private final Clock time;
+
+    Show(Set<String> seats, Clock time) {
+      this.seats = Set.copyOf(seats);
+      this.time = Objects.requireNonNull(time);
     }
 
-    synchronized boolean confirm(String seat, String token, long now) {
+    synchronized Hold acquire(String seat, long ttl) {
+      if (!seats.contains(seat) || ttl <= 0) throw new IllegalArgumentException();
+      long now = time.now();
+      var old = holds.get(seat);
+      if (
+        sold.contains(seat) || (old != null && old.until > now)
+      ) throw new IllegalStateException("unavailable");
+      Hold h = new Hold(UUID.randomUUID(), Math.addExact(now, ttl));
+      holds.put(seat, h);
+      return h;
+    }
+
+    synchronized boolean confirm(String seat, UUID token) {
       Hold h = holds.get(seat);
-      if (h == null || !h.token().equals(token) || h.until() <= now) return false;
+      if (
+        h == null || !h.token.equals(token) || h.until <= time.now()
+      ) return false;
       holds.remove(seat);
       return sold.add(seat);
     }
   }
 
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
   public static void main(String[] args) {
-    Design d = new Design();
-    assert d.hold("A", "T", 0, 10);
-    assert d.confirm("A", "T", 5);
-    assert !d.hold("A", "U", 6, 12);
+    long[] clock = { 0 };
+    var show = new Show(Set.of("A7"), () -> clock[0]);
+    var first = show.acquire("A7", 5);
+    reject(() -> show.acquire("A7", 5));
+    clock[0] = 5;
+    check(!show.confirm("A7", first.token));
+    var second = show.acquire("A7", 5);
+    check(!show.confirm("A7", first.token));
+    System.out.println("Booked = " + show.confirm("A7", second.token));
+    reject(() -> show.acquire("A7", 5));
   }
 }

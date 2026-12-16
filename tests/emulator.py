@@ -16,7 +16,7 @@ with sync_playwright() as pw:
   p.set_default_timeout(10000)
   p.on('pageerror',lambda e:print('error',e,flush=True))
   p.on('console',lambda m:print(m.text[:250],flush=True) if m.type=='error' and 'Failed to load' not in m.text else None)
-  p.add_init_script('window.owner='+json.dumps(uid))
+  p.add_init_script('window.owner=sessionStorage.getItem("test-user")??'+json.dumps(uid))
   def route(r):
    path=r.request.url
    if not path.startswith(cdn):return r.abort()
@@ -24,7 +24,10 @@ with sync_playwright() as pw:
    if file=='firebase-auth.js':
     js="""export class GoogleAuthProvider{setCustomParameters(){}}
     const auth={currentUser:window.owner?{uid:owner}:null,authStateReady:async()=>{}};
-    export const getAuth=()=>auth,onAuthStateChanged=(a,f)=>f(a.currentUser);"""
+    const observers=[];
+    export const getAuth=()=>auth,onAuthStateChanged=(a,f)=>{observers.push(f);f(a.currentUser)};
+    const change=async uid=>{sessionStorage.setItem("test-user",uid);auth.currentUser=uid?{uid}:null;for(const f of observers)f(auth.currentUser)};
+    export const signInWithPopup=()=>change("alice"),signOut=()=>change("");"""
    elif file=='firebase-firestore.js':
     js="""import * as sdk from './actual.js';
     export * from './actual.js';
@@ -45,23 +48,23 @@ with sync_playwright() as pw:
   assert p.evaluate('!!window.db')
   return p
  a=connect('alice')
- a.locator('[data-study]').first.check()
+ a.click('#study-current')
  a.wait_for_function("document.querySelector('#lp-account [role=status]').textContent.includes('Cloud changes saved')")
  c=connect('alice')
- assert c.locator('[data-study]').first.is_checked()
+ assert c.locator('[data-study-id]').first.get_attribute('data-studied')=='true'
  print('PASS second device',flush=True)
  a.evaluate('fs.disableNetwork(db)')
- a.locator('[data-study]').nth(1).check()
+ a.fill('#book-search','overloading versus overriding');a.click('#study-current')
  a.wait_for_timeout(950)
  assert a.evaluate("Object.keys(JSON.parse(localStorage['lc-interview-pending:alice'])).length>0")
  a.evaluate('fs.enableNetwork(db)')
  a.wait_for_function("Object.keys(JSON.parse(localStorage['lc-interview-pending:alice'])).length===0")
  c.reload()
  c.wait_for_function("window.studyLoaded")
- assert c.locator('[data-study]').nth(1).is_checked()
+ assert c.locator('[data-study-id]').nth(1).get_attribute('data-studied')=='true'
  print('PASS offline interview queue replay',flush=True)
  z=connect('bob')
- assert not z.locator('[data-study]').first.is_checked()
+ assert not z.locator('[data-study-id]').first.get_attribute('data-studied')=='true'
  for p in [z,connect(None)]:
   assert p.evaluate("""async()=>{for(const path of ['users/alice','interviewSync/alice/items/x']){
    const ref=fs.doc(db,path);
@@ -70,6 +73,19 @@ with sync_playwright() as pw:
    }
   }return true}""")
  print('PASS cross-user and anonymous denies',flush=True)
+ guest=connect(None)
+ guest.fill('#book-search','overloading versus overriding')
+ guest.click('#study-current')
+ guest.click('.lp-profile summary')
+ with guest.expect_navigation():guest.get_by_text('Sign in with Google',exact=True).click()
+ guest.wait_for_function("window.studyLoaded&&owner==='alice'")
+ assert guest.locator('[data-study-id]').first.get_attribute('data-studied')=='true'
+ guest.click('.lp-profile summary')
+ with guest.expect_navigation():guest.get_by_text('Sign out',exact=True).click()
+ guest.wait_for_function("window.studyLoaded&&!owner")
+ assert guest.locator('[data-study-id]').first.get_attribute('data-studied')=='false'
+ assert guest.locator('[data-study-id]').nth(1).get_attribute('data-studied')=='true'
+ print('PASS simulated account transitions and guest separation',flush=True)
  a.goto(url+'/')
  a.wait_for_function("window.db && document.querySelector('#sync-badge').textContent.includes('Synced')")
  a.evaluate("toggleSolve(0,0,0)")

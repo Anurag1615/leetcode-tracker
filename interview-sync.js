@@ -86,18 +86,23 @@ async function flush() {
   const owner = uid;
   try {
     const p = pending();
-    for (const [k, entry] of Object.entries(p)) {
+    const entries = Object.entries(p);
+    for (let start = 0; start < entries.length; start += 12) {
       if (blocked || auth.currentUser?.uid !== owner) break;
-      await api.setDoc(
-        api.doc(db, "interviewSync", owner, "items", encodeURIComponent(k)),
-        { key: k, value: entry.value, updatedAt: api.serverTimestamp() },
-      );
+      const group = entries.slice(start, start + 12);
+      const batch = api.writeBatch(db);
+      for (const [k, entry] of group) {
+        batch.set(
+          api.doc(db, "interviewSync", owner, "items", encodeURIComponent(k)),
+          { key: k, value: entry.value, updatedAt: api.serverTimestamp() },
+        );
+      }
+      await batch.commit();
       if (blocked || auth.currentUser?.uid !== owner) break;
       const latest = pending();
-      if (latest[k]?.token === entry.token) {
-        delete latest[k];
-        localStorage.setItem(pendingKey(), JSON.stringify(latest));
-      }
+      for (const [k, entry] of group)
+        if (latest[k]?.token === entry.token) delete latest[k];
+      localStorage.setItem(pendingKey(), JSON.stringify(latest));
     }
     if (!blocked && Object.keys(p).length)
       status.textContent = Object.keys(pending()).length
@@ -143,8 +148,8 @@ async function start() {
     db = api.getFirestore(app);
     await timeout(auth.authStateReady(), 6000);
     uid = auth.currentUser?.uid || null;
-    login.disabled = !!uid;
-    logout.disabled = !uid;
+    login.hidden = login.disabled = !!uid;
+    logout.hidden = logout.disabled = !uid;
     login.onclick = () =>
       a
         .signInWithPopup(auth, new a.GoogleAuthProvider())
@@ -161,16 +166,32 @@ async function start() {
     if (uid) {
       status.textContent = "Loading account progress…";
       try {
-        const remote = await timeout(
-          api.getDocsFromServer(
-            api.collection(db, "interviewSync", uid, "items"),
-          ),
-          6000,
-        );
+        const cacheKey = "lc-interview-refresh:" + uid;
+        const marker = JSON.parse(localStorage.getItem(cacheKey) || "{}");
+        const ref = api.collection(db, "interviewSync", uid, "items");
+        const source = marker.at
+          ? api.query(
+              ref,
+              api.where("updatedAt", ">=", new api.Timestamp(...marker.at)),
+            )
+          : ref;
+        const age = Date.now() - marker.checked;
+        const skip =
+          age >= 0 &&
+          age < 30000 &&
+          performance.getEntriesByType("navigation")[0]?.type !== "reload";
+        const remote = skip
+          ? { docs: [] }
+          : await timeout(api.getDocsFromServer(source), 6000);
+        let at = marker.at;
         if (blocked) return;
         const p = pending();
         for (const item of remote.docs) {
-          const { key, value } = item.data();
+          const { key, value, updatedAt } = item.data();
+          if (updatedAt instanceof api.Timestamp) {
+            const t = [updatedAt.seconds, updatedAt.nanoseconds];
+            if (!at || t[0] > at[0] || (t[0] === at[0] && t[1] > at[1])) at = t;
+          }
           if (
             !allowed(key) ||
             Object.hasOwn(p, key) ||
@@ -181,6 +202,11 @@ async function start() {
           else if (typeof value === "string")
             localStorage.setItem(prefix() + key, value);
         }
+        if (!skip)
+          localStorage.setItem(
+            cacheKey,
+            JSON.stringify({ at, checked: Date.now() }),
+          );
         status.textContent = "Signed in · automatic cloud saving enabled";
       } catch (e) {
         status.textContent =

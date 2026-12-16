@@ -1,31 +1,141 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Library Management | LeetCodePattern</title><meta content="Borrow and return physical copies" name="description"/><link href="https://leetcodepattern.com/low-level-design/library-management/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Library Management | LeetCodePattern" property="og:title"/><meta content="Borrow and return physical copies" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/library-management/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Library Management — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Borrow and return physical copies. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Copy ownership mapping.</p><ol class="trace"><li>Copy ID</li><li>Availability check</li><li>Loan record</li><li>Return</li></ol><h3>Walkthrough and trade-offs</h3><p>Two copies of one ISBN may be on loan to different members. Key the active loan by copy, so a second borrow of that copy fails even if another is free. Map lookup is expected O(1). Preserve a separate event history for audit after a return.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Library Management | LeetCodePattern</title><meta content="Borrow and return physical copies" name="description"/><link href="https://leetcodepattern.com/low-level-design/library-management/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Library Management | LeetCodePattern" property="og:title"/><meta content="Borrow and return physical copies" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/library-management/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Library Management | LeetCodePattern" name="twitter:title"/><meta content="Borrow and return physical copies" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Library Management | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/library-management/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Who can close a loan</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · The winning borrower owns the return</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/library-management" id="main-content" tabindex="-1"><h1>Library Management — Java LLD</h1><article class="chapter"><p class="lead">Borrow and return physical copies.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Is the book title the unit being borrowed?</h3><p>A barcode identifies one physical copy. The member policy determines the term at checkout. Store a due day on the loan so changing a membership tier cannot retroactively alter an existing promise.</p><p><b>Primary actor</b> · Librarian. The entry point for this walkthrough is Library.borrow(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Copy C1 available. User U borrows on day 1. Due on day 15.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">Library</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">copies, loans</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">borrow()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">LoanPolicy</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">days()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Copy</td><td>value</td><td>librarymanagement.domain</td></tr><tr><td>Loan</td><td>value</td><td>librarymanagement.domain</td></tr><tr><td>LoanPolicy</td><td>contract</td><td>librarymanagement.port</td></tr><tr><td>Library</td><td>behavior</td><td>librarymanagement.application</td></tr></tbody></table></div><h3>Why strategy?</h3><p>Two copies of one ISBN may be on loan to different members. Key the active loan by copy, so a second borrow of that copy fails even if another is free. Map lookup is expected O(1). Preserve a separate event history for audit after a return.</p><p>Keep the public contract small. A caller needs Library.borrow() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Interaction in the running example" role="region" tabindex="0"><svg aria-label="Interaction in the running example" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Interaction in the running example</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Caller</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">Library</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">LoanPolicy</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">borrow()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">days()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or completion</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">operation result</text></svg></div><figcaption>Interaction in the running example</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Copy ID</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Availability check</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Loan record</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Return</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  record Copy(String barcode, String isbn) {
+    Copy {
+      valid(barcode);
+      valid(isbn);
+    }
+  }
 
-    final Set&lt;String&gt; copies = new HashSet&lt;&gt;();
-    final Map&lt;String, String&gt; loans = new HashMap&lt;&gt;();
+  record Loan(Copy copy, String member, long dueDay) {}
 
-    synchronized void borrow(String copy, String user) {
+  interface LoanPolicy {
+    int days(String member);
+  }
+
+  static final class Library {
+
+    private final Map&lt;String, Copy&gt; copies = new HashMap&lt;&gt;();
+    private final Map&lt;String, Loan&gt; loans = new HashMap&lt;&gt;();
+    private final LoanPolicy policy;
+
+    Library(LoanPolicy policy) {
+      this.policy = Objects.requireNonNull(policy);
+    }
+
+    synchronized void add(Copy copy) {
       if (
-        !copies.contains(copy) || loans.putIfAbsent(copy, user) != null
-      ) throw new IllegalStateException();
+        copies.putIfAbsent(copy.barcode, copy) != null
+      ) throw new IllegalStateException("duplicate copy");
     }
 
-    synchronized void giveBack(String copy, String user) {
-      if (!loans.remove(copy, user)) throw new IllegalStateException();
+    synchronized Loan borrow(String code, String user, long today) {
+      valid(user);
+      Copy copy = copies.get(code);
+      int days = policy.days(user);
+      if (
+        copy == null || days &lt;= 0 || today &lt; 0
+      ) throw new IllegalArgumentException("invalid loan");
+      Loan loan = new Loan(copy, user, Math.addExact(today, days));
+      if (loans.putIfAbsent(code, loan) != null) throw new IllegalStateException(
+        "already borrowed"
+      );
+      return loan;
     }
+
+    synchronized long giveBack(String code, String user, long today) {
+      Loan loan = loans.get(code);
+      if (
+        loan == null || !loan.member.equals(user) || today &lt; 0
+      ) throw new IllegalStateException("invalid return");
+      loans.remove(code);
+      return Math.max(0, today - loan.dueDay);
+    }
+  }
+
+  static void valid(String value) {
+    if (value == null || value.isBlank()) throw new IllegalArgumentException(
+      "empty identifier or text"
+    );
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
   }
 
   public static void main(String[] args) {
-    Design d = new Design();
-    d.copies.add("B");
-    d.borrow("B", "U");
-    d.giveBack("B", "U");
-    assert d.loans.isEmpty();
+    var library = new Library(member -&gt; 14);
+    library.add(new Copy("C1", "978"));
+    library.add(new Copy("C2", "978"));
+    check(library.borrow("C1", "U", 1).dueDay() == 15);
+    reject(() -&gt; library.borrow("C1", "V", 1));
+    library.borrow("C2", "V", 1);
+    reject(() -&gt; library.giveBack("C1", "V", 16));
+    System.out.println("Late days = " + library.giveBack("C1", "U", 17));
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/library-management" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Who can close a loan</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Copy C1 available</td><td>User U borrows on day 1</td><td>Due on day 15</td></tr><tr><td>Due on day 15</td><td>Return by U on day 17</td><td>Two late days</td></tr></tbody></table></div><p>Another borrower cannot claim C1 while its loan exists, but C2 remains available. Returning C1 under the wrong identity must leave the original loan intact. The later successful return proves that the rejected command did not silently erase it. The policy computes the term at checkout. Late days depend only on the stored due date and actual return date.</p><h3>What changes at the next scale?</h3><p>An active-loan map is excellent for deciding availability and insufficient for answering who had the copy last month. Keep historical events separately from the live index. If the library limits the number of loans per member, atomically enforce both the member count and copy availability. Two clerks lending different copies to the same member can otherwise exceed the limit.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">Late days = 2
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · The winning borrower owns the return</h2><p>Two customers simultaneously request a single barcode. The winner is captured only after the borrow succeeds. Returning the copy on the due day owes zero late days. A new member can then borrow it and gets a new deadline. A failure to clear the active loan shows up on the second checkout, while a corrupted due-day policy appears on the first return.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void race(
+    java.util.function.Predicate&lt;String&gt; request
+  ) throws Exception {
+    var start = new CountDownLatch(1);
+    var pool = Executors.newFixedThreadPool(2);
+    try {
+      List&lt;Future&lt;Boolean&gt;&gt; attempts = new ArrayList&lt;&gt;();
+      for (String id : List.of("A", "B"))
+        attempts.add(
+          pool.submit(() -&gt; {
+            start.await();
+            try {
+              return request.test(id);
+            } catch (IllegalStateException conflict) {
+              return false;
+            }
+          })
+        );
+      start.countDown();
+      boolean first = attempts.get(0).get(3, TimeUnit.SECONDS);
+      boolean second = attempts.get(1).get(3, TimeUnit.SECONDS);
+      check(first != second);
+    } finally {
+      pool.shutdownNow();
+    }
+  }
+
+  public static void main(String[] args) throws Exception {
+    var lib = new Main.Library(user -&gt; 7);
+    lib.add(new Main.Copy("one", "isbn"));
+    var owner = new java.util.concurrent.atomic.AtomicReference&lt;String&gt;();
+    race(id -&gt; {
+      lib.borrow("one", id, 2);
+      owner.set(id);
+      return true;
+    });
+    check(lib.giveBack("one", owner.get(), 9) == 0);
+    check(lib.borrow("one", "next", 10).dueDay() == 17);
+    System.out.println("PASS library-management");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS library-management</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Returning a different copy of the same title.</strong> Borrow two barcodes under one ISBN and try returning the second with the first member’s identity.</p><h3>How would the design change in production?</h3><p>To add renewals, check reservations on the ISBN before extending a copy. Serialize that decision with new reservations. Otherwise a borrower can repeatedly jump the queue while another member waits.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

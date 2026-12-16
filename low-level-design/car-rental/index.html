@@ -1,29 +1,126 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Car Rental | LeetCodePattern</title><meta content="Reserve cars for non-overlapping time intervals" name="description"/><link href="https://leetcodepattern.com/low-level-design/car-rental/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Car Rental | LeetCodePattern" property="og:title"/><meta content="Reserve cars for non-overlapping time intervals" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/car-rental/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/">Java</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/">Java</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>Account</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Scope</a><a href="#section-2">Object model</a><a href="#section-3">Java 17 implementation</a><a href="#section-4">Testing and extension</a></aside><main id="main-content" tabindex="-1"><h1>Car Rental — Java LLD</h1><article><h2 id="section-1">Scope</h2><p>Reserve cars for non-overlapping time intervals. This is a focused core implementation, not a complete production application.</p><h2 id="section-2">Object model</h2><p>Bookings per car.</p><ol class="trace"><li>Car ID</li><li>Existing slots</li><li>Overlap test</li><li>Append</li></ol><h3>Walkthrough and trade-offs</h3><p>Intervals are half open. A booking ending at 12 permits a pickup at 12, while [11,13) conflicts with [10,12). Scanning k bookings costs O(k). Keep each car in its own ordered map for logarithmic checks and separate locks for unrelated cars.</p><h2 id="section-3">Java 17 implementation</h2><button data-copy="">Copy code</button> <a download="" href="Main.java">Download Java source</a><pre><code>import java.util.*;
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Car Rental | LeetCodePattern</title><meta content="Reserve cars for non-overlapping time intervals" name="description"/><link href="https://leetcodepattern.com/low-level-design/car-rental/" rel="canonical"/><link href="/interview.css" rel="stylesheet"/><meta content="Car Rental | LeetCodePattern" property="og:title"/><meta content="Reserve cars for non-overlapping time intervals" property="og:description"/><meta content="https://leetcodepattern.com/low-level-design/car-rental/" property="og:url"/><meta content="website" property="og:type"/><link href="/v2-layout.css" rel="stylesheet"/><script defer="" src="/v2-layout.js"></script><link href="/reading.css" rel="stylesheet"/><script defer="" src="/highlight.js"></script><meta content="https://leetcodepattern.com/apple-touch-icon.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Car Rental | LeetCodePattern" name="twitter:title"/><meta content="Reserve cars for non-overlapping time intervals" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leetcodepattern.com/"}, {"@type": "ListItem", "position": 2, "name": "Low Level Design", "item": "https://leetcodepattern.com/low-level-design/"}, {"@type": "ListItem", "position": 3, "name": "Car Rental | LeetCodePattern", "item": "https://leetcodepattern.com/low-level-design/car-rental/"}]}</script></head><body class="lp-reading"><a class="skip-link" href="#main-content">Skip to content</a><header class="lp-header"><div class="lp-bar"><a class="lp-brand" href="/"><span class="lp-mark">&lt;/&gt;</span> LeetCode<span>Pattern</span></a><button aria-controls="lp-nav" aria-expanded="false" class="lp-toggle">Menu</button><nav aria-label="Main navigation" id="lp-nav"><a href="/">Home</a><details class="lp-menu"><summary>DSA</summary><div class="lp-pop"><a href="/#tracker">All problems</a><a href="/two-pointers.html">Two pointers</a><a href="/sliding-window.html">Sliding window</a><a href="/backtracking.html">Backtracking</a><a href="/dp-index.html">Dynamic programming guide</a><a href="/dp-tracker.html">DP problem tracker</a></div></details><details class="lp-menu"><summary>Learn</summary><div class="lp-pop"><a href="/interview-guides.html">Study library</a><a href="/java/notes/">Java Learning</a><a href="/backend/">Backend</a><a href="/fundamentals/">CS fundamentals</a></div></details><details class="lp-menu"><summary>System design</summary><div class="lp-pop"><a href="/system-design/">High-level design</a><a href="/low-level-design/">Low-level design</a><a href="/java/design-patterns/">Design patterns</a></div></details><details class="lp-menu"><summary>Interview questions</summary><div class="lp-pop"><a href="/java/interview/">Java Interview Questions</a><a href="/backend/">Spring &amp; backend</a><a href="/fundamentals/">CS fundamentals</a><a href="/behavioral/">Behavioral</a><a href="/companies/">Company guides</a></div></details><a href="/interview.html">Roadmap</a></nav><details class="lp-menu lp-profile"><summary>My Profile</summary><div class="lp-pop"><a href="/profile.html">My profile</a><a href="/dashboard.html">Progress dashboard</a><button id="lp-theme" type="button">Theme: system</button><div id="lp-account"></div></div></details></div></header><aside aria-label="On this page" class="lp-toc"><strong>On this page</strong><a href="#section-1">Requirements and boundaries</a><a href="#section-2">Object model</a><a href="#section-3">Interaction walkthrough</a><a href="#section-4">Java 17 implementation</a><a href="#test-trace">Booking collisions and tariff ownership</a><a href="#section-5">Run the tests</a><a href="#scenario">Test lab · An overlapping request races another agent</a><a href="#section-6">Interview follow-ups</a></aside><main data-study-id="low-level-design/car-rental" id="main-content" tabindex="-1"><h1>Car Rental — Java LLD</h1><article class="chapter"><p class="lead">Reserve cars for non-overlapping time intervals.</p><h2 id="section-1">Requirements and boundaries</h2><h3>Do prices change after confirmation?</h3><p>Freeze the quoted amount in the booking. A two-day hire at 2,500 cents per day remains 5,000 cents if the tariff doubles before pickup. Treat the end day as the first day the car is free.</p><p><b>Primary actor</b> · Rental agent. The entry point for this walkthrough is RentalDesk.book(). Model one running process and separate the domain decision from persistence and transport. The critical reliability test is observable from outside the object.</p><blockquote>Car C open. Book days 1 to 3. Two days billed at 2500.</blockquote><h2 id="section-2">Object model</h2><figure class="sketch"><div aria-label="Selected types and their responsibilities" role="region" tabindex="0"><svg aria-label="Selected types and their responsibilities" role="img" viewBox="0 0 650 166" xmlns="http://www.w3.org/2000/svg"><title>Selected types and their responsibilities</title><rect class="tone0" height="140" rx="9" stroke-width="1.6" width="244" x="3" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="125" y="42">RentalDesk</text><path d="M3 55h244 M3 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="82">rentals, rate</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="125" y="130">book()</text><rect class="tone1" height="140" rx="9" stroke-width="1.6" width="244" x="403" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="525" y="42">Rate</text><path d="M403 55h244 M403 98h244" opacity=".5" stroke="currentColor"></path><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="82">interface</text><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="525" y="130">quote()</text><path d="M248 82 L401 82" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(401 82)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="324.5" y="73.0">uses</text></svg></div><figcaption>Selected types and their responsibilities</figcaption></figure><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Java type</th><th scope="col">Role</th><th scope="col">Proposed package</th></tr></thead><tbody><tr><td>Booking</td><td>value</td><td>carrental.domain</td></tr><tr><td>Rate</td><td>contract</td><td>carrental.port</td></tr><tr><td>RentalDesk</td><td>behavior</td><td>carrental.application</td></tr></tbody></table></div><h3>Why strategy?</h3><p>Intervals are half open. A booking ending at 12 permits a pickup at 12, while [11,13) conflicts with [10,12). Scanning k bookings across the desk costs O(k). Keep each car in its own ordered map for logarithmic checks and separate locks for unrelated cars.</p><p>Keep the public contract small. A caller needs RentalDesk.book() without direct access to mutable state. The package layout above separates the domain from the application and keeps external dependencies behind narrow contracts.</p><h2 id="section-3">Interaction walkthrough</h2><figure class="sketch"><div aria-label="Selected interaction in the successful path" role="region" tabindex="0"><svg aria-label="Selected interaction in the successful path" role="img" viewBox="0 0 740 297" xmlns="http://www.w3.org/2000/svg"><title>Selected interaction in the successful path</title><rect class="tone0" height="62" rx="9" stroke-width="1.6" width="188" x="6" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="43.0">Rental agent</text><path d="M100 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone1" height="62" rx="9" stroke-width="1.6" width="188" x="276" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="370" y="43.0">RentalDesk</text><path d="M370 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><rect class="tone2" height="62" rx="9" stroke-width="1.6" width="188" x="546" y="7"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="640" y="43.0">Rate</text><path d="M640 69 V289" opacity=".45" stroke="currentColor" stroke-dasharray="5 5"></path><path d="M100 110 L370 110" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 110)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="101.0">book()</text><path d="M370 163 L640 163" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(640 163)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="154.0">quote()</text><path d="M640 216 L370 216" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(370 216)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="505.0" y="207.0">value or outcome</text><path d="M370 269 L100 269" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.5"></path><polyline fill="none" points="8,-5 0,0 8,5" stroke="currentColor" stroke-width="1.6" transform="translate(100 269)"></polyline><text fill="currentColor" font-size="15" font-weight="450" text-anchor="middle" x="235.0" y="260.0">result</text></svg></div><figcaption>Selected interaction in the successful path</figcaption></figure><figure class="sketch"><div aria-label="Trace a concrete case" role="region" tabindex="0"><svg aria-label="Trace a concrete case" role="img" viewBox="0 0 710 226" xmlns="http://www.w3.org/2000/svg"><title>Trace a concrete case</title><rect class="tone0" height="78" rx="9" stroke-width="1.6" width="188" x="6" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="100" y="57.0">Car ID</text><rect class="tone1" height="78" rx="9" stroke-width="1.6" width="188" x="261" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="355" y="57.0">Existing slots</text><rect class="tone2" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="13"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="57.0">Overlap test</text><rect class="tone3" height="78" rx="9" stroke-width="1.6" width="188" x="516" y="133"></rect><text fill="currentColor" font-size="15" font-weight="650" text-anchor="middle" x="610" y="177.0">Append</text><path d="M195 52 L259 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(259 52)"></polyline><path d="M450 52 L514 52" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-8,-5 0,0 -8,5" stroke="currentColor" stroke-width="1.6" transform="translate(514 52)"></polyline><path d="M610 92 L610 131" fill="none" stroke="currentColor" stroke-dasharray="none" stroke-width="1.5"></path><polyline fill="none" points="-5,-8 0,0 5,-8" stroke="currentColor" stroke-width="1.6" transform="translate(610 131)"></polyline></svg></div><figcaption>Trace a concrete case</figcaption></figure><h2 id="section-4">Java 17 implementation</h2><p>Save <a href="Main.java">Main.java</a> in an empty directory. The nested types keep the exercise portable. Trace the checks in main before running it. Which line makes the decision visible to the next caller?</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java">import java.util.*;
 
 public class Main {
 
-  static class Design {
+  record Booking(String id, String car, long start, long end, long price) {}
 
-    record Slot(long start, long end) {}
+  interface Rate {
+    long quote(long days);
+  }
 
-    final Map&lt;String, List&lt;Slot&gt;&gt; bookings = new HashMap&lt;&gt;();
+  static final class RentalDesk {
 
-    synchronized boolean book(String car, long s, long e) {
-      if (s &gt;= e) throw new IllegalArgumentException();
-      List&lt;Slot&gt; l = bookings.computeIfAbsent(car, k -&gt; new ArrayList&lt;&gt;());
-      if (l.stream().anyMatch(x -&gt; s &lt; x.end() &amp;&amp; x.start() &lt; e)) return false;
-      l.add(new Slot(s, e));
-      return true;
+    private final Map&lt;String, Booking&gt; rentals = new HashMap&lt;&gt;();
+    private final Rate rate;
+
+    RentalDesk(Rate rate) {
+      this.rate = Objects.requireNonNull(rate);
+    }
+
+    synchronized Booking book(String id, String car, long start, long end) {
+      valid(id);
+      valid(car);
+      if (start &lt; 0 || start &gt;= end) throw new IllegalArgumentException();
+      Booking prior = rentals.get(id);
+      if (prior != null) {
+        if (
+          prior.car().equals(car) &amp;&amp; prior.start() == start &amp;&amp; prior.end() == end
+        ) return prior;
+        throw new IllegalStateException("duplicate reference");
+      }
+      for (Booking b : rentals.values())
+        if (
+          car.equals(b.car()) &amp;&amp; start &lt; b.end() &amp;&amp; b.start() &lt; end
+        ) throw new IllegalStateException("overlap");
+      long price = rate.quote(end - start);
+      if (price &lt; 0) throw new IllegalArgumentException();
+      Booking b = new Booking(id, car, start, end, price);
+      rentals.put(id, b);
+      return b;
+    }
+
+    synchronized boolean cancel(String id) {
+      return rentals.remove(id) != null;
     }
   }
 
+  static void valid(String value) {
+    if (value == null || value.isBlank()) throw new IllegalArgumentException(
+      "empty identifier or text"
+    );
+  }
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void reject(Runnable action) {
+    try {
+      action.run();
+      throw new AssertionError("expected rejection");
+    } catch (IllegalArgumentException | IllegalStateException expected) {}
+  }
+
   public static void main(String[] args) {
-    Design d = new Design();
-    assert d.book("C", 1, 3);
-    assert !d.book("C", 2, 4);
-    assert d.book("C", 3, 4);
+    var desk = new RentalDesk(days -&gt; Math.multiplyExact(days, 2500L));
+    Booking trip = desk.book("a", "C", 1, 3);
+    check(trip.price() == 5000);
+    reject(() -&gt; desk.book("b", "C", 2, 4));
+    desk.book("b", "C", 3, 4);
+    check(desk.cancel("a") &amp;&amp; !desk.cancel("a"));
+    desk.book("c", "C", 1, 3);
+    System.out.println(trip);
   }
 }
-</code></pre><h2 id="section-4">Testing and extension</h2><p>Save the source as Main.java and run <code>javac Main.java &amp;&amp; java -ea Main</code> with JDK 17. Success exits silently. The -ea switch enables the checks in main.</p></article><label><input data-study="low-level-design/car-rental" type="checkbox"/> Mark studied</label></main><footer>Independent interview practice · <a href="/interview.html">Roadmap</a></footer><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script></body></html>
+</code></pre></div><h2 id="test-trace">Booking collisions and tariff ownership</h2><div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">Operation</th><th scope="col">Expected observation</th></tr></thead><tbody><tr><td>Car C open</td><td>Book days 1 to 3</td><td>Two days billed at 2500</td></tr><tr><td>Two days billed at 2500</td><td>Try days 2 to 4</td><td>Conflict, no new booking</td></tr></tbody></table></div><p>Reservation a covers days one and two. The first attempt to create b fails because day two is occupied. Reusing b for days three to four is legal because no failed booking was stored. Cancelling a twice returns true then false. A fresh booking c can now reclaim the earlier days. This checks calendar availability and the reference index with the same sequence.</p><h3>What changes at the next scale?</h3><p>A cancelled reference is forgotten here. If old client retries can arrive after cancellation, keep a cancellation record so a replay cannot recreate a rental. For an ordered per-car calendar, update the reference index and the start-day tree together. A global reference conflict can occur between different cars, so per-car locking alone cannot guarantee unique request identifiers.</p><h2 id="section-5">Run the tests</h2><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java
+java -ea Main</code></pre></div><h3>Expected output</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">Booking[id=a, car=C, start=1, end=3, price=5000]
+</code></pre></div><p>Check the printed result alongside the assertions. A correct return value alone can hide an extra side effect.</p><h2 id="scenario">Test lab · An overlapping request races another agent</h2><p>Use two agents and different booking references for exactly the same car and range. The winning reference is irrelevant. Count successful bookings and require exactly one. Repeat with another vehicle to check that time is scoped by car. A per-car lock optimization must preserve both outcomes. The test uses futures so an exception in either worker reaches the test process instead of disappearing into an executor thread.</p><p>Save <a href="Scenario.java">Scenario.java</a> next to Main.java. The two files share the default package.</p><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="java" id="scenario-source">import java.util.*;
+import java.util.concurrent.*;
+
+public class Scenario {
+
+  static void check(boolean ok) {
+    if (!ok) throw new AssertionError();
+  }
+
+  static void race(
+    java.util.function.Predicate&lt;String&gt; request
+  ) throws Exception {
+    var start = new CountDownLatch(1);
+    var pool = Executors.newFixedThreadPool(2);
+    try {
+      List&lt;Future&lt;Boolean&gt;&gt; attempts = new ArrayList&lt;&gt;();
+      for (String id : List.of("A", "B"))
+        attempts.add(
+          pool.submit(() -&gt; {
+            start.await();
+            try {
+              return request.test(id);
+            } catch (IllegalStateException conflict) {
+              return false;
+            }
+          })
+        );
+      start.countDown();
+      boolean first = attempts.get(0).get(3, TimeUnit.SECONDS);
+      boolean second = attempts.get(1).get(3, TimeUnit.SECONDS);
+      check(first != second);
+    } finally {
+      pool.shutdownNow();
+    }
+  }
+
+  public static void main(String[] args) throws Exception {
+    var desk = new Main.RentalDesk(days -&gt; days * 500);
+    race(id -&gt; {
+      desk.book(id, "C", 4, 8);
+      return true;
+    });
+    check(desk.book("other", "D", 4, 8).price() == 2000);
+    System.out.println("PASS car-rental");
+  }
+}
+</code></pre></div><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text">javac --release 17 Main.java Scenario.java
+java -ea Scenario</code></pre></div><h3>Expected test result</h3><div class="snippet"><button data-copy="" type="button">Copy</button><pre><code data-lang="text" id="scenario-output">PASS car-rental</code></pre></div><h2 id="section-6">Interview follow-ups</h2><h3>What could a happy-path test miss?</h3><p><strong>Overnight returns shift by an hour.</strong> Use local rental dates for day pricing and instants for pickup appointments. Test a daylight-saving boundary.</p><h3>How would the design change in production?</h3><p>For maintenance blocks, reuse the collision test with a reason attached. A separate maintenance calendar creates a race between the mechanic and the booking agent. Put both operations behind the same car lock.</p></article></main><script data-scripts='["/design-study.js", "/study-activity.js"]' src="/interview-sync.js" type="module"></script><footer class="prep-footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><p>LeetCodePattern · Independent interview preparation</p></footer></body></html>

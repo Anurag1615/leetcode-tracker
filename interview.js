@@ -211,7 +211,7 @@ function study(day, p, label) {
     "Month " + (1 + Math.floor(index / 4)) + " · " + month + " / " + title,
   );
   heading.href = "/" + url + (url.includes(".html") ? "" : "/");
-  if (p.days !== 180) heading.textContent = title;
+  if (![168, 180].includes(p.days)) heading.textContent = title;
   label.append(" ", heading);
   const challenge =
     p.role === "SDE-3"
@@ -219,7 +219,68 @@ function study(day, p, label) {
       : p.role === "SDE-2"
         ? "Discuss a failure mode and how to detect it."
         : "Check the happy path and one invalid input.";
-  const minutes = Number(p.hours) * 60;
+  const minutes =
+    p.days === 168 ? (offset < 5 ? 75 : 150) : Number(p.hours) * 60;
+  if (p.days === 168) {
+    const dayNames = [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ];
+    const checkpoints = [
+      "Explain two pointer invariants and trace a page fault from memory.",
+      "Write a top-per-group query and defend an index using the plan.",
+      "Trace a failed checkout from HTTP to transaction rollback.",
+      "Recover a lagging partition and diagnose a cache outage.",
+      "Draw one distributed design and implement one object model under time pressure.",
+      "Run a full coding, design and behavioral loop for " + p.company + ".",
+    ];
+    const drill = [
+      "Read the linked lesson and state its key constraint without notes.",
+      "Work a small input by hand. Mark the first wrong assumption.",
+      "Reattempt a missed problem from last week and compare complexity.",
+      "Change one constraint and justify the revised design or algorithm.",
+      "Explain the weekly goal in five minutes. Record one unresolved question.",
+      "Run a 45-minute timed mock and review it against the linked lesson.",
+      "Revisit mistakes from 1, 7 and 28 days ago. Record the weakest topic.",
+    ][offset];
+    $("tasks").append(
+      el("h3", "Week " + (index + 1) + " · " + dayNames[offset]),
+      label,
+      el("p", "Weekly milestone · " + goal),
+      el("p", drill + " " + challenge),
+      el(
+        "small",
+        offset < 5
+          ? "45 min coding · 20 min study · 10 min recall"
+          : "75 min practice · 45 min deep study · 30 min review",
+      ),
+    );
+    if (offset >= 5) {
+      const link = el(
+        "a",
+        offset === 5
+          ? "Practice a mock interview"
+          : "Log your assessment and review weak topics",
+      );
+      link.href = offset === 5 ? "#mock" : "/dashboard.html#mock-log";
+      $("tasks").append(el("br", ""), link);
+    }
+    if (index % 4 === 3 && offset === 6)
+      $("tasks").append(
+        el(
+          "p",
+          "Monthly assessment · " +
+            checkpoints[Math.floor(index / 4)] +
+            " Score correctness, explanation and edge cases out of ten each. Repeat anything below seven.",
+        ),
+      );
+    return;
+  }
   $("tasks").append(
     label,
     el("p", goal),
@@ -264,7 +325,7 @@ function ordered(p) {
 }
 function daily(day) {
   const p = state.plan;
-  const count = Math.max(1, Math.min(4, Number(p.hours)));
+  const count = p.days === 168 ? 1 : Math.max(1, Math.min(4, Number(p.hours)));
   const total = Math.min(poolFor(p).length, p.days * count);
   const start = Math.floor(((day - 1) * total) / p.days),
     end = Math.floor((day * total) / p.days);
@@ -306,8 +367,10 @@ function render() {
     );
     $("day").value = day;
     const total =
-      Math.min(poolFor(p).length, p.days * Math.min(4, Number(p.hours))) +
-      p.days;
+      Math.min(
+        poolFor(p).length,
+        p.days * (p.days === 168 ? 1 : Math.min(4, Number(p.hours))),
+      ) + p.days;
     const done = Object.values(state.done).filter(Boolean).length;
     $("summary").textContent =
       `${p.company} · ${p.role} · ${p.days} days · ${done}/${total} tasks completed`;
@@ -433,3 +496,10 @@ render();
 const requested = new URLSearchParams(location.search).get("company");
 if (requested && priorities[requested])
   $("plan").elements.company.value = requested;
+
+const duration = $("plan").elements.days;
+function planFields() {
+  $("plan").elements.hours.closest("label").hidden = duration.value === "168";
+}
+duration.addEventListener("change", planFields);
+planFields();

@@ -1,0 +1,64 @@
+Receipt[id=tx, amount=50, balance=50]
+atm
+Booking[id=a, car=C, start=1, end=3, price=5000]
+car-rental
+Piece[kind=PAWN, side=WHITE]
+chess
+Reversed to floor 1
+elevator
+Change[version=4, before=OUT, after=DELIVERED]
+food-delivery
+beta
+in-memory-key-value-store
+Survivors 33 and 44
+lfu-cache
+Late days = 2
+library-management
+ERROR disk full
+logging-framework
+[C, A]
+lru-cache
+Rebooked = true
+meeting-scheduler
+Booked = true
+movie-ticket-booking
+[Shipped]
+notification-framework
+One winner
+parking-lot
+Trip[id=r4, rider=B, driver=D1]
+ride-sharing
+Turn[player=0, position=100, won=true]
+snake-and-ladder
+{A=0, B=0}
+splitwise
+[1, 2]
+task-scheduler
+X_WINS
+tic-tac-toe
+Change = 20
+vending-machine
+abstract-factory
+adapter
+bridge
+builder
+chain-of-responsibility
+command
+composite
+decorator
+facade
+factory-method
+flyweight
+interpreter
+iterator
+mediator
+memento
+observer
+prototype
+proxy
+singleton
+state
+strategy
+template-method
+visitor
+BoundedQueue

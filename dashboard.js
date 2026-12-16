@@ -60,7 +60,7 @@
         const x = JSON.parse(v);
         if (
           x?.plan &&
-          (![30, 60, 90, 180].includes(Number(x.plan.days)) ||
+          (![30, 60, 90, 168, 180].includes(Number(x.plan.days)) ||
             ![1, 2, 3, 4].includes(Number(x.plan.hours)))
         )
           throw Error("Invalid schedule");
@@ -192,37 +192,6 @@
       p.setAttribute("aria-label", d);
     }
   }
-  $("export").onclick = () => {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(snapshot(), null, 2)], {
-        type: "application/json",
-      }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "interview-progress.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-  $("import").onchange = async (e) => {
-    try {
-      const f = e.target.files[0];
-      if (!f) return;
-      if (f.size > 1000000) throw Error("Backup too large");
-      if (
-        confirm(
-          "Replace interview progress in this profile? Signed-in changes will also sync to the cloud.",
-        )
-      ) {
-        restore(JSON.parse(await f.text()));
-        $("backup-status").textContent = "Backup restored.";
-      }
-    } catch (err) {
-      $("backup-status").textContent = err.message;
-    } finally {
-      e.target.value = "";
-    }
-  };
   window.InterviewBackup = { snapshot, restore };
   render();
   window.addEventListener("storage", render);

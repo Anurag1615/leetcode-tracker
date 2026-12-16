@@ -1,12 +1,23 @@
 abstract-factory Windows button + Windows checkbox / Mac button + Mac checkbox
+adapter 123
+bridge URGENT lag
 builder Mira [Java] / Mira [Java, SQL]
 chain-of-responsibility User desk / Unassigned
 command After one undo = true / After two = false
+composite 10
 decorator Coffee + Milk + Sugar + Chocolate = 85
+facade false 1
 factory-method Triangle with side 4
+flyweight true
+interpreter true false
 iterator Intro / Outro / Intro
 mediator Bo heard hello / Cy heard hello / Bo heard bye
+memento Snapshot[text=one, cursor=3]
 observer Ana: Java / Ben: Java / Ben: SQL
 prototype Template [Math] / Ravi [Math, Music]
+proxy balance
 singleton Same manager = true
 state PLAYING / PAUSED / PAUSED / STOPPED
+strategy 110 105
+template-method saved 42
+visitor 7
